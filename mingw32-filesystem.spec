@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
 Name:           mingw32-filesystem
-Version:        35
+Version:        36
 Release:        1%{?dist}
 Summary:        MinGW base filesystem and environment
 
@@ -136,6 +136,10 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Wed Nov 19 2008 Richard Jones <rjones@redhat.com> - 36-1
+- Greatly improved macros (Levente Farkas).
+- Added -mms-bitfields.
+
 * Thu Nov 13 2008 Richard Jones <rjones@redhat.com> - 35-1
 - Added mingw32(wldap32.dll) pseudo-provides.
 

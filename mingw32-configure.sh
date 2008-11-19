@@ -27,7 +27,7 @@ mingw32_libdir=$mingw32_prefix/lib
 mingw32_host=i686-pc-mingw32
 mingw32_target=i686-pc-mingw32
 mingw32_cc=i686-pc-mingw32-gcc
-mingw32_cflags="-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4"
+mingw32_cflags="-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 -mms-bitfields"
 
 PKG_CONFIG_PATH="$mingw32_libdir/pkgconfig" \
 CC="$mingw32_cc" \
