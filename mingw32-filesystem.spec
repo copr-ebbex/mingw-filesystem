@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
 Name:           mingw32-filesystem
-Version:        36
+Version:        37
 Release:        1%{?dist}
 Summary:        MinGW base filesystem and environment
 
@@ -136,6 +136,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Wed Nov 19 2008 Richard Jones <rjones@redhat.com> - 37-1
+- Revert part of the 36-1 patch.  --build option to configure was wrong.
+
 * Wed Nov 19 2008 Richard Jones <rjones@redhat.com> - 36-1
 - Greatly improved macros (Levente Farkas).
 - Added -mms-bitfields.

@@ -19,7 +19,6 @@
 
 # Build macros.
 %_mingw32_host            i686-pc-mingw32
-%_mingw32_build           %{_mingw32_host}
 %_mingw32_target          i686-pc-mingw32
 
 %_mingw32_cflags          -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 -mms-bitfields
@@ -57,7 +56,7 @@
 %_mingw32_configure %{_mingw32_env} ; \
   ./configure --cache-file=%{_mingw32_cache} \\\
 	--host=%{_mingw32_host} \\\
-	--build=%{_mingw32_build} \\\
+	--build=%_build \\\
 	--target=%{_mingw32_target} \\\
 	--prefix=%{_mingw32_prefix} \\\
 	--exec-prefix=%{_mingw32_exec_prefix} \\\
