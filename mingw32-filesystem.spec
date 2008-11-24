@@ -1,8 +1,8 @@
 %define debug_package %{nil}
 
 Name:           mingw32-filesystem
-Version:        38
-Release:        1%{?dist}
+Version:        39
+Release:        3%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -17,7 +17,7 @@ Source1:        mingw32-macros.mingw32
 #Source3:        mingw32.csh
 Source4:        mingw32-find-requires.sh
 Source5:        mingw32-find-provides.sh
-Source6:        mingw32-configure.sh
+Source6:        mingw32-scripts.sh
 
 Requires:       setup
 Requires:       rpm
@@ -45,9 +45,6 @@ Provides:       mingw32(user32.dll)
 Provides:       mingw32(wldap32.dll)
 Provides:       mingw32(glut32.dll)
 
-Obsoletes:      mingw-filesystem = %{version}-%{release}
-Provides:       mingw-filesystem < 26
-
 
 %description
 This package contains the base filesystem layout, RPM macros and
@@ -73,8 +70,15 @@ rm -rf $RPM_BUILD_ROOT
 
 mkdir -p $RPM_BUILD_ROOT
 
+mkdir -p $RPM_BUILD_ROOT%{_libexecdir}
+install -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_libexecdir}/mingw32-scripts
+
 mkdir -p $RPM_BUILD_ROOT%{_bindir}
-install -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_bindir}/mingw32-configure
+pushd $RPM_BUILD_ROOT%{_bindir}
+for i in mingw32-configure; do
+  ln -s %{_libexecdir}/mingw32-scripts $i
+done
+popd
 
 #mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
 #install -m 644 %{SOURCE2} %{SOURCE3} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d/
@@ -132,11 +136,17 @@ rm -rf $RPM_BUILD_ROOT
 #%config(noreplace) %{_sysconfdir}/profile.d/mingw32.sh
 #%config(noreplace) %{_sysconfdir}/profile.d/mingw32.csh
 %{_bindir}/mingw32-configure
+%{_libexecdir}/mingw32-scripts
 %{_prefix}/i686-pc-mingw32/
 /usr/lib/rpm/mingw32-*
 
 
 %changelog
+* Mon Nov 24 2008 Richard W.M. Jones <rjones@redhat.com> - 39-3
+- Unify mingw32-filesystem packages from all three branches again, and test.
+- Fix mingw32-scripts so it can handle extra parameters correctly.
+- Remove mingw32-env & mingw32-make since neither of them actually work.
+
 * Sun Nov 23 2008 Richard Jones <rjones@redhat.com> - 38-1
 - Added mingw32(glut32.dll).
 
