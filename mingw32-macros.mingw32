@@ -1,7 +1,9 @@
 # RPM macros for Fedora MinGW.
 
+%_mingw32_target          i686-pc-mingw32
+
 # Paths.
-%_mingw32_sysroot         %{_prefix}/i686-pc-mingw32/sys-root
+%_mingw32_sysroot         %{_prefix}/%{_mingw32_target}/sys-root
 %_mingw32_prefix          %{_mingw32_sysroot}/mingw
 %_mingw32_exec_prefix     %{_mingw32_prefix}
 %_mingw32_bindir          %{_mingw32_exec_prefix}/bin
@@ -18,22 +20,33 @@
 %_mingw32_includedir      %{_mingw32_prefix}/include
 
 # Build macros.
-%_mingw32_host            i686-pc-mingw32
-%_mingw32_target          i686-pc-mingw32
+%_mingw32_host            %{_mingw32_target}
 
 %_mingw32_cflags          -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 -mms-bitfields
 
-%_mingw32_cc              i686-pc-mingw32-gcc
-%_mingw32_cpp             i686-pc-mingw32-gcc -E
-%_mingw32_ar              i686-pc-mingw32-ar
-%_mingw32_as              i686-pc-mingw32-as
-%_mingw32_dlltool         i686-pc-mingw32-dlltool
-%_mingw32_ranlib          i686-pc-mingw32-ranlib
-%_mingw32_strip           i686-pc-mingw32-strip
-%_mingw32_objdump         i686-pc-mingw32-objdump
-%_mingw32_nm              i686-pc-mingw32-nm
-%_mingw32_windres         i686-pc-mingw32-windres
-%_mingw32_cxx             i686-pc-mingw32-g++
+%_mingw32_cc              %{_mingw32_target}-gcc
+%_mingw32_cxx             %{_mingw32_target}-g++
+%_mingw32_cpp             %{_mingw32_target}-gcc -E
+%_mingw32_addr2line       %{_mingw32_target}-addr2line
+%_mingw32_ar              %{_mingw32_target}-ar
+%_mingw32_as              %{_mingw32_target}-as
+%_mingw32_c++             %{_mingw32_target}-c++
+%_mingw32_c++filt         %{_mingw32_target}-c++filt
+%_mingw32_dlltool         %{_mingw32_target}-dlltool
+%_mingw32_dllwrap         %{_mingw32_target}-dllwrap
+%_mingw32_gcov            %{_mingw32_target}-gcov
+%_mingw32_gprof           %{_mingw32_target}-gprof
+%_mingw32_ld              %{_mingw32_target}-ld
+%_mingw32_nm              %{_mingw32_target}-nm
+%_mingw32_objcopy         %{_mingw32_target}-objcopy
+%_mingw32_objdump         %{_mingw32_target}-objdump
+%_mingw32_ranlib          %{_mingw32_target}-ranlib
+%_mingw32_readelf         %{_mingw32_target}-readelf
+%_mingw32_size            %{_mingw32_target}-size
+%_mingw32_strings         %{_mingw32_target}-strings
+%_mingw32_strip           %{_mingw32_target}-strip
+%_mingw32_windmc          %{_mingw32_target}-windmc
+%_mingw32_windres         %{_mingw32_target}-windres
 
 %_mingw32_cache           mingw32-config.cache
 
@@ -41,19 +54,23 @@
 %_mingw32_findrequires    /usr/lib/rpm/mingw32-find-requires.sh
 
 %_mingw32_env HOST_CC=gcc; export HOST_CC; \
-  AS="%{_mingw32_as}"; export AS; \
-  AR="%{_mingw32_ar}"; export AR; \
-  NM="%{_mingw32_nm}"; export NM; \
-  OBJDUMP="%{_mingw32_objdump}"; export OBJDUMP; \
   PKG_CONFIG_PATH="%{_mingw32_libdir}/pkgconfig"; export PKG_CONFIG_PATH; \
   CC="${MINGW32_CC:-%_mingw32_cc}"; export CC; \
   CXX="${MINGW32_CXX:-%_mingw32_cxx}"; export CXX; \
   CFLAGS="${MINGW32_CFLAGS:-%_mingw32_cflags}"; export CFLAGS; \
   CXXFLAGS="${MINGW32_CXXFLAGS:-%_mingw32_cflags}"; export CXXFLAGS; \
-  for i in `ls %{_mingw32_bindir}|grep -- "-config\$"` ; do \
-    CONFIG_NAME=`echo $i|tr "a-z-" "A-Z_"`; \
-    declare -x $CONFIG_NAME="%{_mingw32_bindir}/$i" ; export $CONFIG_NAME; \
-  done
+  _PREFIX="%{_bindir}/%{_mingw32_target}-"; \
+  for i in `ls ${_PREFIX}*|egrep -v "gcc-"`; do \
+    x=`echo $i|sed "s,${_PREFIX},,"|tr "a-z+-" "A-ZX_"`; \
+    declare -x $x="$i" ; export $x; \
+  done; \
+  unset _PREFIX; \
+  for i in `ls %{_mingw32_bindir}/*|grep -- "-config\$"` ; do \
+    x=`basename $i|tr "a-z+-" "A-ZX_"`; \
+    declare -x $x="$i" ; export $x; \
+  done; \
+  unset x i
+
 
 %_mingw32_configure %{_mingw32_env} ; \
   ./configure --cache-file=%{_mingw32_cache} \\\
