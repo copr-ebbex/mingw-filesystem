@@ -93,6 +93,22 @@
 
 %_mingw32_make %{_mingw32_env} ; \
   make \\\
+	prefix=%{_mingw32_prefix} \\\
+	exec_prefix=%{_mingw32_exec_prefix} \\\
+	bindir=%{_mingw32_bindir} \\\
+	sbindir=%{_mingw32_sbindir} \\\
+	sysconfdir=%{_mingw32_sysconfdir} \\\
+	datadir=%{_mingw32_datadir} \\\
+	includedir=%{_mingw32_includedir} \\\
+	libdir=%{_mingw32_libdir} \\\
+	libexecdir=%{_mingw32_libexecdir} \\\
+	localstatedir=%{_mingw32_localstatedir} \\\
+	sharedstatedir=%{_mingw32_sharedstatedir} \\\
+	mandir=%{_mingw32_mandir} \\\
+	infodir=%{_mingw32_infodir}
+
+%_mingw32_makeinstall %{_mingw32_env} ; \
+  make \\\
 	prefix=%{?buildroot:%{buildroot}}%{_mingw32_prefix} \\\
 	exec_prefix=%{?buildroot:%{buildroot}}%{_mingw32_exec_prefix} \\\
 	bindir=%{?buildroot:%{buildroot}}%{_mingw32_bindir} \\\
@@ -105,6 +121,6 @@
 	localstatedir=%{?buildroot:%{buildroot}}%{_mingw32_localstatedir} \\\
 	sharedstatedir=%{?buildroot:%{buildroot}}%{_mingw32_sharedstatedir} \\\
 	mandir=%{?buildroot:%{buildroot}}%{_mingw32_mandir} \\\
-	infodir=%{?buildroot:%{buildroot}}%{_mingw32_infodir}
+	infodir=%{?buildroot:%{buildroot}}%{_mingw32_infodir} \\\
+  install
 
-%_mingw32_makeinstall %{_mingw32_make} install
