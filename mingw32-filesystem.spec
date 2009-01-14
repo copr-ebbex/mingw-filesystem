@@ -44,6 +44,7 @@ Provides:       mingw32(msvcrt.dll)
 Provides:       mingw32(user32.dll)
 Provides:       mingw32(wldap32.dll)
 Provides:       mingw32(glut32.dll)
+Provides:       mingw32(secur32.dll)
 
 
 %description
@@ -144,6 +145,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Wed Jan 14 2009 Richard W.M. Jones <rjones@redhat.com> - 42-1
+- Add pseudo-provides secur32.dll
+
 * Wed Dec 17 2008 Levente Farkas <lfarkas@lfarkas.org> - 41-1
 - Re-add mingw32-make
 
