@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
 Name:           mingw32-filesystem
-Version:        41
+Version:        42
 Release:        1%{?dist}
 Summary:        MinGW base filesystem and environment
 
