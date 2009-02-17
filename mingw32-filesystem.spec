@@ -11,8 +11,8 @@ URL:            http://hg.et.redhat.com/misc/fedora-mingw--devel/
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildArch:      noarch
 
-Source0:        mingw32-COPYING
-Source1:        mingw32-macros.mingw32
+Source0:        COPYING
+Source1:        macros.mingw32
 Source2:        mingw32.sh
 #Source3:        mingw32.csh
 Source4:        mingw32-find-requires.sh
@@ -49,6 +49,7 @@ Provides:       mingw32(user32.dll)
 Provides:       mingw32(wldap32.dll)
 Provides:       mingw32(glut32.dll)
 Provides:       mingw32(secur32.dll)
+Provides:       mingw32(version.dll)
 
 
 %description
@@ -153,6 +154,13 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Tue Feb 17 2009 Richard W.M. Jones <rjones@redhat.com> - 47-1
+- Rename mingw32-COPYING to COPYING.
+- Rename mingw32-macros.mingw32 to macros.mingw32.
+- _mingw32_configure looks for configure in "." and ".." dirs.
+- Added _mingw32_description.
+- Added mingw32(version.dll) virtual provides (rhbz#485842).
+
 * Sun Feb  1 2009 Richard W.M. Jones <rjones@redhat.com> - 46-1
 - Unset PKG_CONFIG_PATH because /usr/lib/rpm/macros sets it (Erik van
   Pienbroek).

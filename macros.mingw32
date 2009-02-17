@@ -80,7 +80,8 @@
 
 
 %_mingw32_configure %{_mingw32_env} ; \
-  ./configure --cache-file=%{_mingw32_cache} \\\
+  __mingw32_topdir=.; if ! test -x configure; then __mingw32_topdir=..; fi;
+  $__mingw32_topdir/configure --cache-file=%{_mingw32_cache} \\\
 	--host=%{_mingw32_host} \\\
 	--build=%_build \\\
 	--target=%{_mingw32_target} \\\
@@ -131,3 +132,6 @@
 	infodir=%{?buildroot:%{buildroot}}%{_mingw32_infodir} \\\
   install
 
+%_mingw32_description This is the cross-compiled version of this library / tool.\
+You should only install this package if you want to cross-compile programs for \
+Win32 (32 bit Windows).
