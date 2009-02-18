@@ -80,7 +80,7 @@
 
 
 %_mingw32_configure %{_mingw32_env} ; \
-  __mingw32_topdir=.; if ! test -x configure; then __mingw32_topdir=..; fi;
+  __mingw32_topdir=.; if ! test -x configure; then __mingw32_topdir=..; fi; \\\
   $__mingw32_topdir/configure --cache-file=%{_mingw32_cache} \\\
 	--host=%{_mingw32_host} \\\
 	--build=%_build \\\

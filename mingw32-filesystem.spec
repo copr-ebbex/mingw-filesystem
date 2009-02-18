@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
 Name:           mingw32-filesystem
-Version:        47
+Version:        48
 Release:        1%{?dist}
 Summary:        MinGW base filesystem and environment
 
@@ -154,6 +154,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Wed Feb 18 2009 Richard W.M. Jones <rjones@redhat.com> - 48-1
+- Fix _mingw32_configure.
+
 * Tue Feb 17 2009 Richard W.M. Jones <rjones@redhat.com> - 47-1
 - Rename mingw32-COPYING to COPYING.
 - Rename mingw32-macros.mingw32 to macros.mingw32.
