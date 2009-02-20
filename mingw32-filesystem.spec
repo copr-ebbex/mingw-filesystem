@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        49
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -156,6 +156,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Fri Feb 20 2009 Richard W.M. Jones <rjones@redhat.com> - 49-2
+- Rebuild for mingw32-gcc 4.4
+
 * Thu Feb 19 2009 Richard W.M. Jones <rjones@redhat.com> - 49-1
 - Added virtual provides for mingw32(cfgmgr32.dll) and mingw32(setupapi.dll).
 
