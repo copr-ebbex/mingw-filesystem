@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        50
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -158,6 +158,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Tue Apr 21 2009 Richard W.M. Jones <rjones@redhat.com> - 50-4
+- Fix dependency problem with + in DLL name (Thomas Sailer).
+
 * Fri Mar 27 2009 Richard W.M. Jones <rjones@redhat.com> - 50-3
 - Fix up and test mingw32-pkg-config changes.
 
