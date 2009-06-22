@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
 Name:           mingw32-filesystem
-Version:        51
+Version:        52
 Release:        1%{?dist}
 Summary:        MinGW base filesystem and environment
 
@@ -20,6 +20,7 @@ Source5:        mingw32-find-provides.sh
 Source6:        mingw32-scripts.sh
 Source7:        mingw32-rpmlint.config
 Source8:        Toolchain-mingw32.cmake
+Source9:        mingw32-find-debuginfo.sh
 
 Requires:       setup
 Requires:       rpm
@@ -137,10 +138,10 @@ mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/man/man{
 mkdir -p $RPM_BUILD_ROOT/usr/lib/rpm
 install -m 0755 mingw32-find-requires.sh $RPM_BUILD_ROOT/usr/lib/rpm
 install -m 0755 %{SOURCE5} $RPM_BUILD_ROOT/usr/lib/rpm
+install -m 0755 %{SOURCE9} $RPM_BUILD_ROOT/usr/lib/rpm
 
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/mingw32
 install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
-
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -164,6 +165,13 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Mon Jun 22 2009 Erik van Pienbroek <epienbro@fedoraproject.org> - 52-0
+- Add script to create -debuginfo subpackages
+  This script was created by Fridrich Strba
+- All mingw32 packages now need to add these lines to their .spec files:
+  %%define __os_install_post %%{_mingw32_debug_install_post}
+  %%{_mingw32_debug_package}
+
 * Thu Jun  4 2009 Adam Goode <adam@spicenitz.org> - 51-1
 - Add CMake rules
 
