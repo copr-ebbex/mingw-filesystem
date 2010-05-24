@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        56
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -166,6 +166,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Mon May 24 2010 Kalev Lember <kalev@smartlink.ee> - 56-2
+- Work around cmake's Qt detection in the toolchain file
+
 * Fri Sep 18 2009 Erik van Pienbroek <epienbro@fedoraproject.org. - 56-1
 - Prevented a circular dependency which caused the i686-pc-mingw32-pkg-config
   script to be broken. Thanks to Kalev Lember for spotting this bug
