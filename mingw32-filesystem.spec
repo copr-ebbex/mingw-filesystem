@@ -1,8 +1,8 @@
 %define debug_package %{nil}
 
 Name:           mingw32-filesystem
-Version:        62
-Release:        2%{?dist}
+Version:        63
+Release:        1%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -167,6 +167,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Thu Nov 11 2010 Erik van Pienbroek <epienbro@fedoraproject.org> - 63-1
+- Set the CMAKE_RC_COMPILER variable in the CMake toolchain file (RHBZ #652435)
+
 * Tue Oct 19 2010 Ivan Romanov <drizt@land.ru> - 62-2
 - Added mingw32-qmake-qt4
 
