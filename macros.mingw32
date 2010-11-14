@@ -168,7 +168,7 @@ package or when debugging this package.\
         -DCMAKE_TOOLCHAIN_FILE=/usr/share/mingw32/Toolchain-mingw32.cmake
 
 %_mingw32_qmake_qt4 %{_mingw32_env} ; \
-  %_qt4_qmake -win32 -spec fedora-win32-cross
+  %_qt4_qmake -spec win32-g++-fedora-cross
 
 %_mingw32_description This is the cross-compiled version of this library / tool.\
 You should only install this package if you want to cross-compile programs for \
