@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        64
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -132,6 +132,7 @@ mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/doc
 mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/info
 mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/man
 mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/man/man{1,2,3,4,5,6,7,8,l,n}
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/themes
 
 # NB. NOT _libdir
 mkdir -p $RPM_BUILD_ROOT/usr/lib/rpm
@@ -167,7 +168,10 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
-* Sun Nov 14 2010 Ivan Romanov <drizt@land.ru> 64-1
+* Wed Jan 12 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 64-2
+- Own the directory %%{_mingw32_datadir}/themes
+
+* Sun Nov 14 2010 Ivan Romanov <drizt@land.ru> - 64-1
 - Removed -win32 option for mingw32-qmake-qt4 (is obsoletes since qt version 4.7.0)
 - Using win32-g++-fedora-cross instead fedora-win32-cross spec file
 
