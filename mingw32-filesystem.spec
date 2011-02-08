@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        64
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -168,6 +168,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Tue Feb 08 2011 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 64-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_15_Mass_Rebuild
+
 * Wed Jan 12 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 64-2
 - Own the directory %%{_mingw32_datadir}/themes
 
