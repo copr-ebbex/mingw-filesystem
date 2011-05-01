@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
 Name:           mingw32-filesystem
-Version:        65
+Version:        66
 Release:        1%{?dist}
 Summary:        MinGW base filesystem and environment
 
@@ -168,6 +168,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Sun May 01 2011 Kalev Lember <kalev@smartlink.ee> - 66-1
+- Override boost library suffix in cmake toolchain file
+
 * Thu Mar 17 2011 Kalev Lember <kalev@smartlink.ee> - 65-1
 - Don't error out trying to set illegal LD.BFD variable name
 
