@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
 Name:           mingw32-filesystem
-Version:        66
+Version:        67
 Release:        1%{?dist}
 Summary:        MinGW base filesystem and environment
 
@@ -168,6 +168,10 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Sat May 14 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 67-1
+- Don't unset PKG_CONFIG_PATH in the wrapper scripts
+  mingw32-pkg-config and i686-pc-mingw32-pkg-config (BZ #688171)
+
 * Sun May 01 2011 Kalev Lember <kalev@smartlink.ee> - 66-1
 - Override boost library suffix in cmake toolchain file
 
