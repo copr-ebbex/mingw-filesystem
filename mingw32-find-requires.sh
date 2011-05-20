@@ -14,9 +14,8 @@ fi
 
 filelist=`sed "s/['\"]/\\\&/g"`
 
-# Everything requires mingw32-filesystem of at least the current version
-# and mingw32-runtime.
-echo 'mingw32-filesystem >= @VERSION@'
+# Everything requires mingw32-filesystem and mingw32-runtime.
+echo 'mingw32-filesystem'
 echo 'mingw32-runtime'
 
 dlls=$(echo $filelist | tr [:blank:] '\n' | grep -Ei '\.(dll|exe)$')

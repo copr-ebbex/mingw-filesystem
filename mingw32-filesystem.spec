@@ -68,7 +68,6 @@ This environment is maintained by the Fedora MinGW SIG at:
 %prep
 %setup -q -c -T
 cp %{SOURCE0} COPYING
-sed 's/@VERSION@/%{version}/' < %{SOURCE4} > mingw32-find-requires.sh
 
 
 %build
@@ -134,7 +133,7 @@ mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/themes
 
 # NB. NOT _libdir
 mkdir -p $RPM_BUILD_ROOT/usr/lib/rpm
-install -m 0755 mingw32-find-requires.sh $RPM_BUILD_ROOT/usr/lib/rpm
+install -m 0755 %{SOURCE4} $RPM_BUILD_ROOT/usr/lib/rpm
 install -m 0755 %{SOURCE5} $RPM_BUILD_ROOT/usr/lib/rpm
 install -m 0755 %{SOURCE9} $RPM_BUILD_ROOT/usr/lib/rpm
 
@@ -169,6 +168,7 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 * Fri May 20 2011 Kalev Lember <kalev@smartlink.ee> - 68-1
 - Support RPM 4.9 new "fileattr" dep extraction system
 - Cleaned up the spec file from cruft not needed with latest rpm
+- Generate versionless mingw32-filesystem Requires
 
 * Sat May 14 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 67-1
 - Don't unset PKG_CONFIG_PATH in the wrapper scripts
