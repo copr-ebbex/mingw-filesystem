@@ -67,7 +67,7 @@ Group: Development/Debug \
 This package provides debug information for package %{name}.\
 Debug information is useful when developing applications that use this\
 package or when debugging this package.\
-%files debuginfo -f debugfiles.list\
+%files %{-n:-n %{-n*}-}debuginfo -f debugfiles.list\
 %defattr(-,root,root,-)\
 %{nil}
 

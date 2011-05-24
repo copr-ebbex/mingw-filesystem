@@ -173,6 +173,7 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 * Tue May 24 2011 Kalev Lember <kalev@smartlink.ee> - 69-1
 - Adjusted PKG_CONFIG_LIBDIR to also search in _mingw32_datadir/pkgconfig/
 - Own the sbin/ directory
+- Fixed the -n option with _mingw32_debug_package macro
 
 * Mon May 23 2011 Kalev Lember <kalev@smartlink.ee> - 68-3
 - Own etc/, share/pkgconfig/, share/xml/ directories
