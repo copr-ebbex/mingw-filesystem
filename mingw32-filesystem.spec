@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        69
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -170,6 +170,9 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 
 
 %changelog
+* Tue Jun 28 2011 Kalev Lember <kalev@smartlink.ee> - 69-3
+- Set Boost_COMPILER to -gcc46 in cmake toolchain file
+
 * Sun May 29 2011 Kalev Lember <kalev@smartlink.ee> - 69-2
 - Make sure the -debuginfo subpackages are mingw32- prefixed
   even if the base package is mingw-
