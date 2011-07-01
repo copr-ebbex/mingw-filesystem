@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        69
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -170,6 +170,9 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 
 
 %changelog
+* Fri Jul  1 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 69-4
+- The %%{_mingw32_qmake_qt4} macro pointed to an invalid mkspecs name. Fixed
+
 * Tue Jun 28 2011 Kalev Lember <kalev@smartlink.ee> - 69-3
 - Set Boost_COMPILER to -gcc46 in cmake toolchain file
 
