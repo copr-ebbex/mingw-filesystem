@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        69
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -170,6 +170,9 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 
 
 %changelog
+* Wed Jul 06 2011 Kalev Lember <kalevlember@gmail.com> - 69-5
+- Fixed dep gen with upper case dll names
+
 * Fri Jul  1 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 69-4
 - The %%{_mingw32_qmake_qt4} macro pointed to an invalid mkspecs name. Fixed
 
