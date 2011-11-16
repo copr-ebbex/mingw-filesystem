@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        69
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -191,6 +191,9 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 
 
 %changelog
+* Wed Nov 16 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 69-9
+- Added various definitions to the CMake toolchain file (RHBZ #753906)
+
 * Tue Aug 02 2011 Kalev Lember <kalevlember@gmail.com> - 69-8
 - Added avicap32.dll and psapi.dll to the list of Win32 default DLLs
   (thanks to Farkas Levente)
