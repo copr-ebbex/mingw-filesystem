@@ -26,6 +26,6 @@ SET(Boost_COMPILER -gcc46)
 
 # These are needed for compiling lapack (RHBZ #753906)
 SET(CMAKE_Fortran_COMPILER /usr/bin/i686-pc-mingw32-gfortran)
-SET(CMAKE_AR /usr/bin/i686-pc-mingw32-ar)
-SET(CMAKE_RANLIB /usr/bin/i686-pc-mingw32-ranlib)
+SET(CMAKE_AR:FILEPATH /usr/bin/i686-pc-mingw32-ar)
+SET(CMAKE_RANLIB:FILEPATH /usr/bin/i686-pc-mingw32-ranlib)
 
