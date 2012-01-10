@@ -22,7 +22,7 @@ SET(QT_LIBRARY_DIR ${CMAKE_FIND_ROOT_PATH}/lib)
 SET(CMAKE_RC_COMPILER /usr/bin/i686-pc-mingw32-windres)
 
 # override boost library suffix which defaults to -mgw
-SET(Boost_COMPILER -gcc46)
+SET(Boost_COMPILER -gcc47)
 
 # These are needed for compiling lapack (RHBZ #753906)
 SET(CMAKE_Fortran_COMPILER /usr/bin/i686-pc-mingw32-gfortran)

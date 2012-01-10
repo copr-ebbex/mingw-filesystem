@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        69
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -191,6 +191,9 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 
 
 %changelog
+* Tue Jan 10 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 69-11
+- Set Boost_COMPILER to -gcc47 in cmake toolchain file
+
 * Tue Nov 22 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 69-10
 - Fixed a small regression introduced by the previous release which caused an
   FTBFS for mingw32-matahari as indicated on the fedora-mingw mailing list
