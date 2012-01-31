@@ -99,8 +99,6 @@ package or when debugging this package.\
   done; \
   unset x i
 
-%_mingw32_pkg_config %{_mingw32_target}-pkg-config
-
 %_mingw32_configure %{_mingw32_env} ; \
   __mingw32_topdir=.; if ! test -x configure; then __mingw32_topdir=..; fi; \\\
   $__mingw32_topdir/configure --cache-file=%{_mingw32_cache} \\\

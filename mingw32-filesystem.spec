@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        69
-Release:        12%{?dist}
+Release:        13%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -103,7 +103,7 @@ install -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_libexecdir}/mingw32-scripts
 
 mkdir -p $RPM_BUILD_ROOT%{_bindir}
 pushd $RPM_BUILD_ROOT%{_bindir}
-for i in mingw32-configure mingw32-make mingw32-pkg-config mingw32-cmake mingw32-qmake-qt4; do
+for i in mingw32-configure mingw32-make mingw32-cmake mingw32-qmake-qt4; do
   ln -s %{_libexecdir}/mingw32-scripts $i
 done
 popd
@@ -179,7 +179,6 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 %config(noreplace) %{_sysconfdir}/rpmlint/mingw32-rpmlint.config
 %{_bindir}/mingw32-configure
 %{_bindir}/mingw32-make
-%{_bindir}/mingw32-pkg-config
 %{_bindir}/mingw32-cmake
 %{_bindir}/mingw32-qmake-qt4
 %{_libexecdir}/mingw32-scripts
@@ -190,6 +189,10 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 
 
 %changelog
+* Tue Jan 31 2012 Kalev Lember <kalevlember@gmail.com> - 69-13
+- Remove the mingw32-pkg-config wrapper as well, now that we have separate
+  mingw32-pkg-config package
+
 * Tue Jan 31 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 69-12
 - Don't provide the wrapper i686-pc-mingw32-pkg-config anymore as we now
   have a mingw32-pkg-config package
