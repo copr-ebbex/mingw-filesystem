@@ -180,7 +180,6 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 %{_bindir}/mingw32-configure
 %{_bindir}/mingw32-make
 %{_bindir}/mingw32-pkg-config
-%{_bindir}/i686-pc-mingw32-pkg-config
 %{_bindir}/mingw32-cmake
 %{_bindir}/mingw32-qmake-qt4
 %{_libexecdir}/mingw32-scripts
