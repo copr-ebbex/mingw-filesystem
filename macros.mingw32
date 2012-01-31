@@ -99,8 +99,7 @@ package or when debugging this package.\
   done; \
   unset x i
 
-%_mingw32_pkg_config \
-  PKG_CONFIG_LIBDIR="%{_mingw32_libdir}/pkgconfig:%{_mingw32_datadir}/pkgconfig" pkg-config
+%_mingw32_pkg_config %{_mingw32_target}-pkg-config
 
 %_mingw32_configure %{_mingw32_env} ; \
   __mingw32_topdir=.; if ! test -x configure; then __mingw32_topdir=..; fi; \\\
