@@ -2,7 +2,7 @@
 
 Name:           mingw32-filesystem
 Version:        69
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        MinGW base filesystem and environment
 
 Group:          Development/Libraries
@@ -21,6 +21,9 @@ Source7:        mingw32-rpmlint.config
 Source8:        Toolchain-mingw32.cmake
 Source9:        mingw32-find-debuginfo.sh
 Source10:       mingw32.attr
+# generated with:
+# ls -1 /usr/lib64/wine/fakedlls | grep "\.dll$" >standard-dlls
+Source11:       standard-dlls
 
 Requires:       pkgconfig
 
@@ -38,43 +41,7 @@ Requires:       pkgconfig
 # proprietary DLLs in our find-requires checking script - essentially
 # it comes out the same either way.
 #
-Provides:       mingw32(advapi32.dll)
-Provides:       mingw32(avicap32.dll)
-Provides:       mingw32(cfgmgr32.dll)
-Provides:       mingw32(comctl32.dll)
-Provides:       mingw32(comdlg32.dll)
-Provides:       mingw32(crypt32.dll)
-Provides:       mingw32(ddraw.dll)
-Provides:       mingw32(dnsapi.dll)
-Provides:       mingw32(dsound.dll)
-Provides:       mingw32(gdi32.dll)
-Provides:       mingw32(gdiplus.dll)
-Provides:       mingw32(glu32.dll)
-Provides:       mingw32(glut32.dll)
-Provides:       mingw32(imm32.dll)
-Provides:       mingw32(kernel32.dll)
-Provides:       mingw32(mscoree.dll)
-Provides:       mingw32(msdmo.dll)
-Provides:       mingw32(msimg32.dll)
-Provides:       mingw32(msvcrt.dll)
-Provides:       mingw32(netapi32.dll)
-Provides:       mingw32(odbc32.dll)
-Provides:       mingw32(ole32.dll)
-Provides:       mingw32(oleaut32.dll)
-Provides:       mingw32(opengl32.dll)
-Provides:       mingw32(psapi.dll)
-Provides:       mingw32(rpcrt4.dll)
-Provides:       mingw32(secur32.dll)
-Provides:       mingw32(setupapi.dll)
-Provides:       mingw32(shell32.dll)
-Provides:       mingw32(shlwapi.dll)
-Provides:       mingw32(user32.dll)
-Provides:       mingw32(usp10.dll)
-Provides:       mingw32(version.dll)
-Provides:       mingw32(winmm.dll)
-Provides:       mingw32(wldap32.dll)
-Provides:       mingw32(ws2_32.dll)
-Provides:       mingw32(wsock32.dll)
+Provides:       %(sed "s/\(.*\)/mingw32(\1) /g" %{SOURCE11} | tr "\n" " ")
 
 
 %description
@@ -189,6 +156,10 @@ install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
 
 
 %changelog
+* Sun Feb  5 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 69-14
+- Use a more complete list of Win32 default dlls based on the
+  dlls exported by wine (thanks to Levente Farkas). RHBZ #787486
+
 * Tue Jan 31 2012 Kalev Lember <kalevlember@gmail.com> - 69-13
 - Remove the mingw32-pkg-config wrapper as well, now that we have separate
   mingw32-pkg-config package
