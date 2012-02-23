@@ -1,0 +1,3 @@
+%__mingw32_provides	%{_rpmconfigdir}/mingw32-find-provides.sh
+%__mingw32_requires	%{_rpmconfigdir}/mingw32-find-requires.sh
+%__mingw32_path		^%{_mingw32_prefix}/.*\.([Dd][Ll][Ll]|[Ee][Xx][Ee])$
