@@ -1,29 +1,34 @@
-%define debug_package %{nil}
+%global debug_package %{nil}
 
 Name:           mingw-filesystem
-Version:        69
-Release:        15%{?dist}
-Summary:        MinGW base filesystem and environment
+Version:        95
+Release:        1%{?dist}
+Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
 License:        GPLv2+
-URL:            http://hg.et.redhat.com/misc/fedora-mingw--devel/
+URL:            http://fedoraproject.org/wiki/MinGW
 BuildArch:      noarch
 
 Source0:        COPYING
-Source1:        macros.mingw32
-Source2:        mingw32.sh
-#Source3:        mingw32.csh
-Source4:        mingw32-find-requires.sh
-Source5:        mingw32-find-provides.sh
-Source6:        mingw32-scripts.sh
-Source7:        mingw32-rpmlint.config
-Source8:        Toolchain-mingw32.cmake
-Source9:        mingw32-find-debuginfo.sh
-Source10:       mingw32.attr
+Source1:        macros.mingw
+Source2:        macros.mingw32
+Source3:        macros.mingw64
+Source4:        mingw32.sh
+Source5:        mingw64.sh
+Source6:        mingw-find-debuginfo.sh
+Source7:        mingw-find-requires.sh
+Source8:        mingw-find-provides.sh
+Source9:        mingw-scripts.sh
+Source10:       mingw-rpmlint.config
+Source11:       Toolchain-mingw32.cmake
+Source12:       Toolchain-mingw64.cmake
+Source13:       mingw-find-lang.sh
+Source14:       mingw32.attr
+Source15:       mingw64.attr
 # generated with:
 # ls -1 /usr/lib64/wine/fakedlls | grep "\.dll$" >standard-dlls
-Source11:       standard-dlls
+Source16:       standard-dlls
 
 
 %description
@@ -35,9 +40,27 @@ This environment is maintained by the Fedora MinGW SIG at:
   http://fedoraproject.org/wiki/SIGs/MinGW
 
 
+%package base
+Summary:        %{summary}
+
+# Obsolete the packages from the test repo
+Obsoletes:      cross-filesystem < 67-2
+Obsoletes:      cross-filesystem-scripts < 67-2
+Obsoletes:      mingw-filesystem < 75-2
+Obsoletes:      mingw-filesystem-scripts < 75-2
+
+%description base
+This package contains the base filesystem layout, RPM macros and
+environment for all Fedora MinGW packages.
+
+This environment is maintained by the Fedora MinGW SIG at:
+
+  http://fedoraproject.org/wiki/SIGs/MinGW
+
+
 %package -n mingw32-filesystem
-Summary:        MinGW base filesystem and environment
-Requires:       pkgconfig
+Summary:        %{summary}
+Requires:       %{name}-base = %{version}-%{release}
 
 # Note about 'Provides: mingw32(foo.dll)'
 # ------------------------------------------------------------
@@ -53,9 +76,24 @@ Requires:       pkgconfig
 # proprietary DLLs in our find-requires checking script - essentially
 # it comes out the same either way.
 #
-Provides:       %(sed "s/\(.*\)/mingw32(\1) /g" %{SOURCE11} | tr "\n" " ")
+Provides:       %(sed "s/\(.*\)/mingw32(\1) /g" %{SOURCE16} | tr "\n" " ")
 
 %description -n mingw32-filesystem
+This package contains the base filesystem layout, RPM macros and
+environment for all Fedora MinGW packages.
+
+This environment is maintained by the Fedora MinGW SIG at:
+
+  http://fedoraproject.org/wiki/SIGs/MinGW
+
+
+%package -n mingw64-filesystem
+Summary:        %{summary}
+Requires:       %{name}-base = %{version}-%{release}
+
+Provides:       %(sed "s/\(.*\)/mingw64(\1) /g" %{SOURCE16} | tr "\n" " ")
+
+%description -n mingw64-filesystem
 This package contains the base filesystem layout, RPM macros and
 environment for all Fedora MinGW packages.
 
@@ -77,96 +115,178 @@ cp %{SOURCE0} COPYING
 mkdir -p $RPM_BUILD_ROOT
 
 mkdir -p $RPM_BUILD_ROOT%{_libexecdir}
-install -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_libexecdir}/mingw32-scripts
+install -m 755 %{SOURCE9} $RPM_BUILD_ROOT%{_libexecdir}/mingw-scripts
 
 mkdir -p $RPM_BUILD_ROOT%{_bindir}
 pushd $RPM_BUILD_ROOT%{_bindir}
-for i in mingw32-configure mingw32-make mingw32-cmake mingw32-qmake-qt4; do
-  ln -s %{_libexecdir}/mingw32-scripts $i
+for i in mingw32-configure mingw32-cmake mingw32-make mingw32-pkg-config \
+         mingw64-configure mingw64-cmake mingw64-make mingw64-pkg-config ; do
+  ln -s %{_libexecdir}/mingw-scripts $i
 done
 popd
 
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
-install -m 644 %{SOURCE2} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d/
-#install -m 644 %{SOURCE3} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d/
+install -m 644 %{SOURCE4} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d/
+install -m 644 %{SOURCE5} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d/
 
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/rpm
-install -m 644 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/rpm/macros.mingw32
+install -m 644 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/rpm/macros.mingw
+install -m 644 %{SOURCE2} $RPM_BUILD_ROOT%{_sysconfdir}/rpm/macros.mingw32
+install -m 644 %{SOURCE3} $RPM_BUILD_ROOT%{_sysconfdir}/rpm/macros.mingw64
 
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/rpmlint
-install -m 644 %{SOURCE7} $RPM_BUILD_ROOT%{_sysconfdir}/rpmlint/
+install -m 644 %{SOURCE10} $RPM_BUILD_ROOT%{_sysconfdir}/rpmlint/
 
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32
-
-# GCC requires these directories, even though they contain links
-# to binaries which are also installed in /usr/bin etc.  These
-# contain Fedora native binaries.
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/bin
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/lib
+# Create the folders required for gcc and binutils
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/bin
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/lib
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/bin
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/lib
 
 # The MinGW system root which will contain Windows native binaries
 # and Windows-specific header files, pkgconfig, etc.
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/bin
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/etc
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/include
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/include/sys
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/lib
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/lib/pkgconfig
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/sbin
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/bin
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/etc
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/include
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/include/sys
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/lib
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/lib/pkgconfig
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/sbin
 
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/aclocal
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/cmake
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/pkgconfig
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/xml
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/bin
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/etc
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/include
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/include
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/lib
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/lib/pkgconfig
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/sbin
 
 # We don't normally package manual pages and info files, except
 # where those are not supplied by a Fedora native package.  So we
 # need to create the directories.
 #
 # Note that some packages try to install stuff in
-#   /usr/i686-pc-mingw32/sys-root/mingw/man and
-#   /usr/i686-pc-mingw32/sys-root/mingw/doc
+#   /usr/x86_64-pc-mingw32/sys-root/man and
+#   /usr/x86_64-pc-mingw32/sys-root/doc
 # but those are both packaging bugs.
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/doc
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/info
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/man
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/man/man{1,2,3,4,5,6,7,8,l,n}
-mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-pc-mingw32/sys-root/mingw/share/themes
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/share
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/share/doc
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/share/info
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/share/man
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/share/man/man{1,2,3,4,5,6,7,8,l,n}
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/share/aclocal
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/share/themes
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/share/cmake
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/share/pkgconfig
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/i686-w64-mingw32/sys-root/mingw/share/xml
+
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/doc
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/info
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/man
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/man/man{1,2,3,4,5,6,7,8,l,n}
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/aclocal
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/themes
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/cmake
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/pkgconfig
+mkdir -p $RPM_BUILD_ROOT%{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/xml
 
 # NB. NOT _libdir
 mkdir -p $RPM_BUILD_ROOT/usr/lib/rpm
-install -m 0755 %{SOURCE4} $RPM_BUILD_ROOT/usr/lib/rpm
-install -m 0755 %{SOURCE5} $RPM_BUILD_ROOT/usr/lib/rpm
-install -m 0755 %{SOURCE9} $RPM_BUILD_ROOT/usr/lib/rpm
+install -m 0755 %{SOURCE6} $RPM_BUILD_ROOT%{_rpmconfigdir}
+install -m 0755 %{SOURCE7} $RPM_BUILD_ROOT%{_rpmconfigdir}
+install -m 0755 %{SOURCE8} $RPM_BUILD_ROOT%{_rpmconfigdir}
+install -m 0755 %{SOURCE13} $RPM_BUILD_ROOT%{_rpmconfigdir}
 
 mkdir -p $RPM_BUILD_ROOT/usr/lib/rpm/fileattrs
-install -m 0644 %{SOURCE10} $RPM_BUILD_ROOT/usr/lib/rpm/fileattrs/
+install -m 0644 %{SOURCE14} $RPM_BUILD_ROOT%{_rpmconfigdir}/fileattrs/
+install -m 0644 %{SOURCE15} $RPM_BUILD_ROOT%{_rpmconfigdir}/fileattrs/
 
-mkdir -p $RPM_BUILD_ROOT%{_datadir}/mingw32
-install -m 644 %{SOURCE8} $RPM_BUILD_ROOT%{_datadir}/mingw32
+mkdir -p $RPM_BUILD_ROOT%{_datadir}/mingw
+install -m 0644 %{SOURCE11} $RPM_BUILD_ROOT%{_datadir}/mingw/
+install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
+
+%files base
+%doc COPYING
+%dir %{_sysconfdir}/rpmlint/
+%config(noreplace) %{_sysconfdir}/rpmlint/mingw-rpmlint.config
+%config(noreplace) %{_sysconfdir}/rpm/macros.mingw
+%{_libexecdir}/mingw-scripts
+%{_rpmconfigdir}/mingw*
+%dir %{_datadir}/mingw/
 
 %files -n mingw32-filesystem
-%doc COPYING
 %config(noreplace) %{_sysconfdir}/rpm/macros.mingw32
 %config(noreplace) %{_sysconfdir}/profile.d/mingw32.sh
-#%config(noreplace) %{_sysconfdir}/profile.d/mingw32.csh
-%dir %{_sysconfdir}/rpmlint
-%config(noreplace) %{_sysconfdir}/rpmlint/mingw32-rpmlint.config
 %{_bindir}/mingw32-configure
-%{_bindir}/mingw32-make
 %{_bindir}/mingw32-cmake
-%{_bindir}/mingw32-qmake-qt4
-%{_libexecdir}/mingw32-scripts
-%{_prefix}/i686-pc-mingw32/
-%{_datadir}/mingw32
-/usr/lib/rpm/mingw32-*
-/usr/lib/rpm/fileattrs/mingw32.attr
+%{_bindir}/mingw32-make
+%{_bindir}/mingw32-pkg-config
+%{_prefix}/i686-w64-mingw32
+%{_rpmconfigdir}/fileattrs/mingw32.attr
+%{_datadir}/mingw/Toolchain-mingw32.cmake
+
+%files -n mingw64-filesystem
+%config(noreplace) %{_sysconfdir}/rpm/macros.mingw64
+%config(noreplace) %{_sysconfdir}/profile.d/mingw64.sh
+%{_bindir}/mingw64-configure
+%{_bindir}/mingw64-cmake
+%{_bindir}/mingw64-make
+%{_bindir}/mingw64-pkg-config
+%{_prefix}/x86_64-w64-mingw32
+%{_rpmconfigdir}/fileattrs/mingw64.attr
+%{_datadir}/mingw/Toolchain-mingw64.cmake
 
 
 %changelog
+* Sat Feb 25 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 95-1
+- Added support for both win32 and win64 targets
+- Fixed rpmlint issues
+- Fixed permissions of the scripts (775 -> 755)
+- Fixed description of the various subpackages
+- Make the various macros compliant with the new packaging guidelines:
+  https://fedorahosted.org/fpc/ticket/71
+- Suppress arch-independent-package-contains-binary-or-object rpmlint
+  errors for static libraries
+- Improved the mingw_configure, mingw_make, mingw_make_install,
+  mingw_cmake and mingw_cmake_kde4 RPM macros so packagers don't need
+  to use quotes anymore when using arguments. Thanks to Kalev Lember
+  for the initial proof of concept
+- Dropped the -mms-bitfields argument from the default CFLAGS as
+  it is enabled by default as of gcc 4.7
+- Replaced the CMake defines QT_HEADERS_DIR and QT_LIBRARY_DIR
+  with QT_BINARY_DIR which is a more proper method to make CMake
+  aware of the location of Qt. Thx to Dominik Schmidt for the hint
+- Make sure CMake can detect the qmake-qt4 binary in /usr/$target/bin
+- Make sure CMake can also detect the (native) Qt tools
+  qdbuscpp2xml and qdbusxml2cpp
+- Added new RPM macros mingw_cmake_kde4, mingw32_cmake_kde4 and mingw64_cmake_kde4
+- Added three new environment variables which can be set to
+  influence the behaviour of the cmake macros:
+  MINGW_CMAKE_ARGS, MINGW32_CMAKE_ARGS and MINGW64_CMAKE_ARGS
+- Dropped the mingw32-qmake-qt4 and mingw64-qmake-qt4 wrapper scripts
+  as they're now provided by the mingw{32,64}-qt-qmake packages
+- Added a new RPM macro: %%{?mingw_package_header}
+  Packagers can use this macro instead of the original boilerplate
+  code which is needed for all mingw packages
+- Made argument passing using the backwards compatibility macro %%{_mingw32_cmake} work
+- Fixed an issue in the mingw_cmake macro where it could point to
+  a non-existant CMakeLists.txt file
+- Fixed a bug in the find-requires script which causes all packages to depend
+  on both the mingw32 and the mingw64 toolchains
+- Split out the RPM macros which require both the mingw{32,64}-filesystem
+  packages in a new file and put it in the mingw-filesystem-base package
+- Generate seperate debuginfo packages for mingw32 and mingw64
+- Set the minimum version of R: mingw{32,64}-filesystem to 70
+- Use the correct FSF-address in some scripts
+- Thanks to all the contributors: Erik van Pienbroek, Kalev Lember, Levente
+  Farkas, Marc-Andre Lureau.
+
 * Thu Feb 23 2012 Kalev Lember <kalevlember@gmail.com> - 69-15
 - Rename the source package to mingw-filesystem (#673784)
 

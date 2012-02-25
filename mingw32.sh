@@ -1,3 +1,3 @@
-# Environment variables for MinGW.
+# Environment variables for cross compilers.
 
-alias mingw32-env='eval `rpm --eval %{_mingw32_env}`'
+alias mingw32-env='eval `rpm --eval %{mingw32_env}`'
