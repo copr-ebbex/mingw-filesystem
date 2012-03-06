@@ -238,6 +238,7 @@ package or when debugging this package.                                  \
 %_mingw32_description          %{mingw32_description}
 %_mingw32_debug_package        %{mingw32_debug_package}
 %_mingw32_debug_install_post   %{mingw_debug_install_post}
+%mingw32_debug_install_post    %{mingw_debug_install_post}
 
 
 # This macro has been dropped from the new guidelines, keep
