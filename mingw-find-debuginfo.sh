@@ -6,8 +6,6 @@ if [ -z "$1" ] ; then BUILDDIR="."
 else BUILDDIR=$1
 fi
 
-if [ "$2" = "old" ] ; then USE_OLD_METHOD=true; else USE_OLD_METHOD=false; fi
-
 for f in `find $RPM_BUILD_ROOT -type f -name "*.exe" -or -name "*.dll"`
 do
 	case $(mingw-objdump -h $f 2>/dev/null | egrep -o '(debug[\.a-z_]*|gnu.version)') in
@@ -27,14 +25,8 @@ do
 	popd
 done
 
-if [ "$USE_OLD_METHOD" = "true" ] ; then
-	find $RPM_BUILD_ROOT -type f -name "*.exe.debug" -or -name "*.dll.debug" |
-            sed -n -e "s#^$RPM_BUILD_ROOT##p" > $BUILDDIR/debugfiles.list
-else
-	shift
-	for target in $@; do
-		prefix=`rpm --eval "%{${target}_prefix}"`
-		find $RPM_BUILD_ROOT$prefix -type f -name "*.exe.debug" -or -name "*.dll.debug" |
-			sed -n -e "s#^$RPM_BUILD_ROOT##p" > $BUILDDIR/${target}-debugfiles.list
-	done
-fi
+for target in $@; do
+	prefix=`rpm --eval "%{${target}_prefix}"`
+	find $RPM_BUILD_ROOT$prefix -type f -name "*.exe.debug" -or -name "*.dll.debug" |
+		sed -n -e "s#^$RPM_BUILD_ROOT##p" > $BUILDDIR/${target}-debugfiles.list
+done

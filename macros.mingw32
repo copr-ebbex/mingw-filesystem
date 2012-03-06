@@ -237,13 +237,8 @@ package or when debugging this package.                                  \
 %_mingw32_cmake                %{mingw32_cmake}
 %_mingw32_description          %{mingw32_description}
 %_mingw32_debug_package        %{mingw32_debug_package}
+%_mingw32_debug_install_post   %{mingw_debug_install_post}
 
-# The old implementation of the _mingw32_debug_package macro isn't
-# forward-compatible with the new implementation using mingw_debug_package
-# so keep the old implementation here for backwards compatibility
-%_mingw32_debug_install_post   \
-   %{mingw_finddebuginfo} %{_builddir}/%{?buildsubdir} old\
-%{nil}
 
 # This macro has been dropped from the new guidelines, keep
 # it here around for backwards compatibility
