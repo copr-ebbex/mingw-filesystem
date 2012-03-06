@@ -236,25 +236,13 @@ package or when debugging this package.                                  \
 %_mingw32_make                 %{mingw32_make}
 %_mingw32_cmake                %{mingw32_cmake}
 %_mingw32_description          %{mingw32_description}
+%_mingw32_debug_package        %{mingw32_debug_package}
 
 # The old implementation of the _mingw32_debug_package macro isn't
 # forward-compatible with the new implementation using mingw_debug_package
 # so keep the old implementation here for backwards compatibility
 %_mingw32_debug_install_post   \
    %{mingw_finddebuginfo} %{_builddir}/%{?buildsubdir} old\
-%{nil}
-
-%_mingw32_debug_package(n:) \
-%define __mingw32_debug_pkg_name %{-n*}%{!-n:%{_mingw32_pkg_name}}-debuginfo \
-%package -n %{__mingw32_debug_pkg_name} \
-Summary: Debug information for package %{name} \
-Group: Development/Debug \
-%description -n %{__mingw32_debug_pkg_name} \
-This package provides debug information for package %{_mingw32_pkg_name}.\
-Debug information is useful when developing applications that use this\
-package or when debugging this package.\
-%files -n %{__mingw32_debug_pkg_name} -f debugfiles.list\
-%defattr(-,root,root,-)\
 %{nil}
 
 # This macro has been dropped from the new guidelines, keep

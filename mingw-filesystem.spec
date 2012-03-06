@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        95
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -244,6 +244,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Tue Mar 06 2012 Kalev Lember <kalevlember@gmail.com> - 95-3
+- Merge copy-n-paste duplicate %%mingw32_debug_package code
+
 * Tue Feb 28 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 95-2
 - Fixed broken summary tags
 
