@@ -2,9 +2,13 @@
 # mingw-find-debuginfo.sh - automagically generate debug info and file list
 # for inclusion in an rpm spec file for mingw-* packages.
 
-if [ -z "$1" ] ; then BUILDDIR="."
-else BUILDDIR=$1
+if [ "$#" -lt 2 ] ; then
+    echo "Usage: $0 <BUILDDIR> [TARGET]..."
+    exit 1
 fi
+
+BUILDDIR=$1
+shift
 
 for f in `find $RPM_BUILD_ROOT -type f -name "*.exe" -or -name "*.dll"`
 do

@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        95
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -250,6 +250,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Fri Mar 16 2012 Kalev Lember <kalevlember@gmail.com> - 95-6
+- Fix warnings during debuginfo generation
+
 * Fri Mar 16 2012 Kalev Lember <kalevlember@gmail.com> - 95-5
 - Simplify the mingw_make_install macro, also moving it to the deprecated
   section
