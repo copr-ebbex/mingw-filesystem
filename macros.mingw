@@ -51,16 +51,6 @@ make -C build_win64$MINGW_BUILDDIR_SUFFIX $@}          \
 }                                                      \
 run_mingw_make
 
-%mingw_make_install                                    \
-run_mingw_make_install()                               \
-{                                                      \
-%{?mingw_build_win32:                                  \
-make -C build_win32$MINGW_BUILDDIR_SUFFIX install $@}  \
-%{?mingw_build_win64:                                  \
-make -C build_win64$MINGW_BUILDDIR_SUFFIX install $@}  \
-}                                                      \
-run_mingw_make_install
-
 %mingw_cmake                            \
 run_mingw_cmake()                       \
 {                                       \
@@ -93,3 +83,5 @@ popd }                                  \
 }                                       \
 run_mingw_cmake_kde4
 
+# Deprecated:
+%mingw_make_install         %mingw_make install
