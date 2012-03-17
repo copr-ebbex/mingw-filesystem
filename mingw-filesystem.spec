@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        95
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -27,8 +27,10 @@ Source13:       mingw-find-lang.sh
 Source14:       mingw32.attr
 Source15:       mingw64.attr
 # generated with:
-# ls -1 /usr/lib64/wine/fakedlls | grep "\.dll$" >standard-dlls
-Source16:       standard-dlls
+# (rpm -ql mingw32-crt | grep '\.a$' | while read f ; do i686-w64-mingw32-dlltool   -I $f 2>/dev/null ; done) | sort | uniq | tr A-Z a-z > standard-dlls-mingw32
+Source16:       standard-dlls-mingw32
+# (rpm -ql mingw64-crt | grep '\.a$' | while read f ; do x86_64-w64-mingw32-dlltool -I $f 2>/dev/null ; done) | sort | uniq | tr A-Z a-z > standard-dlls-mingw64
+Source17:       standard-dlls-mingw64
 
 
 %description
@@ -78,9 +80,6 @@ Requires:       %{name}-base = %{version}-%{release}
 #
 Provides:       %(sed "s/\(.*\)/mingw32(\1) /g" %{SOURCE16} | tr "\n" " ")
 
-# Wine currently doesn't implement ksuser.dll, so add it manually here
-Provides:       mingw32(ksuser.dll)
-
 %description -n mingw32-filesystem
 This package contains the base filesystem layout, RPM macros and
 environment for all Fedora MinGW packages.
@@ -94,10 +93,7 @@ This environment is maintained by the Fedora MinGW SIG at:
 Summary:        MinGW cross compiler base filesystem and environment for the win64 target
 Requires:       %{name}-base = %{version}-%{release}
 
-Provides:       %(sed "s/\(.*\)/mingw64(\1) /g" %{SOURCE16} | tr "\n" " ")
-
-# Wine currently doesn't implement ksuser.dll, so add it manually here
-Provides:       mingw64(ksuser.dll)
+Provides:       %(sed "s/\(.*\)/mingw64(\1) /g" %{SOURCE17} | tr "\n" " ")
 
 %description -n mingw64-filesystem
 This package contains the base filesystem layout, RPM macros and
@@ -250,6 +246,10 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Sat Mar 17 2012 Kalev Lember <kalevlember@gmail.com> - 95-8
+- Generate the list of mingw32(...) and mingw64(...) DLL name provides from
+  mingw-crt import libraries
+
 * Sat Mar 17 2012 Kalev Lember <kalevlember@gmail.com> - 95-7
 - Define mingw_build_win32/win64 in system macros, so that each
   individual package wouldn't have to
