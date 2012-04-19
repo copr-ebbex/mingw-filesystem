@@ -37,13 +37,13 @@ run_mingw_configure()                                  \
 %if 0%{?mingw_build_win32} == 1                        \
 mkdir build_win32$MINGW_BUILDDIR_SUFFIX                \
 pushd build_win32$MINGW_BUILDDIR_SUFFIX                \
-    %{?mingw32_configure} $@                           \
+    %{?mingw32_configure} "$@"                         \
 popd                                                   \
 %endif                                                 \
 %if 0%{?mingw_build_win64} == 1                        \
 mkdir build_win64$MINGW_BUILDDIR_SUFFIX                \
 pushd build_win64$MINGW_BUILDDIR_SUFFIX                \
-    %{?mingw64_configure} $@                           \
+    %{?mingw64_configure} "$@"                         \
 popd                                                   \
 %endif                                                 \
 }                                                      \
@@ -53,10 +53,10 @@ run_mingw_configure
 run_mingw_make()                                       \
 {                                                      \
 %if 0%{?mingw_build_win32} == 1                        \
-make -C build_win32$MINGW_BUILDDIR_SUFFIX $@           \
+make -C build_win32$MINGW_BUILDDIR_SUFFIX "$@"         \
 %endif                                                 \
 %if 0%{?mingw_build_win64} == 1                        \
-make -C build_win64$MINGW_BUILDDIR_SUFFIX $@           \
+make -C build_win64$MINGW_BUILDDIR_SUFFIX "$@"         \
 %endif                                                 \
 }                                                      \
 run_mingw_make
@@ -67,13 +67,13 @@ run_mingw_cmake()                       \
 %if 0%{?mingw_build_win32} == 1         \
 mkdir build_win32$suffix                \
 pushd build_win32$suffix                \
-    %{?mingw32_cmake $@}                \
+    %{?mingw32_cmake "$@"}              \
 popd                                    \
 %endif                                  \
 %if 0%{?mingw_build_win64} == 1         \
 mkdir build_win64$suffix                \
 pushd build_win64$suffix                \
-    %{?mingw64_cmake $@}                \
+    %{?mingw64_cmake "$@"}              \
 popd                                    \
 %endif                                  \
 }                                       \
@@ -85,13 +85,13 @@ run_mingw_cmake_kde4()                  \
 %if 0%{?mingw_build_win32} == 1         \
 mkdir build_win32$suffix                \
 pushd build_win32$suffix                \
-    %{?mingw32_cmake_kde4 $@}           \
+    %{?mingw32_cmake_kde4 "$@"}         \
 popd                                    \
 %endif                                  \
 %if 0%{?mingw_build_win64} == 1         \
 mkdir build_win64$suffix                \
 pushd build_win64$suffix                \
-    %{?mingw64_cmake_kde4 $@}           \
+    %{?mingw64_cmake_kde4 "$@"}         \
 popd                                    \
 %endif                                  \
 }                                       \

@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        95
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -246,6 +246,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Thu Apr 19 2012 Kalev Lember <kalevlember@gmail.com> - 95-9
+- Fix whitespace handling in %%mingw_configure and friends
+
 * Sat Mar 17 2012 Kalev Lember <kalevlember@gmail.com> - 95-8
 - Generate the list of mingw32(...) and mingw64(...) DLL name provides from
   mingw-crt import libraries
