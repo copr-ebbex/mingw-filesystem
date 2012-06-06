@@ -78,7 +78,7 @@
   fi; \
   LDFLAGS="${MINGW32_LDFLAGS:-%mingw32_ldflags}"; export LDFLAGS; \
   for i in `ls %{mingw32_bindir}/*|grep -- "-config\$"` ; do \
-    x=`basename $i|tr "a-z+-" "A-ZX_"`; \
+    x=`basename $i|tr "a-z+-." "A-ZX_"`; \
     declare -x $x="$i" ; export $x; \
   done; \
   unset x i

@@ -31,6 +31,9 @@ done
 
 for target in $@; do
 	prefix=`rpm --eval "%{${target}_prefix}"`
+	if [ ! -d $RPM_BUILD_ROOT$prefix ] ; then
+		continue
+	fi
 	find $RPM_BUILD_ROOT$prefix -type f -name "*.exe.debug" -or -name "*.dll.debug" |
 		sed -n -e "s#^$RPM_BUILD_ROOT##p" > $BUILDDIR/${target}-debugfiles.list
 done
