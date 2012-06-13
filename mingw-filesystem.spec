@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        95
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -246,6 +246,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Wed Jun 13 2012 Kalev Lember <kalevlember@gmail.com> - 95-11
+- Fix syntax error in mingw64_env macro, thanks to Akira TAGOH (#831534)
+
 * Wed Jun  6 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 95-10
 - Prevent errors when the folders %%{mingw32_prefix} or %%{mingw64_prefix} are missing
 - Fix parse error when -config files containing a . are available
