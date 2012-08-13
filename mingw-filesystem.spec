@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        95
-Release:        12%{?dist}
+Release:        13%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -246,7 +246,11 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
-* Fri Jul 20 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
+* Tue Jul 24 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 95-13
+- Make sure the %%mingw_cmake and %%mingw_cmake_kde4 macros respect the
+  environment variable MINGW_BUILDDIR_SUFFIX
+
+* Fri Jul 20 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 95-12
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_18_Mass_Rebuild
 
 * Wed Jun 13 2012 Kalev Lember <kalevlember@gmail.com> - 95-11
