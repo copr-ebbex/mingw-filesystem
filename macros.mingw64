@@ -140,7 +140,7 @@
         -DCMAKE_TOOLCHAIN_FILE=/usr/share/mingw/Toolchain-mingw64.cmake \\\
         ${MINGW_CMAKE_ARGS} \\\
         ${MINGW64_CMAKE_ARGS} \\\
-        $@ $__mingw64_topdir
+        "$@" $__mingw64_topdir
 
 %mingw64_cmake_kde4 %{mingw64_env} ; \
   if test -f CMakeLists.txt; then __mingw64_topdir=.; \\\
@@ -159,7 +159,7 @@
         -DCMAKE_TOOLCHAIN_FILE=/usr/share/mingw/Toolchain-mingw64.cmake \\\
         ${MINGW_CMAKE_ARGS} \\\
         ${MINGW64_CMAKE_ARGS} \\\
-        $@ $__mingw64_topdir
+        "$@" $__mingw64_topdir
 
 %mingw64_qmake_qt4 %{mingw64_env} ; \
   /usr/bin/mingw64-qmake-qt4

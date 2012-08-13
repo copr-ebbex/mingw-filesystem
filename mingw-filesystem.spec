@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        95
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -246,6 +246,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Mon Aug 13 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 95-14
+- Fix the handling of quoted arguments in the cmake macros
+
 * Tue Jul 24 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 95-13
 - Make sure the %%mingw_cmake and %%mingw_cmake_kde4 macros respect the
   environment variable MINGW_BUILDDIR_SUFFIX
