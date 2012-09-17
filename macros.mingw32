@@ -161,8 +161,8 @@
         ${MINGW32_CMAKE_ARGS} \\\
         "$@" $__mingw32_topdir
 
-%mingw32_qmake_qt4 %{mingw32_env} ; \
-  /usr/bin/mingw32-qmake-qt4
+%mingw32_qmake_qt4 /usr/bin/mingw32-qmake-qt4
+%mingw32_qmake_qt5 /usr/bin/mingw32-qmake-qt5
 
 %mingw32_description This is the cross-compiled version of this library / tool.\
 You should only install this package if you want to cross-compile programs for \

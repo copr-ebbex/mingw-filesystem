@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           mingw-filesystem
-Version:        95
-Release:        14%{?dist}
+Version:        96
+Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -246,6 +246,12 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Mon Sep 17 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 96-1
+- Added new macros for Qt5 support, %%mingw32_qmake_qt5, %%mingw64_qmake_qt5,
+  %%mingw_qmake_qt4 and %%mingw_qmake_qt5
+- It isn't necessary to call %%mingw32_env / %%mingw64_env any more
+  in the %%mingw32_qmake_qt4 and %%mingw64_qmake_qt4 macros
+
 * Mon Aug 13 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 95-14
 - Fix the handling of quoted arguments in the cmake macros
 
