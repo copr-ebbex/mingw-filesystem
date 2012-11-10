@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        96
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -79,6 +79,7 @@ Requires:       %{name}-base = %{version}-%{release}
 # it comes out the same either way.
 #
 Provides:       %(sed "s/\(.*\)/mingw32(\1) /g" %{SOURCE16} | tr "\n" " ")
+Provides:       mingw32(mscoree.dll)
 
 %description -n mingw32-filesystem
 This package contains the base filesystem layout, RPM macros and
@@ -94,6 +95,7 @@ Summary:        MinGW cross compiler base filesystem and environment for the win
 Requires:       %{name}-base = %{version}-%{release}
 
 Provides:       %(sed "s/\(.*\)/mingw64(\1) /g" %{SOURCE17} | tr "\n" " ")
+Provides:       mingw64(mscoree.dll)
 
 %description -n mingw64-filesystem
 This package contains the base filesystem layout, RPM macros and
@@ -246,6 +248,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Sat Nov 10 2012 Kalev Lember <kalevlember@gmail.com> - 96-2
+- Add provides for mscoree.dll and regenerate the standard-dlls file
+
 * Mon Sep 17 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 96-1
 - Added new macros for Qt5 support, %%mingw32_qmake_qt5, %%mingw64_qmake_qt5,
   %%mingw_qmake_qt4 and %%mingw_qmake_qt5

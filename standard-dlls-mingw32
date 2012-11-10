@@ -7,6 +7,7 @@ avifil32.dll
 bcrypt.dll
 bootvid.dll
 bthprops.cpl
+cabinet.dll
 cap.dll
 cfgmgr32.dll
 classpnp.sys
@@ -154,6 +155,7 @@ msimg32.dll
 mstask.dll
 msvcp60.dll
 msvcr100.dll
+msvcr110.dll
 msvcr80.dll
 msvcr90d.dll
 msvcr90.dll
@@ -258,6 +260,7 @@ wevtapi.dll
 wevtfwd.dll
 win32k.sys
 win32spl.dll
+winhttp.dll
 wininet.dll
 winmm.dll
 winscard.dll
