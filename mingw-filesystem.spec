@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        96
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -248,6 +248,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Mon Dec  3 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 96-3
+- Added support for RHEL6
+
 * Sat Nov 10 2012 Kalev Lember <kalevlember@gmail.com> - 96-2
 - Add provides for mscoree.dll and regenerate the standard-dlls file
 
