@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           mingw-filesystem
-Version:        96
-Release:        3%{?dist}
+Version:        97
+Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -248,6 +248,11 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Sun Dec 16 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 97-1
+- Added support for using the environment variables MINGW32_MAKE_ARGS and
+  MINGW64_MAKE_ARGS. These environment variables can be used to  provide
+  additional target-specific arguments when using the %%mingw_make macro
+
 * Mon Dec  3 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 96-3
 - Added support for RHEL6
 
