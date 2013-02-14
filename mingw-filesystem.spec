@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        97
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -248,6 +248,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Thu Feb 14 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
+
 * Sun Dec 16 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 97-1
 - Added support for using the environment variables MINGW32_MAKE_ARGS and
   MINGW64_MAKE_ARGS. These environment variables can be used to  provide
