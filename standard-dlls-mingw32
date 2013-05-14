@@ -35,7 +35,9 @@ d3dcompiler_40.dll
 d3dcompiler_41.dll
 d3dcompiler_42.dll
 d3dcompiler_43.dll
+d3dcompiler_46.dll
 d3dcompiler.dll
+d3dcsx_46.dll
 d3dcsxd_43.dll
 d3dim.dll
 d3drm.dll
@@ -79,6 +81,9 @@ davclnt.dll
 dbgeng.dll
 dbghelp.dll
 ddraw.dll
+devmgr.dll
+devobj.dll
+devrtl.dll
 dhcpcsvc6.dll
 dhcpcsvc.dll
 dhcpsapi.dll

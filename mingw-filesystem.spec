@@ -261,6 +261,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 - Bumped the minimum required version of mingw{32,64}-filesystem
   to >= 95 in built mingw packages as this is the first version of
   which was introduced in Fedora with a stable interface
+- Updated the list of DLLs which are part of the Win32 API with
+  the libraries d3dcompiler_46.dll, d3dcsx_46.dll, davclnt.dll,
+  devmgr.dll, devobj.dll and devrtl.dll
 
 * Thu Feb 28 2013 Ralf Corsépius <corsepiu@fedoraproject.org> - 97-3
 - Remove %%config from %%{_sysconfdir}/rpm/macros.*

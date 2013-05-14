@@ -152,7 +152,9 @@ d3dcompiler_40.dll
 d3dcompiler_41.dll
 d3dcompiler_42.dll
 d3dcompiler_43.dll
+d3dcompiler_46.dll
 d3dcompiler.dll
+d3dcsx_46.dll
 d3dcsxd_43.dll
 d3dx10_33.dll
 d3dx10_34.dll
@@ -205,6 +207,8 @@ deskmon.dll
 deskperf.dll
 devenum.dll
 devmgr.dll
+devobj.dll
+devrtl.dll
 dfrgifcps.dll
 dfrgsnap.dll
 dfrgui.dll
