@@ -32,7 +32,7 @@ for target in $targets; do
 
 	# Add a dependency on filesystem and crt if necessary
 	if [ $dll_found = true ]; then
-		echo "${target}-filesystem >= 83"
+		echo "${target}-filesystem >= 95"
 		echo "${target}-crt"
 	fi
 
