@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           mingw-filesystem
-Version:        97
-Release:        3%{?dist}
+Version:        98
+Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -248,6 +248,17 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Sun May 12 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 98-1
+- Removed the use of the environment variable PKG_CONFIG_LIBDIR
+  While building binaries the tool {i686,x86_64}-w64-mingw32-pkg-config
+  should be used to find out pkg-config information
+  The environment variable PKG_CONFIG already automatically points
+  to the right cross-compiler aware version of pkg-config when
+  the mingw{32,64}-pkg-config packages are installed
+- Fixes compilation of mingw-gtk3 3.9.0 (GNOME BZ #699690)
+- Automatically add R: mingw{32,64}-pkg-config tags when .pc files
+  are detected while building mingw packages
+
 * Thu Feb 28 2013 Ralf Corsépius <corsepiu@fedoraproject.org> - 97-3
 - Remove %%config from %%{_sysconfdir}/rpm/macros.*
   (https://fedorahosted.org/fpc/ticket/259).

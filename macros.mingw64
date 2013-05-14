@@ -57,7 +57,6 @@
   fi; \
   PATH="%{mingw64_bindir}:$PATH_ORIG"; export PATH; \
   HOST_CC=gcc; export HOST_CC; \
-  PKG_CONFIG_LIBDIR="%{mingw64_libdir}/pkgconfig:%{mingw64_datadir}/pkgconfig"; export PKG_CONFIG_LIBDIR; \
   unset PKG_CONFIG_PATH; \
   _PREFIX="%{_bindir}/%{mingw64_target}-"; \
   for i in `ls -1 ${_PREFIX}* | grep -v 'gcc-'`; do \
