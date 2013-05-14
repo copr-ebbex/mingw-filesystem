@@ -645,32 +645,32 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 - Allow '-' in DLL names.
 - More accurate detection of DLLs in requires/provides scripts.
 
-* Mon Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 17-1
+* Thu Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 17-1
 - Automatically add mingw-filesystem and mingw-runtime requires.
 - Add --prefix to _mingw_configure macro.
 - Three backslashes required on each continuation line in RPM macros.
 
-* Mon Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 14-1
+* Thu Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 14-1
 - Fix path to mingw-find-requires/provides scripts.
 
-* Mon Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 12-1
+* Thu Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 12-1
 - Put CFLAGS on a single line to avoid problems in some configure scripts.
 
-* Mon Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 10-1
+* Thu Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 10-1
 - Provides certain base Windows DLLs (not literally).
 
-* Mon Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 9-1
+* Thu Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 9-1
 - Include RPM dependency generators and definitions.
 
-* Mon Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 4-1
+* Thu Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 4-1
 - Add _mingw_cc/cflags/etc. and _mingw_configure macros.
 
-* Mon Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 3-1
+* Thu Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 3-1
 - Add _mingw_host macro.
 
-* Mon Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 2-1
+* Thu Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 2-1
 - Add _mingw_sysroot macro.
 - Add _mingw_target macro.
 
-* Mon Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 1-1
+* Thu Sep  4 2008 Richard W.M. Jones <rjones@redhat.com> - 1-1
 - Basic filesystem layout.
