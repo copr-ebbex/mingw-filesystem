@@ -2,7 +2,7 @@
 
 Name:           mingw-filesystem
 Version:        98
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -248,6 +248,12 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Sun Jun  2 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 98-2
+- Only set the environment variable PKG_CONFIG_LIBDIR when
+  using the macros %%mingw32_cmake, %%mingw32_cmake_kde4,
+  %%mingw64_cmake or %%mingw64_cmake_kde4
+- Fixes FTBFS of the mingw-matahari package
+
 * Sun May 12 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 98-1
 - Removed the use of the environment variable PKG_CONFIG_LIBDIR
   While building binaries the tool {i686,x86_64}-w64-mingw32-pkg-config
