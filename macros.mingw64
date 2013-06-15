@@ -33,8 +33,6 @@
 %mingw64_addr2line       %{mingw64_target}-addr2line
 %mingw64_ar              %{mingw64_target}-ar
 %mingw64_as              %{mingw64_target}-as
-%mingw64_c++             %{mingw64_target}-c++
-%mingw64_c++filt         %{mingw64_target}-c++filt
 %mingw64_dlltool         %{mingw64_target}-dlltool
 %mingw64_dllwrap         %{mingw64_target}-dllwrap
 %mingw64_gcov            %{mingw64_target}-gcov

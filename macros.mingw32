@@ -33,8 +33,6 @@
 %mingw32_addr2line       %{mingw32_target}-addr2line
 %mingw32_ar              %{mingw32_target}-ar
 %mingw32_as              %{mingw32_target}-as
-%mingw32_c++             %{mingw32_target}-c++
-%mingw32_c++filt         %{mingw32_target}-c++filt
 %mingw32_dlltool         %{mingw32_target}-dlltool
 %mingw32_dllwrap         %{mingw32_target}-dllwrap
 %mingw32_gcov            %{mingw32_target}-gcov
@@ -214,8 +212,6 @@ package or when debugging this package.                                  \
 %_mingw32_addr2line            %{mingw32_addr2line}
 %_mingw32_ar                   %{mingw32_ar}
 %_mingw32_as                   %{mingw32_as}
-%_mingw32_c++                  %{mingw32_c++}
-%_mingw32_c++filt              %{mingw32_c++filt}
 %_mingw32_dlltool              %{mingw32_dlltool}
 %_mingw32_dllwrap              %{mingw32_dllwrap}
 %_mingw32_gcov                 %{mingw32_gcov}

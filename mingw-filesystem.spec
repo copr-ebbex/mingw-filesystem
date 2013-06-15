@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           mingw-filesystem
-Version:        98
-Release:        2%{?dist}
+Version:        99
+Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -248,6 +248,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Sat Jun 15 2013 Kalev Lember <kalevlember@gmail.com> - 99-1
+- Remove invalid macros with '++' in the name
+
 * Sun Jun  2 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 98-2
 - Only set the environment variable PKG_CONFIG_LIBDIR when
   using the macros %%mingw32_cmake, %%mingw32_cmake_kde4,
