@@ -7,7 +7,7 @@
 
 Name:           mingw-filesystem
 Version:        99
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -309,6 +309,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
+
 * Sat Feb  8 2014 Erik van Pienbroek <epienbro@fedoraproject.org> - 99-4
 - Place the RPM macros in /usr/lib/rpm/macros.d when using a modern RPM
 
