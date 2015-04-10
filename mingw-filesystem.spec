@@ -322,6 +322,8 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
   * Removed the rpath references as mingw doesn't support rpath
   * Allow verbose CMake output to be disabled by setting the
     environment variable MINGW_CMAKE_NO_VERBOSE (RHBZ #987644)
+  * When calling the mingw32-cmake and mingw64-cmake wrapper
+    scripts don't use verbose CMake output by default
 
 * Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
