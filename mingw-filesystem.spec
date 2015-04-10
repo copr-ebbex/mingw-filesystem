@@ -314,6 +314,7 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
   * The toolchain files /usr/share/data/mingw/toolchain-mingw32.cmake
     and /usr/share/data/mingw/toolchain-mingw64.cmake don't have
     an uppercase character in their file name any more
+  * Add CMAKE_SYSTEM_PROCESSOR to the CMake toolchain files
 
 * Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
