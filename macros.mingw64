@@ -120,45 +120,32 @@
 	mandir=%{mingw64_mandir} \\\
 	infodir=%{mingw64_infodir}
 
-%mingw64_cmake %{mingw64_env} ; \
+%mingw64_cmake_generic %{mingw64_env} ; \
   PKG_CONFIG_LIBDIR="%{mingw64_libdir}/pkgconfig:%{mingw64_datadir}/pkgconfig"; export PKG_CONFIG_LIBDIR; \
   if test -f CMakeLists.txt; then __mingw64_topdir=.; \\\
   elif test -f ../CMakeLists.txt; then __mingw64_topdir=..; \\\
   else __mingw64_topdir=""; fi; \\\
   PATH=%{_prefix}/%{mingw64_target}/bin:$PATH %__cmake \\\
+        -DCMAKE_TOOLCHAIN_FILE=/usr/share/mingw/toolchain-mingw64.cmake \\\
         -DCMAKE_VERBOSE_MAKEFILE=ON \\\
-        -DCMAKE_INSTALL_PREFIX:PATH=%{mingw64_prefix} \\\
-        -DCMAKE_INSTALL_LIBDIR:PATH=%{mingw64_libdir} \\\
-        -DINCLUDE_INSTALL_DIR:PATH=%{mingw64_includedir} \\\
+        -DBUILD_SHARED_LIBS:BOOL=ON \\\
+        %{?_cmake_skip_rpath} \\\
         -DLIB_INSTALL_DIR:PATH=%{mingw64_libdir} \\\
         -DSYSCONF_INSTALL_DIR:PATH=%{mingw64_sysconfdir} \\\
         -DSHARE_INSTALL_PREFIX:PATH=%{mingw64_datadir} \\\
-        %{?_cmake_skip_rpath} \\\
-        -DBUILD_SHARED_LIBS:BOOL=ON \\\
-        -DCMAKE_TOOLCHAIN_FILE=/usr/share/mingw/toolchain-mingw64.cmake \\\
+        -DCMAKE_INSTALL_PREFIX:PATH=%{mingw64_prefix} \\\
+        -DCMAKE_INSTALL_LIBDIR:PATH=%{mingw64_libdir} \\\
         ${MINGW_CMAKE_ARGS} \\\
         ${MINGW64_CMAKE_ARGS} \\\
         "$@" $__mingw64_topdir
 
-%mingw64_cmake_kde4 %{mingw64_env} ; \
-  PKG_CONFIG_LIBDIR="%{mingw64_libdir}/pkgconfig:%{mingw64_datadir}/pkgconfig"; export PKG_CONFIG_LIBDIR; \
-  if test -f CMakeLists.txt; then __mingw64_topdir=.; \\\
-  elif test -f ../CMakeLists.txt; then __mingw64_topdir=..; \\\
-  else __mingw64_topdir=""; fi; \\\
-  %__cmake \\\
-        -DCMAKE_VERBOSE_MAKEFILE=ON \\\
-        -DCMAKE_INSTALL_PREFIX:PATH=%{mingw64_prefix} \\\
-        -DCMAKE_INSTALL_LIBDIR:PATH=%{mingw64_libdir} \\\
-        -DINCLUDE_INSTALL_DIR:PATH=%{mingw64_includedir}/kde4 \\\
-        -DLIB_INSTALL_DIR:PATH=%{mingw64_libdir} \\\
-        -DSYSCONF_INSTALL_DIR:PATH=%{mingw64_sysconfdir} \\\
-        -DSHARE_INSTALL_PREFIX:PATH=%{mingw64_datadir} \\\
-        %{?_cmake_skip_rpath} \\\
-        -DBUILD_SHARED_LIBS:BOOL=ON \\\
-        -DCMAKE_TOOLCHAIN_FILE=/usr/share/mingw/Toolchain-mingw64.cmake \\\
-        ${MINGW_CMAKE_ARGS} \\\
-        ${MINGW64_CMAKE_ARGS} \\\
-        "$@" $__mingw64_topdir
+%mingw64_cmake \
+  MINGW64_CMAKE_ARGS="${MINGW64_CMAKE_ARGS} -DINCLUDE_INSTALL_DIR:PATH=%{mingw64_includedir}" \
+  %mingw64_cmake_generic
+
+%mingw64_cmake_kde4 \
+  MINGW64_CMAKE_ARGS="${MINGW64_CMAKE_ARGS} -DINCLUDE_INSTALL_DIR:PATH=%{mingw64_includedir}/kde4" \
+  %mingw64_cmake_generic
 
 %mingw64_qmake_qt4 /usr/bin/mingw64-qmake-qt4
 %mingw64_qmake_qt5 /usr/bin/mingw64-qmake-qt5

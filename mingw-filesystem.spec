@@ -317,6 +317,8 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
   * Add CMAKE_SYSTEM_PROCESSOR to the CMake toolchain files
   * Removed Boost_COMPILER from the CMake toolchain files as
     it was unused and broken anyway
+  * Made the RPM macros mingw32_cmake, mingw32_cmake_kde4,
+    mingw64_cmake and mingw64_cmake_kde4 more generic
 
 * Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
