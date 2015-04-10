@@ -30,6 +30,15 @@ else
     NAME="`basename $0|tr -- - _`"
 fi
 
+# When using the CMake wrappers, prevent CFLAGS and CXXFLAGS from being set
+# unless they're already set in the current environment (RHBZ #1136069)
+if [[ $NAME == *cmake* ]] ; then
+    MINGW32_CFLAGS=${MINGW32_CFLAGS:-""}
+    MINGW32_CXXFLAGS=${MINGW32_CXXFLAGS:-""}
+    MINGW64_CFLAGS=${MINGW64_CFLAGS:-""}
+    MINGW64_CXXFLAGS=${MINGW64_CXXFLAGS:-""}
+fi
+
 # NOTE: The use of 'eval' in combination with '$@' is a potential security risk
 #       We should find a more safe replacement for this command
 #       Suggestions are welcome at the Fedora MinGW mailing list
