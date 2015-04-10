@@ -330,6 +330,7 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
   * Don't set LIB_INSTALL_DIR any more in the CMake macros
     as it breaks CPack and isn't needed by any of the
     Fedora MinGW packages (RHBZ #1152696)
+- Accept empty MINGW{32,64}_{C,CPP,CXX}FLAGS environment variables
 
 * Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild

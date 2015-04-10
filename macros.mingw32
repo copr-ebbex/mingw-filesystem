@@ -63,11 +63,11 @@
   done; \
   unset _PREFIX; \
   CC="${MINGW32_CC:-%mingw32_cc}"; export CC; \
-  CFLAGS="${MINGW32_CFLAGS:-%mingw32_cflags}"; export CFLAGS; \
-  CPPFLAGS="${MINGW32_CPPFLAGS:-%mingw32_cppflags}"; export CPPFLAGS; \
+  CFLAGS="${MINGW32_CFLAGS-%mingw32_cflags}"; export CFLAGS; \
+  CPPFLAGS="${MINGW32_CPPFLAGS-%mingw32_cppflags}"; export CPPFLAGS; \
   if [ -x "%{_bindir}/%{mingw32_cxx}" ]; then \
     CXX="${MINGW32_CXX:-%mingw32_cxx}"; export CXX; \
-    CXXFLAGS="${MINGW32_CXXFLAGS:-%mingw32_cflags}"; export CXXFLAGS; \
+    CXXFLAGS="${MINGW32_CXXFLAGS-%mingw32_cflags}"; export CXXFLAGS; \
   else \
     CXX=; export CXX; \
     ac_cv_prog_CXX=no; export ac_cv_prog_CXX; \
