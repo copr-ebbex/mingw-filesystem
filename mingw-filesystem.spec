@@ -327,6 +327,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
   * When using the CMake wrappers, prevent CFLAGS and CXXFLAGS
     from being set unless they're already set in the current
     environment (RHBZ #1136069)
+  * Don't set LIB_INSTALL_DIR any more in the CMake macros
+    as it breaks CPack and isn't needed by any of the
+    Fedora MinGW packages (RHBZ #1152696)
 
 * Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
