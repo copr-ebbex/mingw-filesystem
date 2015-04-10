@@ -129,7 +129,6 @@
         -DCMAKE_TOOLCHAIN_FILE=/usr/share/mingw/toolchain-mingw32.cmake \\\
         -DCMAKE_VERBOSE_MAKEFILE=ON \\\
         -DBUILD_SHARED_LIBS:BOOL=ON \\\
-        %{?_cmake_skip_rpath} \\\
         -DLIB_INSTALL_DIR:PATH=%{mingw32_libdir} \\\
         -DSYSCONF_INSTALL_DIR:PATH=%{mingw32_sysconfdir} \\\
         -DSHARE_INSTALL_PREFIX:PATH=%{mingw32_datadir} \\\
