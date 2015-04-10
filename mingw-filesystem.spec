@@ -6,8 +6,8 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        99
-Release:        5%{?dist}
+Version:        100
+Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -26,8 +26,8 @@ Source7:        mingw-find-requires.sh
 Source8:        mingw-find-provides.sh
 Source9:        mingw-scripts.sh
 Source10:       mingw-rpmlint.config
-Source11:       Toolchain-mingw32.cmake
-Source12:       Toolchain-mingw64.cmake
+Source11:       toolchain-mingw32.cmake
+Source12:       toolchain-mingw64.cmake
 Source13:       mingw-find-lang.sh
 Source14:       mingw32.attr
 Source15:       mingw64.attr
@@ -294,7 +294,7 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 %{_bindir}/mingw32-pkg-config
 %{_prefix}/i686-w64-mingw32
 %{_rpmconfigdir}/fileattrs/mingw32.attr
-%{_datadir}/mingw/Toolchain-mingw32.cmake
+%{_datadir}/mingw/toolchain-mingw32.cmake
 
 %files -n mingw64-filesystem
 %{macrosdir}/macros.mingw64
@@ -305,10 +305,16 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 %{_bindir}/mingw64-pkg-config
 %{_prefix}/x86_64-w64-mingw32
 %{_rpmconfigdir}/fileattrs/mingw64.attr
-%{_datadir}/mingw/Toolchain-mingw64.cmake
+%{_datadir}/mingw/toolchain-mingw64.cmake
 
 
 %changelog
+* Sat Apr 11 2015 Erik van Pienbroek <epienbro@fedoraproject.org> - 100-1
+- Various CMake improvements:
+  * The toolchain files /usr/share/data/mingw/toolchain-mingw32.cmake
+    and /usr/share/data/mingw/toolchain-mingw64.cmake don't have
+    an uppercase character in their file name any more
+
 * Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
 
