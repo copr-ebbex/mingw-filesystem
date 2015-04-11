@@ -331,6 +331,7 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
     as it breaks CPack and isn't needed by any of the
     Fedora MinGW packages (RHBZ #1152696)
 - Accept empty MINGW{32,64}_{C,CPP,CXX}FLAGS environment variables
+- Removed old _mingw32 macros which have been deprecated since Fedora 17
 
 * Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
