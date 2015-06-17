@@ -7,7 +7,7 @@
 
 Name:           mingw-filesystem
 Version:        100
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -309,6 +309,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org>
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
+
 * Sat Apr 11 2015 Erik van Pienbroek <epienbro@fedoraproject.org> - 100-1
 - Various CMake improvements:
   * The toolchain files /usr/share/data/mingw/toolchain-mingw32.cmake
