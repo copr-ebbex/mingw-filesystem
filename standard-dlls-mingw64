@@ -47,6 +47,7 @@ autodial.dll
 autodisc.dll
 avicap32.dll
 avifil32.dll
+avrt.dll
 azroles.dll
 azroleui.dll
 basesrv.dll
@@ -143,6 +144,7 @@ cscui.dll
 csrsrv.dll
 cufat.dll
 d2d1.dll
+d3d11.dll
 d3d8thk.dll
 d3d9.dll
 d3dcompiler_37.dll
@@ -153,6 +155,7 @@ d3dcompiler_41.dll
 d3dcompiler_42.dll
 d3dcompiler_43.dll
 d3dcompiler_46.dll
+d3dcompiler_47.dll
 d3dcompiler.dll
 d3dcsx_46.dll
 d3dcsxd_43.dll
@@ -741,6 +744,8 @@ msvcirt.dll
 msvcp60.dll
 msvcr100.dll
 msvcr110.dll
+msvcr120d.dll
+msvcr120.dll
 msvcr80.dll
 msvcr90d.dll
 msvcr90.dll
@@ -941,7 +946,6 @@ safrdm.dll
 safrslv.dll
 samlib.dll
 samsrv.dll
-sapi.dll
 scarddlg.dll
 sccbase.dll
 sccsccp.dll
@@ -1187,6 +1191,7 @@ wlstore.dll
 wmi2xml.dll
 wmiaprpl.dll
 wmi.dll
+wmilib.sys
 wmiprop.dll
 wmisvc.dll
 wow64cpu.dll
@@ -1217,9 +1222,11 @@ xapofx1_3.dll
 xapofx1_4.dll
 xapofx1_5.dll
 xapofxd1_5.dll
-xaudio2.dll
+xaudio2_8.dll
 xfiles.dll
 xinput1_1.dll
 xinput1_2.dll
 xinput1_3.dll
+xinput1_4.dll
+xinput9_1_0.dll
 zoneoc.dll

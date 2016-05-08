@@ -311,6 +311,7 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 %changelog
 * Sun May  8 2016 Erik van Pienbroek <epienbro@fedoraproject.org> - 101-1
 - Update config.{guess,sub} in %%mingw_configure (#1288256)
+- Regenerated list of default win32 DLL's
 
 * Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
