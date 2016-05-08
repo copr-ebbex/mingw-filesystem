@@ -39,6 +39,9 @@
 %mingw_configure                                       \
 run_mingw_configure()                                  \
 {                                                      \
+[ "%_configure_gnuconfig_hack" = 1 ] && for i in $(find . -name config.guess -o -name config.sub) ; do \
+    [ -f /usr/lib/rpm/redhat/$(basename $i) ] && %{__rm} -f $i && %{__cp} -fv /usr/lib/rpm/redhat/$(basename $i) $i ; \
+done ; \
 %if 0%{?mingw_build_win32} == 1                        \
 mkdir build_win32$MINGW_BUILDDIR_SUFFIX                \
 pushd build_win32$MINGW_BUILDDIR_SUFFIX                \
