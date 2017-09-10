@@ -6,7 +6,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        102
+Version:        103
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -309,6 +309,9 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Sun Sep 10 2017 Sandro Mani <manisandro@gmail.com> - 103-1
+- Add %%mingw_nm macro
+
 * Sat Sep 09 2017 Sandro Mani <manisandro@gmail.com> - 102-1
 - Also extract debuginfo data from pyd binaries
 

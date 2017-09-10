@@ -25,7 +25,10 @@ do
 	echo extracting debug info from $f
 	mingw-objcopy --only-keep-debug $f $f.debug || :
 	pushd `dirname $f`
-	mingw-objcopy --add-gnu-debuglink=`basename $f.debug` --strip-unneeded `basename $f` || :
+	keep_symbols=`mktemp`
+  mingw-nm $f.debug --format=sysv --defined-only | awk -F \| '{ if ($4 ~ "Function") print $1 }' | sort > "$keep_symbols"
+	mingw-objcopy --add-gnu-debuglink=`basename $f.debug` --strip-unneeded `basename $f` --keep-symbols="$keep_symbols" || :
+	rm -f "$keep_symbols"
 	popd
 done
 
