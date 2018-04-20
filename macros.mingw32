@@ -150,6 +150,31 @@
 %mingw32_qmake_qt4 /usr/bin/mingw32-qmake-qt4
 %mingw32_qmake_qt5 /usr/bin/mingw32-qmake-qt5
 
+%mingw32_meson %{mingw32_env} ; \
+  unset CC CFLAGS CPPFLAGS CXX CXXFLAGS LDFLAGS; \\\
+  export CFLAGS="%{__global_cflags}" CXXFLAGS="%{__global_cxxflags}" LDFLAGS="%{__global_ldflags}"; \\\
+  if test -f meson.build; then __mingw32_topdir=.; \\\
+  elif test -f ../meson.build; then __mingw32_topdir=..; \\\
+  else __mingw32_topdir=""; fi; \\\
+  %__meson \\\
+        --cross-file /usr/share/mingw/toolchain-mingw32.meson \\\
+        --default-library shared \\\
+        --prefix %{mingw32_prefix} \\\
+        --bindir %{mingw32_bindir} \\\
+        --sbindir %{mingw32_sbindir} \\\
+        --sysconfdir %{mingw32_sysconfdir} \\\
+        --datadir %{mingw32_datadir} \\\
+        --includedir %{mingw32_includedir} \\\
+        --libdir %{mingw32_libdir} \\\
+        --libexecdir %{mingw32_libexecdir} \\\
+        --localstatedir %{mingw32_localstatedir} \\\
+        --sharedstatedir %{mingw32_sharedstatedir} \\\
+        --mandir %{mingw32_mandir} \\\
+        --infodir %{mingw32_infodir} \\\
+        ${MINGW_MESON_ARGS} \\\
+        ${MINGW32_MESON_ARGS} \\\
+        "$@" $__mingw32_topdir
+
 %mingw32_description This is the cross-compiled version of this library / tool.\
 You should only install this package if you want to cross-compile programs for \
 Win32 (32 bit Windows).

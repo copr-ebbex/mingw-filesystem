@@ -6,8 +6,8 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        103
-Release:        2%{?dist}
+Version:        104
+Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 Group:          Development/Libraries
@@ -36,6 +36,8 @@ Source15:       mingw64.attr
 Source16:       standard-dlls-mingw32
 # (rpm -ql mingw64-crt | grep '\.a$' | while read f ; do x86_64-w64-mingw32-dlltool -I $f 2>/dev/null ; done) | sort | uniq | tr A-Z a-z > standard-dlls-mingw64
 Source17:       standard-dlls-mingw64
+Source18:       toolchain-mingw32.meson
+Source19:       toolchain-mingw64.meson
 
 # Taken from the Fedora filesystem package
 Source101:      https://fedorahosted.org/filesystem/browser/lang-exceptions
@@ -135,8 +137,8 @@ install -m 755 %{SOURCE9} $RPM_BUILD_ROOT%{_libexecdir}/mingw-scripts
 
 mkdir -p $RPM_BUILD_ROOT%{_bindir}
 pushd $RPM_BUILD_ROOT%{_bindir}
-for i in mingw32-configure mingw32-cmake mingw32-make mingw32-pkg-config \
-         mingw64-configure mingw64-cmake mingw64-make mingw64-pkg-config ; do
+for i in mingw32-configure mingw32-cmake mingw32-make mingw32-meson mingw32-pkg-config \
+         mingw64-configure mingw64-cmake mingw64-make mingw64-meson mingw64-pkg-config ; do
   ln -s %{_libexecdir}/mingw-scripts $i
 done
 popd
@@ -274,6 +276,8 @@ install -m 0644 %{SOURCE15} $RPM_BUILD_ROOT%{_rpmconfigdir}/fileattrs/
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/mingw
 install -m 0644 %{SOURCE11} $RPM_BUILD_ROOT%{_datadir}/mingw/
 install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
+install -m 0644 %{SOURCE18} $RPM_BUILD_ROOT%{_datadir}/mingw/
+install -m 0644 %{SOURCE19} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %files base
@@ -291,10 +295,12 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 %{_bindir}/mingw32-configure
 %{_bindir}/mingw32-cmake
 %{_bindir}/mingw32-make
+%{_bindir}/mingw32-meson
 %{_bindir}/mingw32-pkg-config
 %{_prefix}/i686-w64-mingw32
 %{_rpmconfigdir}/fileattrs/mingw32.attr
 %{_datadir}/mingw/toolchain-mingw32.cmake
+%{_datadir}/mingw/toolchain-mingw32.meson
 
 %files -n mingw64-filesystem
 %{macrosdir}/macros.mingw64
@@ -302,13 +308,18 @@ install -m 0644 %{SOURCE12} $RPM_BUILD_ROOT%{_datadir}/mingw/
 %{_bindir}/mingw64-configure
 %{_bindir}/mingw64-cmake
 %{_bindir}/mingw64-make
+%{_bindir}/mingw64-meson
 %{_bindir}/mingw64-pkg-config
 %{_prefix}/x86_64-w64-mingw32
 %{_rpmconfigdir}/fileattrs/mingw64.attr
 %{_datadir}/mingw/toolchain-mingw64.cmake
+%{_datadir}/mingw/toolchain-mingw64.meson
 
 
 %changelog
+* Fri Apr 20 2018 Elliott Sales de Andrade <quantum.analyst@gmail.com> - 104-1
+- Add macros for meson and ninja
+
 * Thu Feb 08 2018 Fedora Release Engineering <releng@fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
