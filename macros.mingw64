@@ -137,7 +137,7 @@
         -DCMAKE_INSTALL_LIBDIR:PATH=%{mingw64_libdir} \\\
         ${MINGW_CMAKE_ARGS} \\\
         ${MINGW64_CMAKE_ARGS} \\\
-        "$@" $__mingw64_topdir
+        $__mingw64_topdir
 
 %mingw64_cmake \
   MINGW64_CMAKE_ARGS="${MINGW64_CMAKE_ARGS} -DINCLUDE_INSTALL_DIR:PATH=%{mingw64_includedir}" \
@@ -173,7 +173,7 @@
         --infodir %{mingw64_infodir} \\\
         ${MINGW_MESON_ARGS} \\\
         ${MINGW64_MESON_ARGS} \\\
-        "$@" $__mingw64_topdir
+        $__mingw64_topdir
 
 %mingw64_description This is the cross-compiled version of this library / tool.\
 You should only install this package if you want to cross-compile programs for \
