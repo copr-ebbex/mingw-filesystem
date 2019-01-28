@@ -10,7 +10,6 @@ Version:        104
 Release:        2%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
-Group:          Development/Libraries
 License:        GPLv2+
 URL:            http://fedoraproject.org/wiki/MinGW
 BuildArch:      noarch
