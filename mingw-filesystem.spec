@@ -6,7 +6,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        105
+Version:        106
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -316,6 +316,9 @@ install -m 0644 %{SOURCE19} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Thu Feb 14 2019 Sandro Mani <manisandro@gmail.com> - 106-1
+- Revert "Remove redundant $@ in mingw_cmake and mingw_meson", it causes no arguments at all to be passed to cmake
+
 * Tue Feb 05 2019 Elliott Sales de Andrade <quantum.analyst@gmail.com> - 105-1
 - Remove redundant $@ in mingw_cmake and mingw_meson, breaking wrapper scripts
 
