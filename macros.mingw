@@ -172,5 +172,17 @@ ninja -C build_win64$MINGW_BUILDDIR_SUFFIX "$@" $MINGW64_NINJA_ARGS \
 }                                                                   \
 run_mingw_ninja
 
+%mingw_ninja_install                                                    \
+run_mingw_ninja_install()                                               \
+{                                                                       \
+%if 0%{?mingw_build_win32} == 1                                         \
+DESTDIR=%{buildroot} ninja -C build_win32$MINGW_BUILDDIR_SUFFIX install \
+%endif                                                                  \
+%if 0%{?mingw_build_win64} == 1                                         \
+DESTDIR=%{buildroot} ninja -C build_win64$MINGW_BUILDDIR_SUFFIX install \
+%endif                                                                  \
+}                                                                       \
+run_mingw_ninja_install
+
 # Deprecated:
 %mingw_make_install         %mingw_make install

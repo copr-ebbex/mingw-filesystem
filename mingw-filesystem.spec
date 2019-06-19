@@ -6,7 +6,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        106
+Version:        107
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -316,6 +316,9 @@ install -m 0644 %{SOURCE19} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Wed Jun 19 2019 Fabiano Fidêncio <fidencio@redhat.com> - 107-1
+- Add %%mingw_ninja_install macro
+
 * Thu Feb 14 2019 Sandro Mani <manisandro@gmail.com> - 106-1
 - Revert "Remove redundant $@ in mingw_cmake and mingw_meson", it causes no arguments at all to be passed to cmake
 
