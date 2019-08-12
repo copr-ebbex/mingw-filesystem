@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/sh
 # mingw-find-debuginfo.sh - automagically generate debug info and file list
 # for inclusion in an rpm spec file for mingw-* packages.
 
@@ -33,7 +33,7 @@ do
 done
 
 for target in $@; do
-	prefix=`rpm --eval "%{${target}_prefix}"`
+	prefix=`rpm --eval "%{_prefix}/%{${target}_target}"`
 	if [ ! -d $RPM_BUILD_ROOT$prefix ] ; then
 		continue
 	fi
