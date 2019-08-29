@@ -81,6 +81,7 @@
   unset x i
 
 %mingw32_pkg_config %{mingw32_target}-pkg-config
+%mingw32_pkgconfig_personalitydir %{mingw32_datadir}/pkgconfig/personality.d
 
 %mingw32_configure %{mingw32_env} ; \
   __mingw32_topdir=.; if ! test -x configure; then __mingw32_topdir=..; fi; \\\

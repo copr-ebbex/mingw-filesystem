@@ -81,6 +81,7 @@
   unset x i
 
 %mingw64_pkg_config %{mingw64_target}-pkg-config
+%mingw64_pkgconfig_personalitydir %{mingw32_datadir}/pkgconfig/personality.d
 
 %mingw64_configure %{mingw64_env} ; \
   __mingw64_topdir=.; if ! test -x configure; then __mingw64_topdir=..; fi; \\\

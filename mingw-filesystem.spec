@@ -6,7 +6,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        108
+Version:        109
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -316,6 +316,9 @@ install -m 0644 %{SOURCE19} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Thu Aug 29 2019 Sandro Mani <manisandro@gmail.com> - 109-1
+- Add dlltool to toolchain-mingw{32,64}.meson
+
 * Mon Aug 12 2019 Sandro Mani <manisandro@gmail.com> - 108-1
 - Fix mingw-find-debuginfo.sh to pick up strippable binaries also in %%{_prefix}/%%{mingw32,64_target}
 
