@@ -7,7 +7,7 @@
 
 Name:           mingw-filesystem
 Version:        110
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPLv2+
@@ -317,6 +317,9 @@ install -m 0644 %{SOURCE19} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org>
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
+
 * Thu Nov 07 2019 Marc-André Lureau <marcandre.lureau@redhat.com> - 110-1
 - Add redhat-rpm-config dependency. Fixes rhbz#1769792
 
