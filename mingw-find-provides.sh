@@ -11,10 +11,10 @@ fi
 
 filelist=`sed "s/['\"]/\\\&/g"`
 
-dlls=$(echo $filelist | tr [:blank:] '\n' | grep '\.dll$')
+dlls=$(echo $filelist | tr '[:blank:]' '\n' | grep '\.dll$')
 
 for f in $dlls; do
-    basename=`basename $f | tr [:upper:] [:lower:]`
+    basename=`basename $f | tr '[:upper:]' '[:lower:]'`
     for target in $targets; do
         host_triplet=`rpm --eval "%{${target}_target}"`
         [[ $f =~ .*$host_triplet.* ]] && echo "$target($basename)"
