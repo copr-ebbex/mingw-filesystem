@@ -6,7 +6,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        112
+Version:        113
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -317,6 +317,9 @@ install -m 0644 %{SOURCE19} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Sat May 23 2020 Sandro Mani <manisandro@gmail.com> - 113-1
+- Add %%mingw_make_build and %%mingw_make_install
+
 * Fri May 22 2020 Sandro Mani <manisandro@gmail.com> - 112-1
 - Fix %%mingw_meson resulting in ERROR: Unable to determine dynamic linker
 
