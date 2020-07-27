@@ -320,7 +320,7 @@ install -m 0644 %{SOURCE19} $RPM_BUILD_ROOT%{_datadir}/mingw/
 * Mon Jul 27 2020 Sandro Mani <manisandro@gmail.com> - 116-1
 - Add -lssp to LDFLAGS
 
-* Thu Jul 02 2020 Sandro Mani <manisandro@gmail.com> - 115-1
+* Thu Jul 23 2020 Sandro Mani <manisandro@gmail.com> - 115-1
 - Add -fstack-protector to LDFLAGS (since we carry -D_FORTIFY_SOURCE=2 in cflags, see https://sourceforge.net/p/mingw-w64/bugs/818/)
 
 * Tue Jul 14 2020 Daniel P. Berrangé <berrange@redhat.com> - 114-1
