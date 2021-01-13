@@ -43,6 +43,7 @@ Source101:      https://fedorahosted.org/filesystem/browser/lang-exceptions
 Source102:      iso_639.sed
 Source103:      iso_3166.sed
 
+BuildRequires: make
 BuildRequires:  iso-codes
 
 
