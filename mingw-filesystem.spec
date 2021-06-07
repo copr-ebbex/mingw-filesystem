@@ -6,7 +6,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        117
+Version:        118
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -318,6 +318,9 @@ install -m 0644 %{SOURCE19} $RPM_BUILD_ROOT%{_datadir}/mingw/
 
 
 %changelog
+* Mon Jun 07 2021 Sandro Mani <manisandro@gmail.com> - 118-1
+- Allow overriding CFLAGS/CXXFLAGS/LDFLAGS for %%mingw_meson
+
 * Mon Feb 01 2021 Sandro Mani <manisandro@gmail.com> - 117-1
 - Filter Windows API umbrella libraries from requires
 
