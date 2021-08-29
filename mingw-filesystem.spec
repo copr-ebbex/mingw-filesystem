@@ -6,7 +6,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        120
+Version:        121
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -21,8 +21,8 @@ Source3:        macros.mingw64
 Source4:        mingw32.sh
 Source5:        mingw64.sh
 Source6:        mingw-find-debuginfo.sh
-Source7:        mingw-find-requires.sh
-Source8:        mingw-find-provides.sh
+Source7:        mingw.req
+Source8:        mingw.prov
 Source9:        mingw-scripts.sh
 Source10:       mingw-rpmlint.config
 Source11:       toolchain-mingw32.cmake
@@ -351,6 +351,11 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32-pkg-c
 
 
 %changelog
+* Sun Aug 29 2021 Sandro Mani <manisandro@gmail.com> - 121-1
+- Drop use of deprecated external dependency generator
+- Fix file listed twice
+- Fix copying minidebug symbols to binary in mingw-find-debuginfo.sh
+
 * Fri Aug 27 2021 Sandro Mani <manisandro@gmail.com> - 120-1
 - Adapt mingw-find-debuginfo.sh to store debug files below /usr/lib/debug
 - See https://fedoraproject.org/wiki/Changes/F36MingwDebugLocation
