@@ -15,12 +15,14 @@ fi
 
 filelist=`sed "s/['\"]/\\\&/g"`
 
-dlls=$(echo $filelist | tr '[:blank:]' '\n' | grep -Ei '\.(dll|exe)$')
+dlls=$(echo $filelist | tr '[:blank:]' '\n' | grep -Ei '\.(dll|exe|pyd)$')
 pkgconfig_files=$(echo $filelist | tr '[:blank:]' '\n' | grep -Ei '\.(pc)$')
+py3_files=$(echo $filelist | tr '[:blank:]' '\n' | grep -Ei '\.(pyd?)$')
 
 for target in $targets; do
 	dll_found=false
 	host_triplet=`rpm --eval "%{${target}_target}"`
+	libdir=`rpm --eval "%{${target}_libdir}"`
 	for f in $dlls; do
 		if [[ $f =~ .*$host_triplet.* ]]; then
 			$OBJDUMP -p $f | grep 'DLL Name' | grep -Eio '[-._\+[:alnum:]]+\.dll' |
@@ -40,6 +42,15 @@ for target in $targets; do
 	for f in $pkgconfig_files; do
 		if [[ $f =~ .*$host_triplet.* ]]; then
 			pkgconfig_files_found=true
+			break
+		fi
+	done
+
+	py3_files_found=false
+	for f in $py3_files; do
+		if [[ $f =~ .*$host_triplet.*lib/python3.* ]]; then
+			py3_files_found=true
+			break
 		fi
 	done
 
@@ -47,4 +58,9 @@ for target in $targets; do
 	if [ $pkgconfig_files_found = true ]; then
 		echo "${target}-pkg-config"
 	fi
+
+        # Add a dependency on python if necessary
+        if [ $py3_files_found = true ]; then
+            echo "${target}-python3";
+        fi
 done | sort -u
