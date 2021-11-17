@@ -6,7 +6,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        123
+Version:        124
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -351,6 +351,10 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32-pkg-c
 
 
 %changelog
+* Wed Nov 17 2021 Sandro Mani <manisandro@gmail.com> - 124-1
+- Use relative paths in cmake/meson toolchain files to make ccache work if
+  available
+
 * Tue Sep 21 2021 Sandro Mani <manisandro@gmail.com> - 123-1
 - Autogenerate mingw-python3 BR
 - Fix mingw{32/64}.attr to also capture pyd, pc files
