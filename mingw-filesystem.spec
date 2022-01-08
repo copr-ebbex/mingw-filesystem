@@ -6,7 +6,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        126
+Version:        127
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -358,6 +358,9 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32-pkg-c
 
 
 %changelog
+* Sat Jan 08 2022 Sandro Mani <manisandro@gmail.com> - 127-1
+- Correctly test whether CC/CXX/FC env-vars are set in cmake toolchain config
+
 * Wed Dec 15 2021 Sandro Mani <manisandro@gmail.com> - 126-1
 - Preserve CC/CXX/FC/RC set by ENV if set in cmake toolchain files
 

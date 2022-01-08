@@ -1,14 +1,13 @@
 SET(CMAKE_SYSTEM_NAME Windows)
 SET(CMAKE_SYSTEM_PROCESSOR x86_64)
-
 # specify the cross compiler
-IF(NOT $ENV{CC})
+IF(NOT DEFINED ENV{CC})
     SET(CMAKE_C_COMPILER /usr/bin/x86_64-w64-mingw32-gcc)
 ENDIF()
-IF(NOT $ENV{CXX})
+IF(NOT DEFINED ENV{CXX})
     SET(CMAKE_CXX_COMPILER /usr/bin/x86_64-w64-mingw32-g++)
 ENDIF()
-IF(NOT $ENV{FC})
+IF(NOT DEFINED ENV{FC})
     SET(CMAKE_Fortran_COMPILER /usr/bin/x86_64-w64-mingw32-gfortran)
 ENDIF()
 
