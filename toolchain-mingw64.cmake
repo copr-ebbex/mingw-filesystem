@@ -1,5 +1,6 @@
 SET(CMAKE_SYSTEM_NAME Windows)
 SET(CMAKE_SYSTEM_PROCESSOR x86_64)
+
 # specify the cross compiler
 IF(NOT DEFINED ENV{CC})
     SET(CMAKE_C_COMPILER /usr/bin/x86_64-w64-mingw32-gcc)
@@ -32,3 +33,5 @@ ENDIF()
 SET(CMAKE_AR:FILEPATH /usr/bin/x86_64-w64-mingw32-ar)
 SET(CMAKE_RANLIB:FILEPATH /usr/bin/x86_64-w64-mingw32-ranlib)
 
+# Workaround failure to detect boost (see #2037724)
+SET(Boost_ARCHITECTURE "-x64")
