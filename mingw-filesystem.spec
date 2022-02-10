@@ -359,6 +359,7 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32-pkg-c
 
 %changelog
 * Thu Feb 10 2022 Sandro Mani <manisandro@gmail.com> - 131-1
+- Move python dependency generation to mingw32/64_python3.attr in mingw-python3 package
 - More generic mingw_pkg_name macros to also deduce mingw package name from native name
 
 * Wed Feb 02 2022 Sandro Mani <manisandro@gmail.com> - 130-1
