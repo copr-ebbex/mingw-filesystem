@@ -130,7 +130,7 @@
     UCRT64_CMAKE_ARGS="${UCRT64_CMAKE_ARGS} -DCMAKE_VERBOSE_MAKEFILE=ON" \
   fi \
   PATH=%{_prefix}/%{ucrt64_target}/bin:$PATH %__cmake \\\
-        -DCMAKE_TOOLCHAIN_FILE=/usr/share/mingw/toolchain-mingw32ucrt64.cmake \\\
+        -DCMAKE_TOOLCHAIN_FILE=/usr/share/mingw/toolchain-ucrt64.cmake \\\
         -DBUILD_SHARED_LIBS:BOOL=ON \\\
         -DSYSCONF_INSTALL_DIR:PATH=%{ucrt64_sysconfdir} \\\
         -DSHARE_INSTALL_PREFIX:PATH=%{ucrt64_datadir} \\\
@@ -159,7 +159,7 @@
   elif test -f ../meson.build; then __ucrt64_topdir=..; \\\
   else __ucrt64_topdir=""; fi; \\\
   %__meson \\\
-        --cross-file /usr/share/mingw/toolchain-mingw32ucrt64.meson \\\
+        --cross-file /usr/share/mingw/toolchain-ucrt64.meson \\\
         --default-library shared \\\
         --prefix %{ucrt64_prefix} \\\
         --bindir %{ucrt64_bindir} \\\

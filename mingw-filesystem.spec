@@ -7,7 +7,7 @@
 
 Name:           mingw-filesystem
 Version:        133
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPLv2+
@@ -439,6 +439,9 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32ucrt-p
 %dir %{_prefix}/lib/debug/%{_prefix}/x86_64-w64-mingw32ucrt
 
 %changelog
+* Thu Feb 24 2022 Marc-André Lureau <marcandre.lureau@redhat.com> - 133-2
+- Fix ucrt64 toolchain filenames.
+
 * Tue Feb 22 2022 Marc-André Lureau <marcandre.lureau@redhat.com> - 133-1
 - Add ucrt64 target. Related to rhbz#2055254.
 
