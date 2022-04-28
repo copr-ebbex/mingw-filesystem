@@ -25,7 +25,7 @@ for target in $targets; do
 	for f in $dlls; do
 		if [[ $f =~ .*$host_triplet.* ]]; then
 			$OBJDUMP -p $f | grep 'DLL Name' | grep -Eio '[-._\+[:alnum:]]+\.dll' |
-				grep -v 'api-ms-win' | tr '[:upper:]' '[:lower:]' |
+				tr '[:upper:]' '[:lower:]' |
 				sed "s/\(.*\)/$target(\1)/"
 			dll_found=true
 		fi
