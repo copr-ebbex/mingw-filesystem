@@ -10,7 +10,6 @@ Build order:
 - mingw-gcc (bootstrap=1, enable_libgomp=0)
 - mingw-crt (bootstrap=1)
 - mingw-crt (bootstrap=0)
-- mingw-filesystem (regenerate standard-dlls-mingw32/64)
 - mingw-gcc (bootstrap=0, enable_libgomp=0)
 - mingw-winpthreads
 - mingw-headers (bundle_dummy_pthread_headers=0)
