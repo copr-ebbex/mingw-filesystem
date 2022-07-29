@@ -61,7 +61,6 @@
     x=`echo $i|sed "s,${_PREFIX},,"|tr "a-z+-." "A-ZX__"`; \
     declare -x $x="$i" ; export $x; \
   done; \
-  unset _PREFIX; \
   CC="${UCRT64_CC:-%ucrt64_cc}"; export CC; \
   CFLAGS="${UCRT64_CFLAGS-%ucrt64_cflags}"; export CFLAGS; \
   CPPFLAGS="${UCRT64_CPPFLAGS-%ucrt64_cppflags}"; export CPPFLAGS; \
