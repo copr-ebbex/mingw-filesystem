@@ -62,6 +62,7 @@
     x=`echo $i|sed "s,${_PREFIX},,"|tr "a-z+-." "A-ZX__"`; \
     declare -x $x="$i" ; export $x; \
   done; \
+  unset _PREFIX; \
   CC="${MINGW32_CC:-%mingw32_cc}"; export CC; \
   CFLAGS="${MINGW32_CFLAGS-%mingw32_cflags}"; export CFLAGS; \
   CPPFLAGS="${MINGW32_CPPFLAGS-%mingw32_cppflags}"; export CPPFLAGS; \

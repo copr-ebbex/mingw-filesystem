@@ -6,7 +6,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        140
+Version:        141
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -363,6 +363,9 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32ucrt-p
 %dir %{_prefix}/lib/debug/%{_prefix}/x86_64-w64-mingw32ucrt
 
 %changelog
+* Sat Jul 30 2022 Sandro Mani <manisandro@gmail.com> - 141-1
+- Revert unsetting _PREFIX
+
 * Fri Jul 29 2022 Sandro Mani <manisandro@gmail.com> - 140-1
 - Don't unset _PREFIX in mingw-env macro, it leads to ${_PREFIX}
   being empty when evaluated the lines above
