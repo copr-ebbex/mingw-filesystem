@@ -146,11 +146,9 @@
   MINGW32_CMAKE_ARGS="-DINCLUDE_INSTALL_DIR:PATH=%{mingw32_includedir} ${MINGW32_CMAKE_ARGS}" \
   %mingw32_cmake_generic
 
-%mingw32_cmake_kde4 \
-  MINGW32_CMAKE_ARGS="-DINCLUDE_INSTALL_DIR:PATH=%{mingw32_includedir}/kde4 ${MINGW32_CMAKE_ARGS}" \
-  %mingw32_cmake_generic
-
 %mingw32_qmake_qt5 /usr/bin/mingw32-qmake-qt5
+
+%mingw32_qmake_qt6 /usr/bin/%{mingw32_target}-qmake-qt6
 
 %mingw32_meson %{mingw32_env} ; \
   unset CC CFLAGS CPPFLAGS CXX CXXFLAGS LD LDFLAGS; \\\

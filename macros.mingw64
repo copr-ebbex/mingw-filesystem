@@ -146,11 +146,9 @@
   MINGW64_CMAKE_ARGS="-DINCLUDE_INSTALL_DIR:PATH=%{mingw64_includedir} ${MINGW64_CMAKE_ARGS}" \
   %mingw64_cmake_generic
 
-%mingw64_cmake_kde4 \
-  MINGW64_CMAKE_ARGS="-DINCLUDE_INSTALL_DIR:PATH=%{mingw64_includedir}/kde4 ${MINGW64_CMAKE_ARGS}" \
-  %mingw64_cmake_generic
-
 %mingw64_qmake_qt5 /usr/bin/mingw64-qmake-qt5
+
+%mingw64_qmake_qt6 /usr/bin/%{mingw64_target}-qmake-qt6
 
 %mingw64_meson %{mingw64_env} ; \
   unset CC CFLAGS CPPFLAGS CXX CXXFLAGS LD LDFLAGS; \\\
