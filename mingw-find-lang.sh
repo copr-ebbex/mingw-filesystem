@@ -21,3 +21,4 @@ for target in $targets; do
 done
 
 test -f ${PACKAGE_NAME}-native.lang && mv ${PACKAGE_NAME}-native.lang ${PACKAGE_NAME}.lang
+exit 0
