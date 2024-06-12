@@ -2,7 +2,7 @@
 c = 'i686-w64-mingw32-gcc'
 cpp = 'i686-w64-mingw32-g++'
 fortran = 'i686-w64-mingw32-gfortran'
-rust = ['rustc', '--target', 'i686-pc-windows-msvc']
+rust = ['rustc', '--target', 'i686-pc-windows-gnu']
 ar = '/usr/bin/i686-w64-mingw32-ar'
 pkgconfig = '/usr/bin/i686-w64-mingw32-pkg-config'
 ranlib = '/usr/bin/x86_64-w64-mingw32-ranlib'
