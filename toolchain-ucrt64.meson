@@ -2,7 +2,7 @@
 c = 'x86_64-w64-mingw32ucrt-gcc'
 cpp = 'x86_64-w64-mingw32ucrt-g++'
 fortran = 'x86_64-w64-mingw32ucrt-gfortran'
-rust = ['rustc', '--target', 'x86_64-pc-windows-msvc', '-C', 'linker=/usr/bin/x86_64-w64-mingw32ucrt-gcc']
+rust = ['rustc', '--target', 'x86_64-pc-windows-msvc']
 ar = '/usr/bin/x86_64-w64-mingw32ucrt-ar'
 pkgconfig = '/usr/bin/x86_64-w64-mingw32ucrt-pkg-config'
 ranlib = '/usr/bin/x86_64-w64-mingw32ucrt-ranlib'
