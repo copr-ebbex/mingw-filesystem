@@ -55,7 +55,7 @@
   if test -z "$PATH_ORIG" ; then \
     PATH_ORIG="$PATH"; export PATH_ORIG; \
   fi; \
-  PATH="%{_prefix}/%{mingw64_target}/bin:$PATH_ORIG"; export PATH; \
+  PATH="%{mingw64_bindir}:$PATH_ORIG"; export PATH; \
   HOST_CC=gcc; export HOST_CC; \
   unset PKG_CONFIG_PATH; \
   _PREFIX="%{_bindir}/%{mingw64_target}-"; \
@@ -79,7 +79,7 @@
   FCFLAGS="${MINGW64_FCFLAGS-%mingw64_fflags}"; export FCFLAGS; \
   LDFLAGS="${MINGW64_LDFLAGS:-%mingw64_ldflags}"; export LDFLAGS; \
   RUSTFLAGS="${MINGW64_RUSTFLAGS:-%mingw64_rustflags}"; export RUSTFLAGS; \
-  for i in `ls %{_prefix}/%{mingw64_target}/bin/*|grep -- "-config\$"` ; do \
+  for i in `ls %{mingw64_bindir}/*|grep -- "-config\$"` ; do \
     x=`basename $i|tr "a-z+-." "A-ZX_"`; \
     declare -x $x="$i" ; export $x; \
   done; \
