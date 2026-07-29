@@ -25,7 +25,7 @@ SET(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 SET(QT_BINARY_DIR /usr/x86_64-w64-mingw32ucrt/bin /usr/bin)
 
 # set the resource compiler (RHBZ #652435)
-IF(NOT $ENV{RC})
+IF(NOT DEFINED ENV{RC})
     SET(CMAKE_RC_COMPILER /usr/bin/x86_64-w64-mingw32ucrt-windres)
 ENDIF()
 
