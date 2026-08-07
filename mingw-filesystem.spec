@@ -10,7 +10,7 @@
 
 Name:           mingw-filesystem
 Version:        152
-Release:        1.1%{?dist}
+Release:        1.2%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPL-2.0-or-later
@@ -381,6 +381,11 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32ucrt-p
 %dir %{_prefix}/lib/debug/%{_prefix}/x86_64-w64-mingw32ucrt
 
 %changelog
+* Thu Aug 06 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.2
+- Extend the rpmlint filters to ucrt64.  They only matched mingw32 and
+  mingw64, so every ucrt64 package reported the whole set as fresh warnings
+  under fedpkg lint
+
 * Thu Aug 06 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.1
 - Resolve objdump/objcopy/nm per target in the dependency generators and
   mingw-find-debuginfo.sh; skip targets whose macros are not installed
