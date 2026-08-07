@@ -10,7 +10,7 @@
 
 Name:           mingw-filesystem
 Version:        152
-Release:        1.3%{?dist}
+Release:        1.4%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPL-2.0-or-later
@@ -51,6 +51,9 @@ Source30:       toolchain-ucrtarm64.cmake
 Source31:       toolchain-ucrtarm64.meson
 Source32:       pkgconf-personality-ucrtarm64
 Source33:       ucrtarm64.attr
+Source34:       toolchain-mingw32-clang.meson
+Source35:       toolchain-mingw64-clang.meson
+Source36:       toolchain-ucrt64-clang.meson
 
 # Taken from the Fedora filesystem package
 Source101:      https://fedorahosted.org/filesystem/browser/lang-exceptions
@@ -331,6 +334,9 @@ install -m 0644 %{SOURCE15} %{buildroot}%{_datadir}/mingw/
 install -m 0644 %{SOURCE20} %{buildroot}%{_datadir}/mingw/
 install -m 0644 %{SOURCE21} %{buildroot}%{_datadir}/mingw/
 install -m 0644 %{SOURCE22} %{buildroot}%{_datadir}/mingw/
+install -m 0644 %{SOURCE34} %{buildroot}%{_datadir}/mingw/
+install -m 0644 %{SOURCE35} %{buildroot}%{_datadir}/mingw/
+install -m 0644 %{SOURCE36} %{buildroot}%{_datadir}/mingw/
 install -m 0644 %{SOURCE30} %{buildroot}%{_datadir}/mingw/
 install -m 0644 %{SOURCE31} %{buildroot}%{_datadir}/mingw/
 
@@ -374,6 +380,7 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/aarch64-w64-mingw32-pkg-
 %{_rpmconfigdir}/fileattrs/mingw32.attr
 %{_datadir}/mingw/toolchain-mingw32.cmake
 %{_datadir}/mingw/toolchain-mingw32.meson
+%{_datadir}/mingw/toolchain-mingw32-clang.meson
 %{pkgconfig_personalitydir}/i686-w64-mingw32.personality
 %{_mandir}/man1/i686-w64-mingw32-pkg-config.1*
 %{_sysconfdir}/ld.so.conf.d/mingw32-hostlib.conf
@@ -394,6 +401,7 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/aarch64-w64-mingw32-pkg-
 %{_rpmconfigdir}/fileattrs/mingw64.attr
 %{_datadir}/mingw/toolchain-mingw64.cmake
 %{_datadir}/mingw/toolchain-mingw64.meson
+%{_datadir}/mingw/toolchain-mingw64-clang.meson
 %{pkgconfig_personalitydir}/x86_64-w64-mingw32.personality
 %{_mandir}/man1/x86_64-w64-mingw32-pkg-config.1*
 %{_sysconfdir}/ld.so.conf.d/mingw64-hostlib.conf
@@ -414,6 +422,7 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/aarch64-w64-mingw32-pkg-
 %{_rpmconfigdir}/fileattrs/ucrt64.attr
 %{_datadir}/mingw/toolchain-ucrt64.cmake
 %{_datadir}/mingw/toolchain-ucrt64.meson
+%{_datadir}/mingw/toolchain-ucrt64-clang.meson
 %{pkgconfig_personalitydir}/x86_64-w64-mingw32ucrt.personality
 %{_mandir}/man1/x86_64-w64-mingw32ucrt-pkg-config.1*
 %dir %{_prefix}/lib/debug/%{_prefix}
@@ -440,6 +449,21 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/aarch64-w64-mingw32-pkg-
 
 
 %changelog
+* Fri Aug 07 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.4
+- Add per-target toolchain selection: %%mingw_toolchain_win32/win64/ucrt64
+  (gcc, the default, or clang) and %%mingw_toolchain_ucrtarm64 (clang only).
+  The compiler, preprocessor, cflags, ldflags and meson cross file dispatch
+  through the selector; the gcc column is byte-identical to the historical
+  macros.  The clang column drives the distribution clang at the target's
+  triplet with the GNU runtimes; an opting-in package must BuildRequire
+  clang and lld
+- Ship toolchain-{mingw32,mingw64,ucrt64}-clang.meson cross files.  Known
+  limitation: a meson package opting into clang must also pass
+  -Dc_link_args=-L/usr/lib/gcc/<triplet>/<version> (the cross file cannot
+  carry the versioned path); autotools and cmake need nothing extra
+- Make the %%<target>_env C++ compiler test first-word based, so a
+  multi-word compiler command is detected correctly
+
 * Thu Aug 06 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.3
 - Add the ucrtarm64 target: aarch64-w64-mingw32, Windows on ARM64, driven by
   clang, lld and the llvm-* tools.  Off by default; a package opts in with

@@ -7,6 +7,16 @@
 # Windows on ARM64, clang/lld based.  Opt-in per package.
 %mingw_build_ucrtarm64      0
 
+# Toolchain per target: gcc or clang.  gcc is the GNU toolchain the targets
+# have always used; clang drives the distribution clang/lld at the same
+# triplet with the GNU runtimes.  Opt in per package (with the matching
+# BuildRequires: clang lld) or per build with --define.  ucrtarm64 is
+# clang-only.
+%mingw_toolchain_win32      gcc
+%mingw_toolchain_win64      gcc
+%mingw_toolchain_ucrt64     gcc
+%mingw_toolchain_ucrtarm64  clang
+
 %mingw_strip                mingw-strip
 %mingw_objdump              mingw-objdump
 %mingw_objcopy              mingw-objcopy

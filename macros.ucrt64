@@ -23,13 +23,35 @@
 # Build macros.
 %ucrt64_host            %{ucrt64_target}
 
-%ucrt64_cflags          %{ucrt64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
-%ucrt64_cppflags        %{nil}
-%ucrt64_ldflags         -fstack-protector -lssp
+# Toolchain columns.  %mingw_toolchain_ucrt64 (macros.mingw) selects one; gcc
+# is the default and matches the historical macros exactly.  The clang column
+# drives the distribution clang at this triplet with the GNU runtimes
+# (libgcc/libstdc++); a package opting in must BuildRequire clang and lld.
+%__ucrt64_cc_gcc        %{ucrt64_target}-gcc
+%__ucrt64_cxx_gcc       %{ucrt64_target}-g++
+%__ucrt64_cpp_gcc       %{ucrt64_target}-gcc -E
+%__ucrt64_cflags_gcc    %{ucrt64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
+%__ucrt64_ldflags_gcc   -fstack-protector -lssp
+%__ucrt64_crossfile_gcc toolchain-ucrt64.meson
+# -B: libgcc.a and crtbegin.o live outside the sysroot, in the GCC directory.
+# Empty when the target gcc is not installed, so the flag must vanish with it.
+%__ucrt64_gccdir        %(d=$(ls -d %{_prefix}/lib/gcc/x86_64-w64-mingw32ucrt/* 2>/dev/null | head -n 1); test -n "$d" && echo "-B$d -L$d")
+%__ucrt64_cc_clang      clang --target=%{ucrt64_target} --sysroot=%{ucrt64_prefix} -fuse-ld=lld %{__ucrt64_gccdir}
+%__ucrt64_cxx_clang     clang++ --target=%{ucrt64_target} --sysroot=%{ucrt64_prefix} -fuse-ld=lld %{__ucrt64_gccdir}
+%__ucrt64_cpp_clang     clang --target=%{ucrt64_target} --sysroot=%{ucrt64_prefix} -E
+# No --param=ssp-buffer-size (GCC only).  No -lssp: the driver re-adds it
+# itself under -fstack-protector.
+%__ucrt64_cflags_clang  %{ucrt64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
+%__ucrt64_ldflags_clang -fstack-protector
+%__ucrt64_crossfile_clang toolchain-ucrt64-clang.meson
 
-%ucrt64_cc              %{ucrt64_target}-gcc
-%ucrt64_cxx             %{ucrt64_target}-g++
-%ucrt64_cpp             %{ucrt64_target}-gcc -E
+%ucrt64_cflags          %{expand:%%{__ucrt64_cflags_%{mingw_toolchain_ucrt64}}}
+%ucrt64_cppflags        %{nil}
+%ucrt64_ldflags         %{expand:%%{__ucrt64_ldflags_%{mingw_toolchain_ucrt64}}}
+
+%ucrt64_cc              %{expand:%%{__ucrt64_cc_%{mingw_toolchain_ucrt64}}}
+%ucrt64_cxx             %{expand:%%{__ucrt64_cxx_%{mingw_toolchain_ucrt64}}}
+%ucrt64_cpp             %{expand:%%{__ucrt64_cpp_%{mingw_toolchain_ucrt64}}}
 %ucrt64_addr2line       %{ucrt64_target}-addr2line
 %ucrt64_ar              %{ucrt64_target}-ar
 %ucrt64_as              %{ucrt64_target}-as
@@ -65,7 +87,8 @@
   CC="${UCRT64_CC:-%ucrt64_cc}"; export CC; \
   CFLAGS="${UCRT64_CFLAGS-%ucrt64_cflags}"; export CFLAGS; \
   CPPFLAGS="${UCRT64_CPPFLAGS-%ucrt64_cppflags}"; export CPPFLAGS; \
-  if [ -x "%{_bindir}/%{ucrt64_cxx}" ]; then \
+  __ucrt64_cxx1="%{ucrt64_cxx}"; __ucrt64_cxx1="${__ucrt64_cxx1%%%% *}"; \
+  if command -v "$__ucrt64_cxx1" >/dev/null 2>&1; then \
     CXX="${UCRT64_CXX:-%ucrt64_cxx}"; export CXX; \
     CXXFLAGS="${UCRT64_CXXFLAGS-%ucrt64_cflags}"; export CXXFLAGS; \
   else \
@@ -159,7 +182,7 @@
   elif test -f ../meson.build; then __ucrt64_topdir=..; \\\
   else __ucrt64_topdir=""; fi; \\\
   %__meson setup \\\
-        --cross-file /usr/share/mingw/toolchain-ucrt64.meson \\\
+        --cross-file /usr/share/mingw/%{expand:%%{__ucrt64_crossfile_%{mingw_toolchain_ucrt64}}} \\\
         --default-library shared \\\
         --prefix %{ucrt64_prefix} \\\
         --bindir %{ucrt64_bindir} \\\

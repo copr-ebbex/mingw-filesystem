@@ -25,18 +25,27 @@
 # Build macros.
 %ucrtarm64_host            %{ucrtarm64_target}
 
-# No --param=ssp-buffer-size=4 here: that is a GCC option which clang does not
-# implement.
-%ucrtarm64_cflags          %{ucrtarm64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
-%ucrtarm64_cppflags        %{nil}
+# Toolchain columns.  This target is clang-only: the clang column names the
+# packaged aarch64-w64-mingw32-* drivers (ucrtarm64-clang), which carry the
+# sysroot and the LLVM runtime selection themselves.  There is no gcc column.
+%__ucrtarm64_cc_clang      %{ucrtarm64_target}-clang
+%__ucrtarm64_cxx_clang     %{ucrtarm64_target}-clang++
+%__ucrtarm64_cpp_clang     %{ucrtarm64_target}-clang -E
+# No --param=ssp-buffer-size=4: a GCC option which clang does not implement.
+%__ucrtarm64_cflags_clang  %{ucrtarm64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
 # No -lssp: clang adds -lssp -lssp_nonshared itself under -fstack-protector.
 # An explicit -l in LDFLAGS makes libtool degrade shared builds to static.
-%ucrtarm64_ldflags         -fstack-protector
+%__ucrtarm64_ldflags_clang -fstack-protector
+%__ucrtarm64_crossfile_clang toolchain-ucrtarm64.meson
+
+%ucrtarm64_cflags          %{expand:%%{__ucrtarm64_cflags_%{mingw_toolchain_ucrtarm64}}}
+%ucrtarm64_cppflags        %{nil}
+%ucrtarm64_ldflags         %{expand:%%{__ucrtarm64_ldflags_%{mingw_toolchain_ucrtarm64}}}
 %ucrtarm64_rustflags       -Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cforce-frame-pointers=yes --cap-lints=warn
 
-%ucrtarm64_cc              %{ucrtarm64_target}-clang
-%ucrtarm64_cxx             %{ucrtarm64_target}-clang++
-%ucrtarm64_cpp             %{ucrtarm64_target}-clang -E
+%ucrtarm64_cc              %{expand:%%{__ucrtarm64_cc_%{mingw_toolchain_ucrtarm64}}}
+%ucrtarm64_cxx             %{expand:%%{__ucrtarm64_cxx_%{mingw_toolchain_ucrtarm64}}}
+%ucrtarm64_cpp             %{expand:%%{__ucrtarm64_cpp_%{mingw_toolchain_ucrtarm64}}}
 %ucrtarm64_addr2line       %{ucrtarm64_target}-addr2line
 %ucrtarm64_ar              %{ucrtarm64_target}-ar
 %ucrtarm64_as              %{ucrtarm64_target}-as
@@ -68,7 +77,8 @@
   CC="${UCRTARM64_CC:-%ucrtarm64_cc}"; export CC; \
   CFLAGS="${UCRTARM64_CFLAGS-%ucrtarm64_cflags}"; export CFLAGS; \
   CPPFLAGS="${UCRTARM64_CPPFLAGS-%ucrtarm64_cppflags}"; export CPPFLAGS; \
-  if [ -x "%{_bindir}/%{ucrtarm64_cxx}" ]; then \
+  __ucrtarm64_cxx1="%{ucrtarm64_cxx}"; __ucrtarm64_cxx1="${__ucrtarm64_cxx1%%%% *}"; \
+  if command -v "$__ucrtarm64_cxx1" >/dev/null 2>&1; then \
     CXX="${UCRTARM64_CXX:-%ucrtarm64_cxx}"; export CXX; \
     CXXFLAGS="${UCRTARM64_CXXFLAGS-%ucrtarm64_cflags}"; export CXXFLAGS; \
   else \
@@ -156,7 +166,7 @@
   elif test -f ../meson.build; then __ucrtarm64_topdir=..; \\\
   else __ucrtarm64_topdir=""; fi; \\\
   %__meson setup \\\
-        --cross-file /usr/share/mingw/toolchain-ucrtarm64.meson \\\
+        --cross-file /usr/share/mingw/%{expand:%%{__ucrtarm64_crossfile_%{mingw_toolchain_ucrtarm64}}} \\\
         --default-library shared \\\
         --prefix %{ucrtarm64_prefix} \\\
         --bindir %{ucrtarm64_bindir} \\\

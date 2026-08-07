@@ -23,15 +23,37 @@
 # Build macros.
 %mingw64_host            %{mingw64_target}
 
-%mingw64_cflags          %{mingw64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
+# Toolchain columns.  %mingw_toolchain_win64 (macros.mingw) selects one; gcc
+# is the default and matches the historical macros exactly.  The clang column
+# drives the distribution clang at this triplet with the GNU runtimes
+# (libgcc/libstdc++); a package opting in must BuildRequire clang and lld.
+%__mingw64_cc_gcc        %{mingw64_target}-gcc
+%__mingw64_cxx_gcc       %{mingw64_target}-g++
+%__mingw64_cpp_gcc       %{mingw64_target}-gcc -E
+%__mingw64_cflags_gcc    %{mingw64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
+%__mingw64_ldflags_gcc   -fstack-protector -lssp
+%__mingw64_crossfile_gcc toolchain-mingw64.meson
+# -B: libgcc.a and crtbegin.o live outside the sysroot, in the GCC directory.
+# Empty when the target gcc is not installed, so the flag must vanish with it.
+%__mingw64_gccdir        %(d=$(ls -d %{_prefix}/lib/gcc/x86_64-w64-mingw32/* 2>/dev/null | head -n 1); test -n "$d" && echo "-B$d -L$d")
+%__mingw64_cc_clang      clang --target=%{mingw64_target} --sysroot=%{mingw64_prefix} -fuse-ld=lld %{__mingw64_gccdir}
+%__mingw64_cxx_clang     clang++ --target=%{mingw64_target} --sysroot=%{mingw64_prefix} -fuse-ld=lld %{__mingw64_gccdir}
+%__mingw64_cpp_clang     clang --target=%{mingw64_target} --sysroot=%{mingw64_prefix} -E
+# No --param=ssp-buffer-size (GCC only).  No -lssp: the driver re-adds it
+# itself under -fstack-protector.
+%__mingw64_cflags_clang  %{mingw64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
+%__mingw64_ldflags_clang -fstack-protector
+%__mingw64_crossfile_clang toolchain-mingw64-clang.meson
+
+%mingw64_cflags          %{expand:%%{__mingw64_cflags_%{mingw_toolchain_win64}}}
 %mingw64_cppflags        %{nil}
 %mingw64_fflags          -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
-%mingw64_ldflags         -fstack-protector -lssp
+%mingw64_ldflags         %{expand:%%{__mingw64_ldflags_%{mingw_toolchain_win64}}}
 %mingw64_rustflags       -Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cforce-frame-pointers=yes --cap-lints=warn
 
-%mingw64_cc              %{mingw64_target}-gcc
-%mingw64_cxx             %{mingw64_target}-g++
-%mingw64_cpp             %{mingw64_target}-gcc -E
+%mingw64_cc              %{expand:%%{__mingw64_cc_%{mingw_toolchain_win64}}}
+%mingw64_cxx             %{expand:%%{__mingw64_cxx_%{mingw_toolchain_win64}}}
+%mingw64_cpp             %{expand:%%{__mingw64_cpp_%{mingw_toolchain_win64}}}
 %mingw64_addr2line       %{mingw64_target}-addr2line
 %mingw64_ar              %{mingw64_target}-ar
 %mingw64_as              %{mingw64_target}-as
@@ -67,7 +89,8 @@
   CC="${MINGW64_CC:-%mingw64_cc}"; export CC; \
   CFLAGS="${MINGW64_CFLAGS-%mingw64_cflags}"; export CFLAGS; \
   CPPFLAGS="${MINGW64_CPPFLAGS-%mingw64_cppflags}"; export CPPFLAGS; \
-  if [ -x "%{_bindir}/%{mingw64_cxx}" ]; then \
+  __mingw64_cxx1="%{mingw64_cxx}"; __mingw64_cxx1="${__mingw64_cxx1%%%% *}"; \
+  if command -v "$__mingw64_cxx1" >/dev/null 2>&1; then \
     CXX="${MINGW64_CXX:-%mingw64_cxx}"; export CXX; \
     CXXFLAGS="${MINGW64_CXXFLAGS-%mingw64_cflags}"; export CXXFLAGS; \
   else \
@@ -163,7 +186,7 @@
   elif test -f ../meson.build; then __mingw64_topdir=..; \\\
   else __mingw64_topdir=""; fi; \\\
   %__meson setup \\\
-        --cross-file /usr/share/mingw/toolchain-mingw64.meson \\\
+        --cross-file /usr/share/mingw/%{expand:%%{__mingw64_crossfile_%{mingw_toolchain_win64}}} \\\
         --default-library shared \\\
         --prefix %{mingw64_prefix} \\\
         --bindir %{mingw64_bindir} \\\
