@@ -1,0 +1,3 @@
+%__ucrtarm64_provides     %{_rpmconfigdir}/mingw.prov ucrtarm64
+%__ucrtarm64_requires     %{_rpmconfigdir}/mingw.req ucrtarm64
+%__ucrtarm64_path		^%{ucrtarm64_prefix}/.*\.([Dd][Ll][Ll]|[Ee][Xx][Ee]|[Pp][Yy][Dd]?|[Pp][Cc])$

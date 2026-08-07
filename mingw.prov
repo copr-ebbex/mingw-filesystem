@@ -5,7 +5,7 @@
 
 targets=$@
 if [ -z "$targets" ] ; then
-    echo "Usage: $0 [ mingw32 ] [ mingw64 ] [ ucrt64 ]"
+    echo "Usage: $0 [ mingw32 ] [ mingw64 ] [ ucrt64 ] [ ucrtarm64 ]"
     exit 1
 fi
 

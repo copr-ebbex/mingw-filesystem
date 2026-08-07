@@ -1,0 +1,6 @@
+# MinGW UCRT ARM64 Windows target
+Triplet: aarch64-w64-mingw32
+SysrootDir: /usr/aarch64-w64-mingw32/sys-root/mingw
+DefaultSearchPaths: /usr/aarch64-w64-mingw32/sys-root/mingw/lib/pkgconfig:/usr/aarch64-w64-mingw32/sys-root/mingw/share/pkgconfig
+SystemIncludePaths: /usr/aarch64-w64-mingw32/sys-root/mingw/include
+SystemLibraryPaths: /usr/aarch64-w64-mingw32/sys-root/mingw/lib

@@ -1,9 +1,11 @@
 # RPM macros for the Fedora MinGW Cross Compiler collection
 
-%mingw_build_targets        mingw32 mingw64 ucrt64
+%mingw_build_targets        mingw32 mingw64 ucrt64 ucrtarm64
 %mingw_build_win32          1
 %mingw_build_win64          1
 %mingw_build_ucrt64         0
+# Windows on ARM64, clang/lld based.  Opt-in per package.
+%mingw_build_ucrtarm64      0
 
 %mingw_strip                mingw-strip
 %mingw_objdump              mingw-objdump
@@ -27,13 +29,25 @@
 %if 0%{?mingw_build_ucrt64} == 1   \
 %{?ucrt64_debug_package}          \
 %endif                             \
+%if 0%{?mingw_build_ucrtarm64} == 1 \
+%{?ucrtarm64_debug_package}        \
+%endif                             \
 %{nil}
 
 %mingw_package_header                                         \
 %global __strip %{mingw_strip}                                \
 %global __objdump %{mingw_objdump}                            \
 %global __debug_install_post %%{mingw_debug_install_post}     \
+%if 0%{?mingw_build_ucrtarm64} == 1                           \
+%global __brp_strip %{nil}                                    \
+%global __brp_strip_static_archive %{nil}                     \
+%global __brp_strip_lto %{nil}                                \
+%endif                                                        \
 %{nil}
+
+# The brp strip passes run binutils strip over the whole buildroot.  It cannot
+# read AArch64 PE, rewrites the archives anyway, and loses the ar symbol
+# index.  mingw-find-debuginfo.sh strips the PE binaries per target instead.
 
 %mingw_configure                                       \
 run_mingw_configure()                                  \
@@ -59,6 +73,12 @@ pushd build_ucrt64$MINGW_BUILDDIR_SUFFIX               \
     %{?ucrt64_configure} "$@"                          \
 popd                                                   \
 %endif                                                 \
+%if 0%{?mingw_build_ucrtarm64} == 1                       \
+mkdir -p build_ucrtarm64$MINGW_BUILDDIR_SUFFIX               \
+pushd build_ucrtarm64$MINGW_BUILDDIR_SUFFIX               \
+    %{?ucrtarm64_configure} "$@"                          \
+popd                                                   \
+%endif                                                 \
 }                                                      \
 run_mingw_configure
 
@@ -76,6 +96,10 @@ run_mingw_make()                                                    \
 %if 0%{?mingw_build_ucrt64} == 1                                    \
 %{ucrt64_env}                                                       \
 %{__make} -C build_ucrt64$MINGW_BUILDDIR_SUFFIX "$@" $UCRT64_MAKE_ARGS   \
+%endif                                                              \
+%if 0%{?mingw_build_ucrtarm64} == 1                                 \
+%{ucrtarm64_env}                                                    \
+%{__make} -C build_ucrtarm64$MINGW_BUILDDIR_SUFFIX "$@" $UCRTARM64_MAKE_ARGS \
 %endif                                                              \
 }                                                                   \
 run_mingw_make
@@ -99,6 +123,12 @@ popd                                                   \
 mkdir -p build_ucrt64$MINGW_BUILDDIR_SUFFIX               \
 pushd build_ucrt64$MINGW_BUILDDIR_SUFFIX               \
     %{?ucrt64_cmake "$@"}                              \
+popd                                                   \
+%endif                                                 \
+%if 0%{?mingw_build_ucrtarm64} == 1                       \
+mkdir -p build_ucrtarm64$MINGW_BUILDDIR_SUFFIX               \
+pushd build_ucrtarm64$MINGW_BUILDDIR_SUFFIX               \
+    %{?ucrtarm64_cmake "$@"}                              \
 popd                                                   \
 %endif                                                 \
 }                                                      \
@@ -170,6 +200,12 @@ pushd build_ucrt64$MINGW_BUILDDIR_SUFFIX               \
     %{?ucrt64_meson "$@"}                              \
 popd                                                   \
 %endif                                                 \
+%if 0%{?mingw_build_ucrtarm64} == 1                       \
+mkdir -p build_ucrtarm64$MINGW_BUILDDIR_SUFFIX               \
+pushd build_ucrtarm64$MINGW_BUILDDIR_SUFFIX               \
+    %{?ucrtarm64_meson "$@"}                              \
+popd                                                   \
+%endif                                                 \
 }                                                      \
 run_mingw_meson
 
@@ -185,6 +221,9 @@ ninja -C build_win64$MINGW_BUILDDIR_SUFFIX "$@" $MINGW64_NINJA_ARGS \
 %if 0%{?mingw_build_ucrt64} == 1                                    \
 ninja -C build_ucrt64$MINGW_BUILDDIR_SUFFIX "$@" $UCRT64_NINJA_ARGS \
 %endif                                                              \
+%if 0%{?mingw_build_ucrtarm64} == 1                                 \
+ninja -C build_ucrtarm64$MINGW_BUILDDIR_SUFFIX "$@" $UCRTARM64_NINJA_ARGS \
+%endif                                                              \
 }                                                                   \
 run_mingw_ninja
 
@@ -199,6 +238,9 @@ DESTDIR=%{buildroot} ninja -C build_win64$MINGW_BUILDDIR_SUFFIX install \
 %endif                                                                  \
 %if 0%{?mingw_build_ucrt64} == 1                                        \
 DESTDIR=%{buildroot} ninja -C build_ucrt64$MINGW_BUILDDIR_SUFFIX install \
+%endif                                                                  \
+%if 0%{?mingw_build_ucrtarm64} == 1                                     \
+DESTDIR=%{buildroot} ninja -C build_ucrtarm64$MINGW_BUILDDIR_SUFFIX install \
 %endif                                                                  \
 }                                                                       \
 run_mingw_ninja_install

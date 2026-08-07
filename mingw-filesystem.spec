@@ -10,7 +10,7 @@
 
 Name:           mingw-filesystem
 Version:        152
-Release:        1.2%{?dist}
+Release:        1.3%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPL-2.0-or-later
@@ -45,6 +45,12 @@ Source24:       pkgconf-personality-mingw64
 Source25:       pkgconf-personality-ucrt64
 Source26:       mingw32-hostlib.conf
 Source27:       mingw64-hostlib.conf
+Source28:       macros.ucrtarm64
+Source29:       ucrtarm64.sh
+Source30:       toolchain-ucrtarm64.cmake
+Source31:       toolchain-ucrtarm64.meson
+Source32:       pkgconf-personality-ucrtarm64
+Source33:       ucrtarm64.attr
 
 # Taken from the Fedora filesystem package
 Source101:      https://fedorahosted.org/filesystem/browser/lang-exceptions
@@ -66,7 +72,7 @@ This environment is maintained by the Fedora MinGW SIG at:
 
 
 %package base
-Summary:        Generic files which are needed for {mingw32,mingw64,ucrt64}-filesystem
+Summary:        Generic files which are needed for {mingw32,mingw64,ucrt64,ucrtarm64}-filesystem
 
 # We need this for cmake macros
 Requires:       cmake-rpm-macros
@@ -148,6 +154,28 @@ This environment is maintained by the Fedora MinGW SIG at:
   http://fedoraproject.org/wiki/SIGs/MinGW
 
 
+%package -n ucrtarm64-filesystem
+Summary:        MinGW cross compiler base filesystem and environment for the ARM64 target
+Requires:       %{name}-base = %{version}-%{release}
+Provides:       ucrtarm64-pkg-config = %{version}-%{release}
+%if %{without bootstrap}
+# binutils has no AArch64 PE/COFF support; the llvm-* tools stand in for the
+# dependency generators and debuginfo.  Compiling also needs ucrtarm64-clang.
+Requires:       ucrtarm64-llvm-tools
+%endif
+
+%description -n ucrtarm64-filesystem
+This package contains the base filesystem layout, RPM macros and
+environment for all Fedora MinGW packages.
+
+Unlike the other targets, this one is driven by clang, lld and the llvm-*
+tools rather than by GCC and binutils.
+
+This environment is maintained by the Fedora MinGW SIG at:
+
+  http://fedoraproject.org/wiki/SIGs/MinGW
+
+
 %prep
 %setup -q -c -T
 cp %{SOURCE0} COPYING
@@ -165,12 +193,14 @@ mkdir -p %{buildroot}%{_bindir}
 pushd %{buildroot}%{_bindir}
 for i in mingw32-configure mingw32-cmake mingw32-make mingw32-meson mingw32-pkg-config \
          mingw64-configure mingw64-cmake mingw64-make mingw64-meson mingw64-pkg-config \
-         ucrt64-configure ucrt64-cmake ucrt64-make ucrt64-meson ucrt64-pkg-config ; do
+         ucrt64-configure ucrt64-cmake ucrt64-make ucrt64-meson ucrt64-pkg-config \
+         ucrtarm64-configure ucrtarm64-cmake ucrtarm64-make ucrtarm64-meson ucrtarm64-pkg-config ; do
   ln -s %{_libexecdir}/mingw-scripts $i
 done
 for i in i686-w64-mingw32-pkg-config  \
          x86_64-w64-mingw32-pkg-config \
-         x86_64-w64-mingw32ucrt-pkg-config ; do
+         x86_64-w64-mingw32ucrt-pkg-config \
+         aarch64-w64-mingw32-pkg-config ; do
   ln -s %{_bindir}/pkgconf $i
 done
 popd
@@ -179,17 +209,19 @@ mkdir -p %{buildroot}%{_sysconfdir}/profile.d
 install -m 644 %{SOURCE5} %{buildroot}%{_sysconfdir}/profile.d/
 install -m 644 %{SOURCE6} %{buildroot}%{_sysconfdir}/profile.d/
 install -m 644 %{SOURCE7} %{buildroot}%{_sysconfdir}/profile.d/
+install -m 644 %{SOURCE29} %{buildroot}%{_sysconfdir}/profile.d/
 
 mkdir -p %{buildroot}%{macrosdir}
 install -m 644 %{SOURCE1} %{buildroot}%{macrosdir}/macros.mingw
 install -m 644 %{SOURCE2} %{buildroot}%{macrosdir}/macros.mingw32
 install -m 644 %{SOURCE3} %{buildroot}%{macrosdir}/macros.mingw64
 install -m 644 %{SOURCE4} %{buildroot}%{macrosdir}/macros.ucrt64
+install -m 644 %{SOURCE28} %{buildroot}%{macrosdir}/macros.ucrtarm64
 
 mkdir -p %{buildroot}%{_sysconfdir}/rpmlint
 install -m 644 %{SOURCE12} %{buildroot}%{_sysconfdir}/rpmlint/
 
-for target in i686-w64-mingw32 x86_64-w64-mingw32 x86_64-w64-mingw32ucrt; do
+for target in i686-w64-mingw32 x86_64-w64-mingw32 x86_64-w64-mingw32ucrt aarch64-w64-mingw32; do
   # Create the folders required for gcc and binutils
   mkdir -p %{buildroot}%{_prefix}/$target
   mkdir -p %{buildroot}%{_prefix}/$target/bin
@@ -246,6 +278,7 @@ grep -v "^$" %{buildroot}/iso_639.tab | grep -v "^#" | while read a b c d ; do
     echo "%lang(${locale}) %{_prefix}/i686-w64-mingw32/sys-root/mingw/share/locale/${locale}" >> filelist_mingw32
     echo "%lang(${locale}) %{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/locale/${locale}" >> filelist_mingw64
     echo "%lang(${locale}) %{_prefix}/x86_64-w64-mingw32ucrt/sys-root/mingw/share/locale/${locale}" >> filelist_ucrt
+    echo "%lang(${locale}) %{_prefix}/aarch64-w64-mingw32/sys-root/mingw/share/locale/${locale}" >> filelist_ucrtarm64
 done
 
 cat %{SOURCE101} | grep -v "^#" | grep -v "^$" | while read loc ; do
@@ -268,12 +301,13 @@ cat %{SOURCE101} | grep -v "^#" | grep -v "^$" | while read loc ; do
     echo "%lang(${locale}) %{_prefix}/i686-w64-mingw32/sys-root/mingw/share/locale/${loc}" >> filelist_mingw32
     echo "%lang(${locale}) %{_prefix}/x86_64-w64-mingw32/sys-root/mingw/share/locale/${loc}" >> filelist_mingw64
     echo "%lang(${locale}) %{_prefix}/x86_64-w64-mingw32ucrt/sys-root/mingw/share/locale/${loc}" >> filelist_ucrt
+    echo "%lang(${locale}) %{_prefix}/aarch64-w64-mingw32/sys-root/mingw/share/locale/${loc}" >> filelist_ucrtarm64
 done
 
 rm -f %{buildroot}/iso_639.tab
 rm -f %{buildroot}/iso_3166.tab
 
-cat filelist_mingw32 filelist_mingw64 filelist_ucrt | grep "locale" | while read a b ; do
+cat filelist_mingw32 filelist_mingw64 filelist_ucrt filelist_ucrtarm64 | grep "locale" | while read a b ; do
     mkdir -p -m 755 %{buildroot}/$b/LC_MESSAGES
 done
 
@@ -288,6 +322,7 @@ mkdir -p %{buildroot}/usr/lib/rpm/fileattrs
 install -m 0644 %{SOURCE17} %{buildroot}%{_rpmconfigdir}/fileattrs/
 install -m 0644 %{SOURCE18} %{buildroot}%{_rpmconfigdir}/fileattrs/
 install -m 0644 %{SOURCE19} %{buildroot}%{_rpmconfigdir}/fileattrs/
+install -m 0644 %{SOURCE33} %{buildroot}%{_rpmconfigdir}/fileattrs/
 
 mkdir -p %{buildroot}%{_datadir}/mingw
 install -m 0644 %{SOURCE13} %{buildroot}%{_datadir}/mingw/
@@ -296,11 +331,14 @@ install -m 0644 %{SOURCE15} %{buildroot}%{_datadir}/mingw/
 install -m 0644 %{SOURCE20} %{buildroot}%{_datadir}/mingw/
 install -m 0644 %{SOURCE21} %{buildroot}%{_datadir}/mingw/
 install -m 0644 %{SOURCE22} %{buildroot}%{_datadir}/mingw/
+install -m 0644 %{SOURCE30} %{buildroot}%{_datadir}/mingw/
+install -m 0644 %{SOURCE31} %{buildroot}%{_datadir}/mingw/
 
 mkdir -p %{buildroot}%{pkgconfig_personalitydir}
 install -m 0644 %{SOURCE23} %{buildroot}%{pkgconfig_personalitydir}/i686-w64-mingw32.personality
 install -m 0644 %{SOURCE24} %{buildroot}%{pkgconfig_personalitydir}/x86_64-w64-mingw32.personality
 install -m 0644 %{SOURCE25} %{buildroot}%{pkgconfig_personalitydir}/x86_64-w64-mingw32ucrt.personality
+install -m 0644 %{SOURCE32} %{buildroot}%{pkgconfig_personalitydir}/aarch64-w64-mingw32.personality
 
 mkdir -p %{buildroot}%{_sysconfdir}/ld.so.conf.d
 install -m 0644 %{SOURCE26} %{buildroot}%{_sysconfdir}/ld.so.conf.d/mingw32-hostlib.conf
@@ -311,6 +349,7 @@ mkdir -p %{buildroot}%{_mandir}/man1/
 echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/i686-w64-mingw32-pkg-config.1
 echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32-pkg-config.1
 echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32ucrt-pkg-config.1
+echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/aarch64-w64-mingw32-pkg-config.1
 
 
 %files base
@@ -380,7 +419,35 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32ucrt-p
 %dir %{_prefix}/lib/debug/%{_prefix}
 %dir %{_prefix}/lib/debug/%{_prefix}/x86_64-w64-mingw32ucrt
 
+
+%files -n ucrtarm64-filesystem
+%{macrosdir}/macros.ucrtarm64
+%config(noreplace) %{_sysconfdir}/profile.d/ucrtarm64.sh
+%{_bindir}/ucrtarm64-configure
+%{_bindir}/ucrtarm64-cmake
+%{_bindir}/ucrtarm64-make
+%{_bindir}/ucrtarm64-meson
+%{_bindir}/ucrtarm64-pkg-config
+%{_bindir}/aarch64-w64-mingw32-pkg-config
+%{_prefix}/aarch64-w64-mingw32
+%{_rpmconfigdir}/fileattrs/ucrtarm64.attr
+%{_datadir}/mingw/toolchain-ucrtarm64.cmake
+%{_datadir}/mingw/toolchain-ucrtarm64.meson
+%{pkgconfig_personalitydir}/aarch64-w64-mingw32.personality
+%{_mandir}/man1/aarch64-w64-mingw32-pkg-config.1*
+%dir %{_prefix}/lib/debug/%{_prefix}
+%dir %{_prefix}/lib/debug/%{_prefix}/aarch64-w64-mingw32
+
+
 %changelog
+* Thu Aug 06 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.3
+- Add the ucrtarm64 target: aarch64-w64-mingw32, Windows on ARM64, driven by
+  clang, lld and the llvm-* tools.  Off by default; a package opts in with
+  %%global mingw_build_ucrtarm64 1
+- Skip the rpm brp strip passes when ucrtarm64 is enabled: binutils strip
+  cannot read AArch64 PE and corrupts the archives it rewrites
+- Extend the rpmlint filters to the new prefix
+
 * Thu Aug 06 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.2
 - Extend the rpmlint filters to ucrt64.  They only matched mingw32 and
   mingw64, so every ucrt64 package reported the whole set as fresh warnings
