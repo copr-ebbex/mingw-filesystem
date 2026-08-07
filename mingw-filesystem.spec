@@ -10,7 +10,7 @@
 
 Name:           mingw-filesystem
 Version:        152
-Release:        1%{?dist}
+Release:        1.1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPL-2.0-or-later
@@ -381,6 +381,24 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32ucrt-p
 %dir %{_prefix}/lib/debug/%{_prefix}/x86_64-w64-mingw32ucrt
 
 %changelog
+* Thu Aug 06 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.1
+- Resolve objdump/objcopy/nm per target in the dependency generators and
+  mingw-find-debuginfo.sh; skip targets whose macros are not installed
+- Match the target triplet as a whole path component: x86_64-w64-mingw32 no
+  longer claims x86_64-w64-mingw32ucrt files
+- Fail the build on binaries the tools cannot read instead of skipping them
+- Use nm --format=posix and tolerate objcopy without --keep-symbols for COFF
+- Ignore the DLL's own name in objdump output (llvm-objdump prints it)
+- Set CMAKE_AR and CMAKE_RANLIB with the correct SET() spelling in the cmake
+  toolchain files
+- Escape the macro in the 148-4 changelog entry; it expanded at parse time
+- Point %%mingw64_pkgconfig_personalitydir and
+  %%ucrt64_pkgconfig_personalitydir at their own targets' datadirs; both
+  copied the mingw32 path.  Say UCRT64 in %%ucrt64_description
+- Drop the ucrt64 arm from the %%mingw_qmake_qt6 ladder: no
+  ucrt64-qmake-qt6 exists, macros.ucrt64 defines no %%ucrt64_qmake_qt6,
+  and the arm silently created an empty build_ucrt64 directory
+
 * Wed Jul 29 2026 Sandro Mani <manisandro@gmail.com> - 152-1
 - Fix setting CMAKE_RC_COMPILER (#2507374)
 
@@ -418,7 +436,7 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32ucrt-p
 - Rust fixes
 
 * Thu Jun 06 2024 Sandro Mani <manisandro@gmail.com> - 148-4
-- Set __debug_package 1 in %mingw_debug_package (#2284193)
+- Set __debug_package 1 in %%mingw_debug_package (#2284193)
 
 * Thu Jan 25 2024 Fedora Release Engineering <releng@fedoraproject.org> - 148-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild

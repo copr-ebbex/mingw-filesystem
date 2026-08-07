@@ -81,7 +81,7 @@
   unset x i
 
 %ucrt64_pkg_config %{ucrt64_target}-pkg-config "$@"
-%ucrt64_pkgconfig_personalitydir %{mingw32_datadir}/pkgconfig/personality.d
+%ucrt64_pkgconfig_personalitydir %{ucrt64_datadir}/pkgconfig/personality.d
 
 %ucrt64_configure %{ucrt64_env} ; \
   __ucrt64_topdir=.; if ! test -x configure; then __ucrt64_topdir=..; fi; \\\
@@ -179,7 +179,7 @@
 
 %ucrt64_description This is the cross-compiled version of this library / tool.\
 You should only install this package if you want to cross-compile programs for \
-Win64 (64 bit Windows).
+UCRT64 (64 bit Windows, UCRT).
 
 %ucrt64_debug_package                                                   \
 %package -n %{ucrt64_pkg_name}-debuginfo                                \

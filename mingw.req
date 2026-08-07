@@ -3,13 +3,24 @@
 # This script reads filenames from STDIN and outputs any relevant provides
 # information that needs to be included in the package.
 
-[ -z "$OBJDUMP" ] && OBJDUMP=mingw-objdump
-
 targets=$@
 if [ -z "$targets" ] ; then
     echo "Usage: $0 [ mingw32 ] [ mingw64 ] [ ucrt64 ]"
     exit 1
 fi
+
+# Resolve the objdump to use for a target.  Targets which are not binutils
+# based have no mingw-objdump analogue (binutils has no AArch64 PE/COFF
+# support), so prefer the target's own tool and only fall back to the generic
+# one when it is not installed.
+resolve_objdump() {
+	local tool=`rpm --eval "%{?$1_objdump}"`
+	if [ -n "$tool" ] && command -v "$tool" > /dev/null 2>&1 ; then
+		echo "$tool"
+	else
+		echo mingw-objdump
+	fi
+}
 
 # Get the list of files.
 
@@ -18,14 +29,33 @@ filelist=`sed "s/['\"]/\\\&/g"`
 dlls=$(echo $filelist | tr '[:blank:]' '\n' | grep -Ei '\.(dll|exe|pyd)$')
 pkgconfig_files=$(echo $filelist | tr '[:blank:]' '\n' | grep -Ei '\.(pc)$')
 
+generate_requires() {
+
 for target in $targets; do
 	dll_found=false
-	host_triplet=`rpm --eval "%{${target}_target}"`
-	libdir=`rpm --eval "%{${target}_libdir}"`
+	host_triplet=`rpm --eval "%{?${target}_target}"`
+	if [ -z "$host_triplet" ]; then
+		echo "$0: no macros installed for target $target, skipping" >&2
+		continue
+	fi
+	objdump=${OBJDUMP:-`resolve_objdump $target`}
 	for f in $dlls; do
-		if [[ $f =~ .*$host_triplet.* ]]; then
-			$OBJDUMP -p $f | grep 'DLL Name' | grep -Eio '[-._\+[:alnum:]]+\.dll' |
+		# Match a whole path component, so that x86_64-w64-mingw32 does
+		# not also claim x86_64-w64-mingw32ucrt files.
+		if [[ $f == */$host_triplet/* ]]; then
+			if ! headers=`$objdump -p $f 2>&1` ; then
+				echo "$0: $objdump cannot read $f" >&2
+				echo "$0: refusing to generate incomplete $target dependencies" >&2
+				echo "$headers" >&2
+				exit 1
+			fi
+			# llvm-objdump also prints the DLL's own name, from the
+			# export directory; a DLL never imports itself, so drop
+			# it rather than depending on the exact spelling.
+			self=`basename $f | tr '[:upper:]' '[:lower:]'`
+			echo "$headers" | grep 'DLL Name' | grep -Eio '[-._\+[:alnum:]]+\.dll' |
 				tr '[:upper:]' '[:lower:]' |
+				grep -Fxv "$self" |
 				sed "s/\(.*\)/$target(\1)/"
 			dll_found=true
 		fi
@@ -40,7 +70,7 @@ for target in $targets; do
 	# Add a dependency on $target-pkg-config if necessary
 	pkgconfig_files_found=false
 	for f in $pkgconfig_files; do
-		if [[ $f =~ .*$host_triplet.* ]]; then
+		if [[ $f == */$host_triplet/* ]]; then
 			pkgconfig_files_found=true
 			break
 		fi
@@ -50,4 +80,12 @@ for target in $targets; do
 		echo "${target}-pkg-config"
 	fi
 
-done | sort -u
+done
+}
+
+# Emit nothing at all if any file could not be read, rather than a partial
+# (and therefore wrong) set of dependencies.
+requires=`generate_requires` || exit 1
+[ -n "$requires" ] && echo "$requires" | sort -u
+
+exit 0

@@ -31,8 +31,8 @@ IF(NOT DEFINED ENV{RC})
 ENDIF()
 
 # These are needed for compiling lapack (RHBZ #753906)
-SET(CMAKE_AR:FILEPATH /usr/bin/i686-w64-mingw32-ar)
-SET(CMAKE_RANLIB:FILEPATH /usr/bin/i686-w64-mingw32-ranlib)
+SET(CMAKE_AR /usr/bin/i686-w64-mingw32-ar CACHE FILEPATH "Archiver")
+SET(CMAKE_RANLIB /usr/bin/i686-w64-mingw32-ranlib CACHE FILEPATH "Ranlib")
 
 # Workaround failure to detect boost (see #2037724)
 SET(Boost_ARCHITECTURE "-x32")
