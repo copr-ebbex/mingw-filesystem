@@ -10,7 +10,7 @@
 
 Name:           mingw-filesystem
 Version:        152
-Release:        1.6%{?dist}
+Release:        1.7%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPL-2.0-or-later
@@ -457,6 +457,13 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/aarch64-w64-mingw32-pkg-
 
 
 %changelog
+* Sat Aug 08 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.7
+- Add -Qunused-arguments to the clang driver lines and clang meson cross
+  files: the link-only flags they carry (-fuse-ld, -B, -L) trip meson's
+  -Werror=unused-command-line-argument during compile-only probes, and
+  every probe answers wrongly.  Found building qemu-ga for mingw64 with
+  the clang column
+
 * Sat Aug 08 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.6
 - Generate macros.mingw and the four per-target macro files from one target
   table (mingw-macros-gen.py) at build time.  The generated files are

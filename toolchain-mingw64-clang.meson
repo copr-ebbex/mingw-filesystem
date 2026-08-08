@@ -1,6 +1,6 @@
 [binaries]
-c = ['clang', '--target=x86_64-w64-mingw32', '--sysroot=/usr/x86_64-w64-mingw32/sys-root/mingw', '-fuse-ld=lld']
-cpp = ['clang++', '--target=x86_64-w64-mingw32', '--sysroot=/usr/x86_64-w64-mingw32/sys-root/mingw', '-fuse-ld=lld']
+c = ['clang', '--target=x86_64-w64-mingw32', '--sysroot=/usr/x86_64-w64-mingw32/sys-root/mingw', '-fuse-ld=lld', '-Qunused-arguments']
+cpp = ['clang++', '--target=x86_64-w64-mingw32', '--sysroot=/usr/x86_64-w64-mingw32/sys-root/mingw', '-fuse-ld=lld', '-Qunused-arguments']
 rust = ['rustc', '--target', 'x86_64-pc-windows-gnu']
 ar = '/usr/bin/x86_64-w64-mingw32-ar'
 pkg-config = '/usr/bin/x86_64-w64-mingw32-pkg-config'
