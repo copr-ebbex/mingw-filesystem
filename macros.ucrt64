@@ -1,75 +1,76 @@
 # RPM macros for Fedora MinGW UCRT64.
 
-%ucrt64_pkg_name        %(echo %{name} | sed 's/^mingw-/ucrt64-/')
-%ucrt64_target          x86_64-w64-mingw32ucrt
+%ucrt64_pkg_name            %(echo %{name} | sed 's/^mingw-/ucrt64-/')
+%ucrt64_target              x86_64-w64-mingw32ucrt
 
 # Paths.
-%ucrt64_sysroot         %{_prefix}/%{ucrt64_target}/sys-root
-%ucrt64_prefix          %{ucrt64_sysroot}/mingw
-%ucrt64_exec_prefix     %{ucrt64_prefix}
-%ucrt64_bindir          %{ucrt64_exec_prefix}/bin
-%ucrt64_sbindir         %{ucrt64_exec_prefix}/sbin
-%ucrt64_libexecdir      %{ucrt64_exec_prefix}/libexec
-%ucrt64_libdir          %{ucrt64_exec_prefix}/lib
-%ucrt64_datadir         %{ucrt64_prefix}/share
-%ucrt64_docdir          %{ucrt64_prefix}/share/doc
-%ucrt64_infodir         %{ucrt64_prefix}/share/info
-%ucrt64_mandir          %{ucrt64_prefix}/share/man
-%ucrt64_sysconfdir      %{ucrt64_prefix}/etc
-%ucrt64_sharedstatedir  %{ucrt64_prefix}/com
-%ucrt64_localstatedir   %{ucrt64_prefix}/var
-%ucrt64_includedir      %{ucrt64_prefix}/include
+%ucrt64_sysroot             %{_prefix}/%{ucrt64_target}/sys-root
+%ucrt64_prefix              %{ucrt64_sysroot}/mingw
+%ucrt64_exec_prefix         %{ucrt64_prefix}
+%ucrt64_bindir              %{ucrt64_exec_prefix}/bin
+%ucrt64_sbindir             %{ucrt64_exec_prefix}/sbin
+%ucrt64_libexecdir          %{ucrt64_exec_prefix}/libexec
+%ucrt64_libdir              %{ucrt64_exec_prefix}/lib
+%ucrt64_datadir             %{ucrt64_prefix}/share
+%ucrt64_docdir              %{ucrt64_prefix}/share/doc
+%ucrt64_infodir             %{ucrt64_prefix}/share/info
+%ucrt64_mandir              %{ucrt64_prefix}/share/man
+%ucrt64_sysconfdir          %{ucrt64_prefix}/etc
+%ucrt64_sharedstatedir      %{ucrt64_prefix}/com
+%ucrt64_localstatedir       %{ucrt64_prefix}/var
+%ucrt64_includedir          %{ucrt64_prefix}/include
 
 # Build macros.
-%ucrt64_host            %{ucrt64_target}
+%ucrt64_host                %{ucrt64_target}
 
 # Toolchain columns.  %mingw_toolchain_ucrt64 (macros.mingw) selects one; gcc
 # is the default and matches the historical macros exactly.  The clang column
 # drives the distribution clang at this triplet with the GNU runtimes
 # (libgcc/libstdc++); a package opting in must BuildRequire clang and lld.
-%__ucrt64_cc_gcc        %{ucrt64_target}-gcc
-%__ucrt64_cxx_gcc       %{ucrt64_target}-g++
-%__ucrt64_cpp_gcc       %{ucrt64_target}-gcc -E
-%__ucrt64_cflags_gcc    %{ucrt64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
-%__ucrt64_ldflags_gcc   -fstack-protector -lssp
-%__ucrt64_crossfile_gcc toolchain-ucrt64.meson
+%__ucrt64_cc_gcc            %{ucrt64_target}-gcc
+%__ucrt64_cxx_gcc           %{ucrt64_target}-g++
+%__ucrt64_cpp_gcc           %{ucrt64_target}-gcc -E
+%__ucrt64_cflags_gcc        %{ucrt64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
+%__ucrt64_ldflags_gcc       -fstack-protector -lssp
+%__ucrt64_crossfile_gcc     toolchain-ucrt64.meson
 # -B: libgcc.a and crtbegin.o live outside the sysroot, in the GCC directory.
 # Empty when the target gcc is not installed, so the flag must vanish with it.
-%__ucrt64_gccdir        %(d=$(ls -d %{_prefix}/lib/gcc/x86_64-w64-mingw32ucrt/* 2>/dev/null | head -n 1); test -n "$d" && echo "-B$d -L$d")
-%__ucrt64_cc_clang      clang --target=%{ucrt64_target} --sysroot=%{ucrt64_prefix} -fuse-ld=lld %{__ucrt64_gccdir}
-%__ucrt64_cxx_clang     clang++ --target=%{ucrt64_target} --sysroot=%{ucrt64_prefix} -fuse-ld=lld %{__ucrt64_gccdir}
-%__ucrt64_cpp_clang     clang --target=%{ucrt64_target} --sysroot=%{ucrt64_prefix} -E
+%__ucrt64_gccdir            %(d=$(ls -d %{_prefix}/lib/gcc/x86_64-w64-mingw32ucrt/* 2>/dev/null | head -n 1); test -n "$d" && echo "-B$d -L$d")
+%__ucrt64_cc_clang          clang --target=%{ucrt64_target} --sysroot=%{ucrt64_prefix} -fuse-ld=lld %{__ucrt64_gccdir}
+%__ucrt64_cxx_clang         clang++ --target=%{ucrt64_target} --sysroot=%{ucrt64_prefix} -fuse-ld=lld %{__ucrt64_gccdir}
+%__ucrt64_cpp_clang         clang --target=%{ucrt64_target} --sysroot=%{ucrt64_prefix} -E
 # No --param=ssp-buffer-size (GCC only).  No -lssp: the driver re-adds it
 # itself under -fstack-protector.
-%__ucrt64_cflags_clang  %{ucrt64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
-%__ucrt64_ldflags_clang -fstack-protector
-%__ucrt64_crossfile_clang toolchain-ucrt64-clang.meson
+%__ucrt64_cflags_clang      %{ucrt64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
+%__ucrt64_ldflags_clang     -fstack-protector
+%__ucrt64_crossfile_clang   toolchain-ucrt64-clang.meson
 
-%ucrt64_cflags          %{expand:%%{__ucrt64_cflags_%{mingw_toolchain_ucrt64}}}
-%ucrt64_cppflags        %{nil}
-%ucrt64_ldflags         %{expand:%%{__ucrt64_ldflags_%{mingw_toolchain_ucrt64}}}
+%ucrt64_cflags              %{expand:%%{__ucrt64_cflags_%{mingw_toolchain_ucrt64}}}
+%ucrt64_cppflags            %{nil}
+%ucrt64_ldflags             %{expand:%%{__ucrt64_ldflags_%{mingw_toolchain_ucrt64}}}
+%ucrt64_rustflags           -Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cforce-frame-pointers=yes --cap-lints=warn
 
-%ucrt64_cc              %{expand:%%{__ucrt64_cc_%{mingw_toolchain_ucrt64}}}
-%ucrt64_cxx             %{expand:%%{__ucrt64_cxx_%{mingw_toolchain_ucrt64}}}
-%ucrt64_cpp             %{expand:%%{__ucrt64_cpp_%{mingw_toolchain_ucrt64}}}
-%ucrt64_addr2line       %{ucrt64_target}-addr2line
-%ucrt64_ar              %{ucrt64_target}-ar
-%ucrt64_as              %{ucrt64_target}-as
-%ucrt64_dlltool         %{ucrt64_target}-dlltool
-%ucrt64_dllwrap         %{ucrt64_target}-dllwrap
-%ucrt64_gcov            %{ucrt64_target}-gcov
-%ucrt64_gprof           %{ucrt64_target}-gprof
-%ucrt64_ld              %{ucrt64_target}-ld
-%ucrt64_nm              %{ucrt64_target}-nm
-%ucrt64_objcopy         %{ucrt64_target}-objcopy
-%ucrt64_objdump         %{ucrt64_target}-objdump
-%ucrt64_ranlib          %{ucrt64_target}-ranlib
-%ucrt64_readelf         %{ucrt64_target}-readelf
-%ucrt64_size            %{ucrt64_target}-size
-%ucrt64_strings         %{ucrt64_target}-strings
-%ucrt64_strip           %{ucrt64_target}-strip
-%ucrt64_windmc          %{ucrt64_target}-windmc
-%ucrt64_windres         %{ucrt64_target}-windres
+%ucrt64_cc                  %{expand:%%{__ucrt64_cc_%{mingw_toolchain_ucrt64}}}
+%ucrt64_cxx                 %{expand:%%{__ucrt64_cxx_%{mingw_toolchain_ucrt64}}}
+%ucrt64_cpp                 %{expand:%%{__ucrt64_cpp_%{mingw_toolchain_ucrt64}}}
+%ucrt64_addr2line           %{ucrt64_target}-addr2line
+%ucrt64_ar                  %{ucrt64_target}-ar
+%ucrt64_as                  %{ucrt64_target}-as
+%ucrt64_dlltool             %{ucrt64_target}-dlltool
+%ucrt64_dllwrap             %{ucrt64_target}-dllwrap
+%ucrt64_gcov                %{ucrt64_target}-gcov
+%ucrt64_gprof               %{ucrt64_target}-gprof
+%ucrt64_ld                  %{ucrt64_target}-ld
+%ucrt64_nm                  %{ucrt64_target}-nm
+%ucrt64_objcopy             %{ucrt64_target}-objcopy
+%ucrt64_objdump             %{ucrt64_target}-objdump
+%ucrt64_ranlib              %{ucrt64_target}-ranlib
+%ucrt64_readelf             %{ucrt64_target}-readelf
+%ucrt64_size                %{ucrt64_target}-size
+%ucrt64_strings             %{ucrt64_target}-strings
+%ucrt64_strip               %{ucrt64_target}-strip
+%ucrt64_windmc              %{ucrt64_target}-windmc
+%ucrt64_windres             %{ucrt64_target}-windres
 
 %ucrt64_env unset $(/usr/bin/env | grep -E '^(\w+)=(.*)$' | grep -Evw 'PWD|USER|LANG' | /usr/bin/cut -d= -f1); \
   if test -z "$PATH_ORIG" ; then \
@@ -97,6 +98,7 @@
     CXXFLAGS=; export CXXFLAGS; \
   fi; \
   LDFLAGS="${UCRT64_LDFLAGS:-%ucrt64_ldflags}"; export LDFLAGS; \
+  RUSTFLAGS="${UCRT64_RUSTFLAGS:-%ucrt64_rustflags}"; export RUSTFLAGS; \
   for i in `ls %{ucrt64_bindir}/*|grep -- "-config\$"` ; do \
     x=`basename $i|tr "a-z+-." "A-ZX_"`; \
     declare -x $x="$i" ; export $x; \
@@ -167,10 +169,6 @@
   UCRT64_CMAKE_ARGS="-DINCLUDE_INSTALL_DIR:PATH=%{ucrt64_includedir} ${UCRT64_CMAKE_ARGS}" \
   %ucrt64_cmake_generic
 
-%ucrt64_cmake_kde4 \
-  UCRT64_CMAKE_ARGS="-DINCLUDE_INSTALL_DIR:PATH=%{ucrt64_includedir}/kde4 ${UCRT64_CMAKE_ARGS}" \
-  %ucrt64_cmake_generic
-
 %ucrt64_qmake_qt5 /usr/bin/ucrt64-qmake-qt5
 
 %ucrt64_meson %{ucrt64_env} ; \
@@ -204,15 +202,15 @@
 You should only install this package if you want to cross-compile programs for \
 UCRT64 (64 bit Windows, UCRT).
 
-%ucrt64_debug_package                                                   \
-%package -n %{ucrt64_pkg_name}-debuginfo                                \
-Summary: Debug information for package %{ucrt64_pkg_name}               \
-Group: Development/Debug                                                 \
-BuildArch: noarch                                                        \
-%description -n %{ucrt64_pkg_name}-debuginfo                            \
+%ucrt64_debug_package \
+%package -n %{ucrt64_pkg_name}-debuginfo \
+Summary: Debug information for package %{ucrt64_pkg_name} \
+Group: Development/Debug \
+BuildArch: noarch \
+%description -n %{ucrt64_pkg_name}-debuginfo \
 This package provides debug information for package %{ucrt64_pkg_name}. \
-Debug information is useful when developing applications that use this   \
-package or when debugging this package.                                  \
-%files -n %{ucrt64_pkg_name}-debuginfo -f ucrt64-debugfiles.list       \
-%defattr(-,root,root,-)                                                  \
+Debug information is useful when developing applications that use this \
+package or when debugging this package. \
+%files -n %{ucrt64_pkg_name}-debuginfo -f ucrt64-debugfiles.list \
+%defattr(-,root,root,-) \
 %{nil}

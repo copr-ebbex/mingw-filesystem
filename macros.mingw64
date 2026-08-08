@@ -1,77 +1,77 @@
 # RPM macros for Fedora MinGW.
 
-%mingw64_pkg_name        %(echo %{name} | sed -E 's/^(mingw-|)/mingw64-/')
-%mingw64_target          x86_64-w64-mingw32
+%mingw64_pkg_name           %(echo %{name} | sed -E 's/^(mingw-|)/mingw64-/')
+%mingw64_target             x86_64-w64-mingw32
 
 # Paths.
-%mingw64_sysroot         %{_prefix}/%{mingw64_target}/sys-root
-%mingw64_prefix          %{mingw64_sysroot}/mingw
-%mingw64_exec_prefix     %{mingw64_prefix}
-%mingw64_bindir          %{mingw64_exec_prefix}/bin
-%mingw64_sbindir         %{mingw64_exec_prefix}/sbin
-%mingw64_libexecdir      %{mingw64_exec_prefix}/libexec
-%mingw64_libdir          %{mingw64_exec_prefix}/lib
-%mingw64_datadir         %{mingw64_prefix}/share
-%mingw64_docdir          %{mingw64_prefix}/share/doc
-%mingw64_infodir         %{mingw64_prefix}/share/info
-%mingw64_mandir          %{mingw64_prefix}/share/man
-%mingw64_sysconfdir      %{mingw64_prefix}/etc
-%mingw64_sharedstatedir  %{mingw64_prefix}/com
-%mingw64_localstatedir   %{mingw64_prefix}/var
-%mingw64_includedir      %{mingw64_prefix}/include
+%mingw64_sysroot            %{_prefix}/%{mingw64_target}/sys-root
+%mingw64_prefix             %{mingw64_sysroot}/mingw
+%mingw64_exec_prefix        %{mingw64_prefix}
+%mingw64_bindir             %{mingw64_exec_prefix}/bin
+%mingw64_sbindir            %{mingw64_exec_prefix}/sbin
+%mingw64_libexecdir         %{mingw64_exec_prefix}/libexec
+%mingw64_libdir             %{mingw64_exec_prefix}/lib
+%mingw64_datadir            %{mingw64_prefix}/share
+%mingw64_docdir             %{mingw64_prefix}/share/doc
+%mingw64_infodir            %{mingw64_prefix}/share/info
+%mingw64_mandir             %{mingw64_prefix}/share/man
+%mingw64_sysconfdir         %{mingw64_prefix}/etc
+%mingw64_sharedstatedir     %{mingw64_prefix}/com
+%mingw64_localstatedir      %{mingw64_prefix}/var
+%mingw64_includedir         %{mingw64_prefix}/include
 
 # Build macros.
-%mingw64_host            %{mingw64_target}
+%mingw64_host               %{mingw64_target}
 
 # Toolchain columns.  %mingw_toolchain_win64 (macros.mingw) selects one; gcc
 # is the default and matches the historical macros exactly.  The clang column
 # drives the distribution clang at this triplet with the GNU runtimes
 # (libgcc/libstdc++); a package opting in must BuildRequire clang and lld.
-%__mingw64_cc_gcc        %{mingw64_target}-gcc
-%__mingw64_cxx_gcc       %{mingw64_target}-g++
-%__mingw64_cpp_gcc       %{mingw64_target}-gcc -E
-%__mingw64_cflags_gcc    %{mingw64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
-%__mingw64_ldflags_gcc   -fstack-protector -lssp
-%__mingw64_crossfile_gcc toolchain-mingw64.meson
+%__mingw64_cc_gcc           %{mingw64_target}-gcc
+%__mingw64_cxx_gcc          %{mingw64_target}-g++
+%__mingw64_cpp_gcc          %{mingw64_target}-gcc -E
+%__mingw64_cflags_gcc       %{mingw64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
+%__mingw64_ldflags_gcc      -fstack-protector -lssp
+%__mingw64_crossfile_gcc    toolchain-mingw64.meson
 # -B: libgcc.a and crtbegin.o live outside the sysroot, in the GCC directory.
 # Empty when the target gcc is not installed, so the flag must vanish with it.
-%__mingw64_gccdir        %(d=$(ls -d %{_prefix}/lib/gcc/x86_64-w64-mingw32/* 2>/dev/null | head -n 1); test -n "$d" && echo "-B$d -L$d")
-%__mingw64_cc_clang      clang --target=%{mingw64_target} --sysroot=%{mingw64_prefix} -fuse-ld=lld %{__mingw64_gccdir}
-%__mingw64_cxx_clang     clang++ --target=%{mingw64_target} --sysroot=%{mingw64_prefix} -fuse-ld=lld %{__mingw64_gccdir}
-%__mingw64_cpp_clang     clang --target=%{mingw64_target} --sysroot=%{mingw64_prefix} -E
+%__mingw64_gccdir           %(d=$(ls -d %{_prefix}/lib/gcc/x86_64-w64-mingw32/* 2>/dev/null | head -n 1); test -n "$d" && echo "-B$d -L$d")
+%__mingw64_cc_clang         clang --target=%{mingw64_target} --sysroot=%{mingw64_prefix} -fuse-ld=lld %{__mingw64_gccdir}
+%__mingw64_cxx_clang        clang++ --target=%{mingw64_target} --sysroot=%{mingw64_prefix} -fuse-ld=lld %{__mingw64_gccdir}
+%__mingw64_cpp_clang        clang --target=%{mingw64_target} --sysroot=%{mingw64_prefix} -E
 # No --param=ssp-buffer-size (GCC only).  No -lssp: the driver re-adds it
 # itself under -fstack-protector.
-%__mingw64_cflags_clang  %{mingw64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
-%__mingw64_ldflags_clang -fstack-protector
-%__mingw64_crossfile_clang toolchain-mingw64-clang.meson
+%__mingw64_cflags_clang     %{mingw64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
+%__mingw64_ldflags_clang    -fstack-protector
+%__mingw64_crossfile_clang  toolchain-mingw64-clang.meson
 
-%mingw64_cflags          %{expand:%%{__mingw64_cflags_%{mingw_toolchain_win64}}}
-%mingw64_cppflags        %{nil}
-%mingw64_fflags          -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
-%mingw64_ldflags         %{expand:%%{__mingw64_ldflags_%{mingw_toolchain_win64}}}
-%mingw64_rustflags       -Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cforce-frame-pointers=yes --cap-lints=warn
+%mingw64_cflags             %{expand:%%{__mingw64_cflags_%{mingw_toolchain_win64}}}
+%mingw64_cppflags           %{nil}
+%mingw64_fflags             -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
+%mingw64_ldflags            %{expand:%%{__mingw64_ldflags_%{mingw_toolchain_win64}}}
+%mingw64_rustflags          -Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cforce-frame-pointers=yes --cap-lints=warn
 
-%mingw64_cc              %{expand:%%{__mingw64_cc_%{mingw_toolchain_win64}}}
-%mingw64_cxx             %{expand:%%{__mingw64_cxx_%{mingw_toolchain_win64}}}
-%mingw64_cpp             %{expand:%%{__mingw64_cpp_%{mingw_toolchain_win64}}}
-%mingw64_addr2line       %{mingw64_target}-addr2line
-%mingw64_ar              %{mingw64_target}-ar
-%mingw64_as              %{mingw64_target}-as
-%mingw64_dlltool         %{mingw64_target}-dlltool
-%mingw64_dllwrap         %{mingw64_target}-dllwrap
-%mingw64_gcov            %{mingw64_target}-gcov
-%mingw64_gprof           %{mingw64_target}-gprof
-%mingw64_ld              %{mingw64_target}-ld
-%mingw64_nm              %{mingw64_target}-nm
-%mingw64_objcopy         %{mingw64_target}-objcopy
-%mingw64_objdump         %{mingw64_target}-objdump
-%mingw64_ranlib          %{mingw64_target}-ranlib
-%mingw64_readelf         %{mingw64_target}-readelf
-%mingw64_size            %{mingw64_target}-size
-%mingw64_strings         %{mingw64_target}-strings
-%mingw64_strip           %{mingw64_target}-strip
-%mingw64_windmc          %{mingw64_target}-windmc
-%mingw64_windres         %{mingw64_target}-windres
+%mingw64_cc                 %{expand:%%{__mingw64_cc_%{mingw_toolchain_win64}}}
+%mingw64_cxx                %{expand:%%{__mingw64_cxx_%{mingw_toolchain_win64}}}
+%mingw64_cpp                %{expand:%%{__mingw64_cpp_%{mingw_toolchain_win64}}}
+%mingw64_addr2line          %{mingw64_target}-addr2line
+%mingw64_ar                 %{mingw64_target}-ar
+%mingw64_as                 %{mingw64_target}-as
+%mingw64_dlltool            %{mingw64_target}-dlltool
+%mingw64_dllwrap            %{mingw64_target}-dllwrap
+%mingw64_gcov               %{mingw64_target}-gcov
+%mingw64_gprof              %{mingw64_target}-gprof
+%mingw64_ld                 %{mingw64_target}-ld
+%mingw64_nm                 %{mingw64_target}-nm
+%mingw64_objcopy            %{mingw64_target}-objcopy
+%mingw64_objdump            %{mingw64_target}-objdump
+%mingw64_ranlib             %{mingw64_target}-ranlib
+%mingw64_readelf            %{mingw64_target}-readelf
+%mingw64_size               %{mingw64_target}-size
+%mingw64_strings            %{mingw64_target}-strings
+%mingw64_strip              %{mingw64_target}-strip
+%mingw64_windmc             %{mingw64_target}-windmc
+%mingw64_windres            %{mingw64_target}-windres
 
 %mingw64_env unset $(/usr/bin/env | grep -E '^(\w+)=(.*)$' | grep -Evw 'PWD|USER|LANG' | /usr/bin/cut -d= -f1); \
   if test -z "$PATH_ORIG" ; then \
@@ -208,16 +208,15 @@
 You should only install this package if you want to cross-compile programs for \
 Win64 (64 bit Windows).
 
-%mingw64_debug_package                                                   \
-%package -n %{mingw64_pkg_name}-debuginfo                                \
-Summary: Debug information for package %{mingw64_pkg_name}               \
-Group: Development/Debug                                                 \
-BuildArch: noarch                                                        \
-%description -n %{mingw64_pkg_name}-debuginfo                            \
+%mingw64_debug_package \
+%package -n %{mingw64_pkg_name}-debuginfo \
+Summary: Debug information for package %{mingw64_pkg_name} \
+Group: Development/Debug \
+BuildArch: noarch \
+%description -n %{mingw64_pkg_name}-debuginfo \
 This package provides debug information for package %{mingw64_pkg_name}. \
-Debug information is useful when developing applications that use this   \
-package or when debugging this package.                                  \
-%files -n %{mingw64_pkg_name}-debuginfo -f mingw64-debugfiles.list       \
-%defattr(-,root,root,-)                                                  \
+Debug information is useful when developing applications that use this \
+package or when debugging this package. \
+%files -n %{mingw64_pkg_name}-debuginfo -f mingw64-debugfiles.list \
+%defattr(-,root,root,-) \
 %{nil}
-

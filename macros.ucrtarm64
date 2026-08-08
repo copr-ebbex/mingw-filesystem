@@ -2,64 +2,64 @@
 # This target is clang/lld based: GNU binutils has no usable AArch64 PE/COFF
 # support.  The drivers live in ucrtarm64-clang and ucrtarm64-llvm-tools.
 
-%ucrtarm64_pkg_name        %(echo %{name} | sed 's/^mingw-/ucrtarm64-/')
-%ucrtarm64_target          aarch64-w64-mingw32
+%ucrtarm64_pkg_name         %(echo %{name} | sed 's/^mingw-/ucrtarm64-/')
+%ucrtarm64_target           aarch64-w64-mingw32
 
 # Paths.
-%ucrtarm64_sysroot         %{_prefix}/%{ucrtarm64_target}/sys-root
-%ucrtarm64_prefix          %{ucrtarm64_sysroot}/mingw
-%ucrtarm64_exec_prefix     %{ucrtarm64_prefix}
-%ucrtarm64_bindir          %{ucrtarm64_exec_prefix}/bin
-%ucrtarm64_sbindir         %{ucrtarm64_exec_prefix}/sbin
-%ucrtarm64_libexecdir      %{ucrtarm64_exec_prefix}/libexec
-%ucrtarm64_libdir          %{ucrtarm64_exec_prefix}/lib
-%ucrtarm64_datadir         %{ucrtarm64_prefix}/share
-%ucrtarm64_docdir          %{ucrtarm64_prefix}/share/doc
-%ucrtarm64_infodir         %{ucrtarm64_prefix}/share/info
-%ucrtarm64_mandir          %{ucrtarm64_prefix}/share/man
-%ucrtarm64_sysconfdir      %{ucrtarm64_prefix}/etc
-%ucrtarm64_sharedstatedir  %{ucrtarm64_prefix}/com
-%ucrtarm64_localstatedir   %{ucrtarm64_prefix}/var
-%ucrtarm64_includedir      %{ucrtarm64_prefix}/include
+%ucrtarm64_sysroot          %{_prefix}/%{ucrtarm64_target}/sys-root
+%ucrtarm64_prefix           %{ucrtarm64_sysroot}/mingw
+%ucrtarm64_exec_prefix      %{ucrtarm64_prefix}
+%ucrtarm64_bindir           %{ucrtarm64_exec_prefix}/bin
+%ucrtarm64_sbindir          %{ucrtarm64_exec_prefix}/sbin
+%ucrtarm64_libexecdir       %{ucrtarm64_exec_prefix}/libexec
+%ucrtarm64_libdir           %{ucrtarm64_exec_prefix}/lib
+%ucrtarm64_datadir          %{ucrtarm64_prefix}/share
+%ucrtarm64_docdir           %{ucrtarm64_prefix}/share/doc
+%ucrtarm64_infodir          %{ucrtarm64_prefix}/share/info
+%ucrtarm64_mandir           %{ucrtarm64_prefix}/share/man
+%ucrtarm64_sysconfdir       %{ucrtarm64_prefix}/etc
+%ucrtarm64_sharedstatedir   %{ucrtarm64_prefix}/com
+%ucrtarm64_localstatedir    %{ucrtarm64_prefix}/var
+%ucrtarm64_includedir       %{ucrtarm64_prefix}/include
 
 # Build macros.
-%ucrtarm64_host            %{ucrtarm64_target}
+%ucrtarm64_host             %{ucrtarm64_target}
 
 # Toolchain columns.  This target is clang-only: the clang column names the
 # packaged aarch64-w64-mingw32-* drivers (ucrtarm64-clang), which carry the
 # sysroot and the LLVM runtime selection themselves.  There is no gcc column.
-%__ucrtarm64_cc_clang      %{ucrtarm64_target}-clang
-%__ucrtarm64_cxx_clang     %{ucrtarm64_target}-clang++
-%__ucrtarm64_cpp_clang     %{ucrtarm64_target}-clang -E
+%__ucrtarm64_cc_clang       %{ucrtarm64_target}-clang
+%__ucrtarm64_cxx_clang      %{ucrtarm64_target}-clang++
+%__ucrtarm64_cpp_clang      %{ucrtarm64_target}-clang -E
 # No --param=ssp-buffer-size=4: a GCC option which clang does not implement.
-%__ucrtarm64_cflags_clang  %{ucrtarm64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
+%__ucrtarm64_cflags_clang   %{ucrtarm64_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
 # No -lssp: clang adds -lssp -lssp_nonshared itself under -fstack-protector.
 # An explicit -l in LDFLAGS makes libtool degrade shared builds to static.
-%__ucrtarm64_ldflags_clang -fstack-protector
+%__ucrtarm64_ldflags_clang  -fstack-protector
 %__ucrtarm64_crossfile_clang toolchain-ucrtarm64.meson
 
-%ucrtarm64_cflags          %{expand:%%{__ucrtarm64_cflags_%{mingw_toolchain_ucrtarm64}}}
-%ucrtarm64_cppflags        %{nil}
-%ucrtarm64_ldflags         %{expand:%%{__ucrtarm64_ldflags_%{mingw_toolchain_ucrtarm64}}}
-%ucrtarm64_rustflags       -Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cforce-frame-pointers=yes --cap-lints=warn
+%ucrtarm64_cflags           %{expand:%%{__ucrtarm64_cflags_%{mingw_toolchain_ucrtarm64}}}
+%ucrtarm64_cppflags         %{nil}
+%ucrtarm64_ldflags          %{expand:%%{__ucrtarm64_ldflags_%{mingw_toolchain_ucrtarm64}}}
+%ucrtarm64_rustflags        -Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cforce-frame-pointers=yes --cap-lints=warn
 
-%ucrtarm64_cc              %{expand:%%{__ucrtarm64_cc_%{mingw_toolchain_ucrtarm64}}}
-%ucrtarm64_cxx             %{expand:%%{__ucrtarm64_cxx_%{mingw_toolchain_ucrtarm64}}}
-%ucrtarm64_cpp             %{expand:%%{__ucrtarm64_cpp_%{mingw_toolchain_ucrtarm64}}}
-%ucrtarm64_addr2line       %{ucrtarm64_target}-addr2line
-%ucrtarm64_ar              %{ucrtarm64_target}-ar
-%ucrtarm64_as              %{ucrtarm64_target}-as
-%ucrtarm64_dlltool         %{ucrtarm64_target}-dlltool
-%ucrtarm64_ld              %{ucrtarm64_target}-ld
-%ucrtarm64_nm              %{ucrtarm64_target}-nm
-%ucrtarm64_objcopy         %{ucrtarm64_target}-objcopy
-%ucrtarm64_objdump         %{ucrtarm64_target}-objdump
-%ucrtarm64_ranlib          %{ucrtarm64_target}-ranlib
-%ucrtarm64_readelf         %{ucrtarm64_target}-readelf
-%ucrtarm64_size            %{ucrtarm64_target}-size
-%ucrtarm64_strings         %{ucrtarm64_target}-strings
-%ucrtarm64_strip           %{ucrtarm64_target}-strip
-%ucrtarm64_windres         %{ucrtarm64_target}-windres
+%ucrtarm64_cc               %{expand:%%{__ucrtarm64_cc_%{mingw_toolchain_ucrtarm64}}}
+%ucrtarm64_cxx              %{expand:%%{__ucrtarm64_cxx_%{mingw_toolchain_ucrtarm64}}}
+%ucrtarm64_cpp              %{expand:%%{__ucrtarm64_cpp_%{mingw_toolchain_ucrtarm64}}}
+%ucrtarm64_addr2line        %{ucrtarm64_target}-addr2line
+%ucrtarm64_ar               %{ucrtarm64_target}-ar
+%ucrtarm64_as               %{ucrtarm64_target}-as
+%ucrtarm64_dlltool          %{ucrtarm64_target}-dlltool
+%ucrtarm64_ld               %{ucrtarm64_target}-ld
+%ucrtarm64_nm               %{ucrtarm64_target}-nm
+%ucrtarm64_objcopy          %{ucrtarm64_target}-objcopy
+%ucrtarm64_objdump          %{ucrtarm64_target}-objdump
+%ucrtarm64_ranlib           %{ucrtarm64_target}-ranlib
+%ucrtarm64_readelf          %{ucrtarm64_target}-readelf
+%ucrtarm64_size             %{ucrtarm64_target}-size
+%ucrtarm64_strings          %{ucrtarm64_target}-strings
+%ucrtarm64_strip            %{ucrtarm64_target}-strip
+%ucrtarm64_windres          %{ucrtarm64_target}-windres
 
 %ucrtarm64_env unset $(/usr/bin/env | grep -E '^(\w+)=(.*)$' | grep -Evw 'PWD|USER|LANG' | /usr/bin/cut -d= -f1); \
   if test -z "$PATH_ORIG" ; then \
@@ -188,15 +188,15 @@
 You should only install this package if you want to cross-compile programs for \
 Windows on ARM64.
 
-%ucrtarm64_debug_package                                                     \
-%package -n %{ucrtarm64_pkg_name}-debuginfo                                  \
-Summary: Debug information for package %{ucrtarm64_pkg_name}                 \
-Group: Development/Debug                                                     \
-BuildArch: noarch                                                            \
-%description -n %{ucrtarm64_pkg_name}-debuginfo                              \
-This package provides debug information for package %{ucrtarm64_pkg_name}.   \
-Debug information is useful when developing applications that use this       \
-package or when debugging this package.                                      \
-%files -n %{ucrtarm64_pkg_name}-debuginfo -f ucrtarm64-debugfiles.list       \
-%defattr(-,root,root,-)                                                      \
+%ucrtarm64_debug_package \
+%package -n %{ucrtarm64_pkg_name}-debuginfo \
+Summary: Debug information for package %{ucrtarm64_pkg_name} \
+Group: Development/Debug \
+BuildArch: noarch \
+%description -n %{ucrtarm64_pkg_name}-debuginfo \
+This package provides debug information for package %{ucrtarm64_pkg_name}. \
+Debug information is useful when developing applications that use this \
+package or when debugging this package. \
+%files -n %{ucrtarm64_pkg_name}-debuginfo -f ucrtarm64-debugfiles.list \
+%defattr(-,root,root,-) \
 %{nil}

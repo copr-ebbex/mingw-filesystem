@@ -10,7 +10,7 @@
 
 Name:           mingw-filesystem
 Version:        152
-Release:        1.4%{?dist}
+Release:        1.5%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPL-2.0-or-later
@@ -449,6 +449,14 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/aarch64-w64-mingw32-pkg-
 
 
 %changelog
+* Sat Aug 08 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.5
+- Normalize the macro files: definition values start at one fixed column,
+  every line continuation sits one space after the content, every file ends
+  with exactly one newline.  The expanded macros are unchanged apart from
+  whitespace
+- Drop %%ucrt64_cmake_kde4 (KDE4 is gone) and give ucrt64 the same
+  rustflags the other targets have
+
 * Fri Aug 07 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.4
 - Add per-target toolchain selection: %%mingw_toolchain_win32/win64/ucrt64
   (gcc, the default, or clang) and %%mingw_toolchain_ucrtarm64 (clang only).

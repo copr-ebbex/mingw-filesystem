@@ -1,77 +1,77 @@
 # RPM macros for Fedora MinGW.
 
-%mingw32_pkg_name        %(echo %{name} | sed -E 's/^(mingw-|)/mingw32-/')
-%mingw32_target          i686-w64-mingw32
+%mingw32_pkg_name           %(echo %{name} | sed -E 's/^(mingw-|)/mingw32-/')
+%mingw32_target             i686-w64-mingw32
 
 # Paths.
-%mingw32_sysroot         %{_prefix}/%{mingw32_target}/sys-root
-%mingw32_prefix          %{mingw32_sysroot}/mingw
-%mingw32_exec_prefix     %{mingw32_prefix}
-%mingw32_bindir          %{mingw32_exec_prefix}/bin
-%mingw32_sbindir         %{mingw32_exec_prefix}/sbin
-%mingw32_libexecdir      %{mingw32_exec_prefix}/libexec
-%mingw32_libdir          %{mingw32_exec_prefix}/lib
-%mingw32_datadir         %{mingw32_prefix}/share
-%mingw32_docdir          %{mingw32_prefix}/share/doc
-%mingw32_infodir         %{mingw32_prefix}/share/info
-%mingw32_mandir          %{mingw32_prefix}/share/man
-%mingw32_sysconfdir      %{mingw32_prefix}/etc
-%mingw32_sharedstatedir  %{mingw32_prefix}/com
-%mingw32_localstatedir   %{mingw32_prefix}/var
-%mingw32_includedir      %{mingw32_prefix}/include
+%mingw32_sysroot            %{_prefix}/%{mingw32_target}/sys-root
+%mingw32_prefix             %{mingw32_sysroot}/mingw
+%mingw32_exec_prefix        %{mingw32_prefix}
+%mingw32_bindir             %{mingw32_exec_prefix}/bin
+%mingw32_sbindir            %{mingw32_exec_prefix}/sbin
+%mingw32_libexecdir         %{mingw32_exec_prefix}/libexec
+%mingw32_libdir             %{mingw32_exec_prefix}/lib
+%mingw32_datadir            %{mingw32_prefix}/share
+%mingw32_docdir             %{mingw32_prefix}/share/doc
+%mingw32_infodir            %{mingw32_prefix}/share/info
+%mingw32_mandir             %{mingw32_prefix}/share/man
+%mingw32_sysconfdir         %{mingw32_prefix}/etc
+%mingw32_sharedstatedir     %{mingw32_prefix}/com
+%mingw32_localstatedir      %{mingw32_prefix}/var
+%mingw32_includedir         %{mingw32_prefix}/include
 
 # Build macros.
-%mingw32_host            %{mingw32_target}
+%mingw32_host               %{mingw32_target}
 
 # Toolchain columns.  %mingw_toolchain_win32 (macros.mingw) selects one; gcc
 # is the default and matches the historical macros exactly.  The clang column
 # drives the distribution clang at this triplet with the GNU runtimes
 # (libgcc/libstdc++); a package opting in must BuildRequire clang and lld.
-%__mingw32_cc_gcc        %{mingw32_target}-gcc
-%__mingw32_cxx_gcc       %{mingw32_target}-g++
-%__mingw32_cpp_gcc       %{mingw32_target}-gcc -E
-%__mingw32_cflags_gcc    %{mingw32_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
-%__mingw32_ldflags_gcc   -fstack-protector -lssp
-%__mingw32_crossfile_gcc toolchain-mingw32.meson
+%__mingw32_cc_gcc           %{mingw32_target}-gcc
+%__mingw32_cxx_gcc          %{mingw32_target}-g++
+%__mingw32_cpp_gcc          %{mingw32_target}-gcc -E
+%__mingw32_cflags_gcc       %{mingw32_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
+%__mingw32_ldflags_gcc      -fstack-protector -lssp
+%__mingw32_crossfile_gcc    toolchain-mingw32.meson
 # -B: libgcc.a and crtbegin.o live outside the sysroot, in the GCC directory.
 # Empty when the target gcc is not installed, so the flag must vanish with it.
-%__mingw32_gccdir        %(d=$(ls -d %{_prefix}/lib/gcc/i686-w64-mingw32/* 2>/dev/null | head -n 1); test -n "$d" && echo "-B$d -L$d")
-%__mingw32_cc_clang      clang --target=%{mingw32_target} --sysroot=%{mingw32_prefix} -fuse-ld=lld %{__mingw32_gccdir}
-%__mingw32_cxx_clang     clang++ --target=%{mingw32_target} --sysroot=%{mingw32_prefix} -fuse-ld=lld %{__mingw32_gccdir}
-%__mingw32_cpp_clang     clang --target=%{mingw32_target} --sysroot=%{mingw32_prefix} -E
+%__mingw32_gccdir           %(d=$(ls -d %{_prefix}/lib/gcc/i686-w64-mingw32/* 2>/dev/null | head -n 1); test -n "$d" && echo "-B$d -L$d")
+%__mingw32_cc_clang         clang --target=%{mingw32_target} --sysroot=%{mingw32_prefix} -fuse-ld=lld %{__mingw32_gccdir}
+%__mingw32_cxx_clang        clang++ --target=%{mingw32_target} --sysroot=%{mingw32_prefix} -fuse-ld=lld %{__mingw32_gccdir}
+%__mingw32_cpp_clang        clang --target=%{mingw32_target} --sysroot=%{mingw32_prefix} -E
 # No --param=ssp-buffer-size (GCC only).  No -lssp: the driver re-adds it
 # itself under -fstack-protector.
-%__mingw32_cflags_clang  %{mingw32_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
-%__mingw32_ldflags_clang -fstack-protector
-%__mingw32_crossfile_clang toolchain-mingw32-clang.meson
+%__mingw32_cflags_clang     %{mingw32_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions
+%__mingw32_ldflags_clang    -fstack-protector
+%__mingw32_crossfile_clang  toolchain-mingw32-clang.meson
 
-%mingw32_cflags          %{expand:%%{__mingw32_cflags_%{mingw_toolchain_win32}}}
-%mingw32_cppflags        %{nil}
-%mingw32_fflags          -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
-%mingw32_ldflags         %{expand:%%{__mingw32_ldflags_%{mingw_toolchain_win32}}}
-%mingw32_rustflags       -Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cforce-frame-pointers=yes --cap-lints=warn
+%mingw32_cflags             %{expand:%%{__mingw32_cflags_%{mingw_toolchain_win32}}}
+%mingw32_cppflags           %{nil}
+%mingw32_fflags             -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4
+%mingw32_ldflags            %{expand:%%{__mingw32_ldflags_%{mingw_toolchain_win32}}}
+%mingw32_rustflags          -Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cforce-frame-pointers=yes --cap-lints=warn
 
-%mingw32_cc              %{expand:%%{__mingw32_cc_%{mingw_toolchain_win32}}}
-%mingw32_cxx             %{expand:%%{__mingw32_cxx_%{mingw_toolchain_win32}}}
-%mingw32_cpp             %{expand:%%{__mingw32_cpp_%{mingw_toolchain_win32}}}
-%mingw32_addr2line       %{mingw32_target}-addr2line
-%mingw32_ar              %{mingw32_target}-ar
-%mingw32_as              %{mingw32_target}-as
-%mingw32_dlltool         %{mingw32_target}-dlltool
-%mingw32_dllwrap         %{mingw32_target}-dllwrap
-%mingw32_gcov            %{mingw32_target}-gcov
-%mingw32_gprof           %{mingw32_target}-gprof
-%mingw32_ld              %{mingw32_target}-ld
-%mingw32_nm              %{mingw32_target}-nm
-%mingw32_objcopy         %{mingw32_target}-objcopy
-%mingw32_objdump         %{mingw32_target}-objdump
-%mingw32_ranlib          %{mingw32_target}-ranlib
-%mingw32_readelf         %{mingw32_target}-readelf
-%mingw32_size            %{mingw32_target}-size
-%mingw32_strings         %{mingw32_target}-strings
-%mingw32_strip           %{mingw32_target}-strip
-%mingw32_windmc          %{mingw32_target}-windmc
-%mingw32_windres         %{mingw32_target}-windres
+%mingw32_cc                 %{expand:%%{__mingw32_cc_%{mingw_toolchain_win32}}}
+%mingw32_cxx                %{expand:%%{__mingw32_cxx_%{mingw_toolchain_win32}}}
+%mingw32_cpp                %{expand:%%{__mingw32_cpp_%{mingw_toolchain_win32}}}
+%mingw32_addr2line          %{mingw32_target}-addr2line
+%mingw32_ar                 %{mingw32_target}-ar
+%mingw32_as                 %{mingw32_target}-as
+%mingw32_dlltool            %{mingw32_target}-dlltool
+%mingw32_dllwrap            %{mingw32_target}-dllwrap
+%mingw32_gcov               %{mingw32_target}-gcov
+%mingw32_gprof              %{mingw32_target}-gprof
+%mingw32_ld                 %{mingw32_target}-ld
+%mingw32_nm                 %{mingw32_target}-nm
+%mingw32_objcopy            %{mingw32_target}-objcopy
+%mingw32_objdump            %{mingw32_target}-objdump
+%mingw32_ranlib             %{mingw32_target}-ranlib
+%mingw32_readelf            %{mingw32_target}-readelf
+%mingw32_size               %{mingw32_target}-size
+%mingw32_strings            %{mingw32_target}-strings
+%mingw32_strip              %{mingw32_target}-strip
+%mingw32_windmc             %{mingw32_target}-windmc
+%mingw32_windres            %{mingw32_target}-windres
 
 %mingw32_env unset $(/usr/bin/env | grep -E '^(\w+)=(.*)$' | grep -Evw 'PWD|USER|LANG' | /usr/bin/cut -d= -f1); \
   if test -z "$PATH_ORIG" ; then \
@@ -208,16 +208,15 @@
 You should only install this package if you want to cross-compile programs for \
 Win32 (32 bit Windows).
 
-%mingw32_debug_package                                                   \
-%package -n %{mingw32_pkg_name}-debuginfo                                \
-Summary: Debug information for package %{mingw32_pkg_name}               \
-Group: Development/Debug                                                 \
-BuildArch: noarch                                                        \
-%description -n %{mingw32_pkg_name}-debuginfo                            \
+%mingw32_debug_package \
+%package -n %{mingw32_pkg_name}-debuginfo \
+Summary: Debug information for package %{mingw32_pkg_name} \
+Group: Development/Debug \
+BuildArch: noarch \
+%description -n %{mingw32_pkg_name}-debuginfo \
 This package provides debug information for package %{mingw32_pkg_name}. \
-Debug information is useful when developing applications that use this   \
-package or when debugging this package.                                  \
-%files -n %{mingw32_pkg_name}-debuginfo -f mingw32-debugfiles.list       \
-%defattr(-,root,root,-)                                                  \
+Debug information is useful when developing applications that use this \
+package or when debugging this package. \
+%files -n %{mingw32_pkg_name}-debuginfo -f mingw32-debugfiles.list \
+%defattr(-,root,root,-) \
 %{nil}
-
