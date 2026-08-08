@@ -10,7 +10,7 @@
 
 Name:           mingw-filesystem
 Version:        152
-Release:        1.5%{?dist}
+Release:        1.6%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPL-2.0-or-later
@@ -18,10 +18,9 @@ URL:            http://fedoraproject.org/wiki/MinGW
 BuildArch:      noarch
 
 Source0:        COPYING
-Source1:        macros.mingw
-Source2:        macros.mingw32
-Source3:        macros.mingw64
-Source4:        macros.ucrt64
+# Generates macros.mingw and the four per-target macro files from one
+# target table; adding a target or a toolchain column is a table row.
+Source1:        mingw-macros-gen.py
 Source5:        mingw32.sh
 Source6:        mingw64.sh
 Source7:        ucrt64.sh
@@ -45,7 +44,6 @@ Source24:       pkgconf-personality-mingw64
 Source25:       pkgconf-personality-ucrt64
 Source26:       mingw32-hostlib.conf
 Source27:       mingw64-hostlib.conf
-Source28:       macros.ucrtarm64
 Source29:       ucrtarm64.sh
 Source30:       toolchain-ucrtarm64.cmake
 Source31:       toolchain-ucrtarm64.meson
@@ -63,6 +61,7 @@ Source103:      iso_3166.sed
 BuildRequires:  make
 BuildRequires:  iso-codes
 BuildRequires:  pkgconf
+BuildRequires:  python3
 
 
 %description
@@ -185,7 +184,16 @@ cp %{SOURCE0} COPYING
 
 
 %build
-# nothing
+%{python3} %{SOURCE1} .
+
+%check
+# The generated macros load and dispatch: gcc column under the defaults,
+# clang column under the knob.
+M="/usr/lib/rpm/macros:$PWD/macros.mingw:$PWD/macros.mingw32:$PWD/macros.mingw64:$PWD/macros.ucrt64:$PWD/macros.ucrtarm64"
+test "$(rpm --macros="$M" -E '%%mingw64_cc')" = "x86_64-w64-mingw32-gcc"
+test "$(rpm --macros="$M" -E '%%ucrtarm64_cc')" = "aarch64-w64-mingw32-clang"
+rpm --macros="$M" --define 'mingw_toolchain_ucrt64 clang' -E '%%ucrt64_cc' \
+    | grep -q '^clang --target=x86_64-w64-mingw32ucrt '
 
 
 %install
@@ -215,11 +223,11 @@ install -m 644 %{SOURCE7} %{buildroot}%{_sysconfdir}/profile.d/
 install -m 644 %{SOURCE29} %{buildroot}%{_sysconfdir}/profile.d/
 
 mkdir -p %{buildroot}%{macrosdir}
-install -m 644 %{SOURCE1} %{buildroot}%{macrosdir}/macros.mingw
-install -m 644 %{SOURCE2} %{buildroot}%{macrosdir}/macros.mingw32
-install -m 644 %{SOURCE3} %{buildroot}%{macrosdir}/macros.mingw64
-install -m 644 %{SOURCE4} %{buildroot}%{macrosdir}/macros.ucrt64
-install -m 644 %{SOURCE28} %{buildroot}%{macrosdir}/macros.ucrtarm64
+install -m 644 macros.mingw %{buildroot}%{macrosdir}/macros.mingw
+install -m 644 macros.mingw32 %{buildroot}%{macrosdir}/macros.mingw32
+install -m 644 macros.mingw64 %{buildroot}%{macrosdir}/macros.mingw64
+install -m 644 macros.ucrt64 %{buildroot}%{macrosdir}/macros.ucrt64
+install -m 644 macros.ucrtarm64 %{buildroot}%{macrosdir}/macros.ucrtarm64
 
 mkdir -p %{buildroot}%{_sysconfdir}/rpmlint
 install -m 644 %{SOURCE12} %{buildroot}%{_sysconfdir}/rpmlint/
@@ -449,6 +457,13 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/aarch64-w64-mingw32-pkg-
 
 
 %changelog
+* Sat Aug 08 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.6
+- Generate macros.mingw and the four per-target macro files from one target
+  table (mingw-macros-gen.py) at build time.  The generated files are
+  byte-identical to the normalized ones they replace; adding a target or
+  a toolchain column is now a table row.  %%check asserts the generated
+  macros load and dispatch both toolchain columns
+
 * Sat Aug 08 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.5
 - Normalize the macro files: definition values start at one fixed column,
   every line continuation sits one space after the content, every file ends
