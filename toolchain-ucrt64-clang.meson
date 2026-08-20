@@ -1,6 +1,6 @@
 [binaries]
 c = ['clang', '--target=x86_64-w64-mingw32ucrt', '--sysroot=/usr/x86_64-w64-mingw32ucrt/sys-root/mingw', '-fuse-ld=lld', '-Qunused-arguments']
-cpp = ['clang++', '--target=x86_64-w64-mingw32ucrt', '--sysroot=/usr/x86_64-w64-mingw32ucrt/sys-root/mingw', '-fuse-ld=lld', '-Qunused-arguments']
+cpp = ['clang++', '--target=x86_64-w64-mingw32ucrt', '--sysroot=/usr/x86_64-w64-mingw32ucrt/sys-root/mingw', '-fuse-ld=lld', '-Qunused-arguments', '-isystem', '/usr/x86_64-w64-mingw32ucrt/sys-root/mingw/include/c++/x86_64-w64-mingw32ucrt']
 # XXX: there is no mingw/rustc target for UCRT yet, but this should do
 rust = ['rustc', '--target', 'x86_64-pc-windows-gnu']
 ar = '/usr/bin/x86_64-w64-mingw32ucrt-ar'

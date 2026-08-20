@@ -10,7 +10,7 @@
 
 Name:           mingw-filesystem
 Version:        152
-Release:        1.7%{?dist}
+Release:        1.8%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPL-2.0-or-later
@@ -194,6 +194,12 @@ test "$(rpm --macros="$M" -E '%%mingw64_cc')" = "x86_64-w64-mingw32-gcc"
 test "$(rpm --macros="$M" -E '%%ucrtarm64_cc')" = "aarch64-w64-mingw32-clang"
 rpm --macros="$M" --define 'mingw_toolchain_ucrt64 clang' -E '%%ucrt64_cc' \
     | grep -q '^clang --target=x86_64-w64-mingw32ucrt '
+# The clang C++ column names the libstdc++ triplet directory (clang's own
+# guess derives from the normalized triple and misses the ucrt spelling).
+rpm --macros="$M" --define 'mingw_toolchain_ucrt64 clang' -E '%%ucrt64_cxx' \
+    | grep -q -- '-isystem /usr/x86_64-w64-mingw32ucrt/sys-root/mingw/include/c++/x86_64-w64-mingw32ucrt$'
+grep -q -- "'-isystem', '/usr/x86_64-w64-mingw32ucrt/sys-root/mingw/include/c++/x86_64-w64-mingw32ucrt'" \
+    %{SOURCE36}
 
 
 %install
@@ -457,6 +463,13 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/aarch64-w64-mingw32-pkg-
 
 
 %changelog
+* Thu Aug 20 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.8
+- Name the libstdc++ triplet include directory on the clang C++ driver
+  lines and clang meson cross files: clang derives the directory from
+  the normalized triple, which folds ucrt64 into mingw64, so ucrt64 C++
+  compiles cannot find bits/c++config.h.  A no-op for mingw32/mingw64,
+  where the derived directory is already right
+
 * Sat Aug 08 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.7
 - Add -Qunused-arguments to the clang driver lines and clang meson cross
   files: the link-only flags they carry (-fuse-ld, -B, -L) trip meson's
