@@ -10,7 +10,7 @@
 
 Name:           mingw-filesystem
 Version:        152
-Release:        1.8%{?dist}
+Release:        1.9%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
 License:        GPL-2.0-or-later
@@ -192,6 +192,18 @@ cp %{SOURCE0} COPYING
 M="/usr/lib/rpm/macros:$PWD/macros.mingw:$PWD/macros.mingw32:$PWD/macros.mingw64:$PWD/macros.ucrt64:$PWD/macros.ucrtarm64"
 test "$(rpm --macros="$M" -E '%%mingw64_cc')" = "x86_64-w64-mingw32-gcc"
 test "$(rpm --macros="$M" -E '%%ucrtarm64_cc')" = "aarch64-w64-mingw32-clang"
+# win32/win64 clang columns name the packaged supplement drivers; ucrt64 has
+# no packaged drivers yet and keeps driving the distribution clang directly.
+test "$(rpm --macros="$M" --define 'mingw_toolchain_win32 clang' -E '%%mingw32_cc')" \
+    = "i686-w64-mingw32-clang"
+test "$(rpm --macros="$M" --define 'mingw_toolchain_win64 clang' -E '%%mingw64_cc')" \
+    = "x86_64-w64-mingw32-clang"
+rpm --macros="$M" --define 'mingw_toolchain_win64 clang' -E '%%mingw64_cflags' \
+    | grep -q -- '-Qunused-arguments'
+# The wrapper-column ldflags are empty: no column enables stack-protector
+# codegen in cflags, and a bare link-time -fstack-protector only makes clang
+# add -lssp, which these targets lack without mingw-gcc's real libssp.
+test -z "$(rpm --macros="$M" --define 'mingw_toolchain_win64 clang' -E '%%mingw64_ldflags')"
 rpm --macros="$M" --define 'mingw_toolchain_ucrt64 clang' -E '%%ucrt64_cc' \
     | grep -q '^clang --target=x86_64-w64-mingw32ucrt '
 # The clang C++ column names the libstdc++ triplet directory (clang's own
@@ -200,6 +212,15 @@ rpm --macros="$M" --define 'mingw_toolchain_ucrt64 clang' -E '%%ucrt64_cxx' \
     | grep -q -- '-isystem /usr/x86_64-w64-mingw32ucrt/sys-root/mingw/include/c++/x86_64-w64-mingw32ucrt$'
 grep -q -- "'-isystem', '/usr/x86_64-w64-mingw32ucrt/sys-root/mingw/include/c++/x86_64-w64-mingw32ucrt'" \
     %{SOURCE36}
+# The win32/win64 clang cross files name the supplement drivers, and carry
+# -Qunused-arguments for the wrappers' link-only runtime flags.
+grep -q -- "\['i686-w64-mingw32-clang', '-Qunused-arguments'\]" %{SOURCE34}
+grep -q -- "\['x86_64-w64-mingw32-clang', '-Qunused-arguments'\]" %{SOURCE35}
+# ... and windres is llvm-windres there: GNU windres preprocesses .rc files
+# by invoking <triplet>-gcc, which a clang-column buildroot does not have.
+# The consumer must BuildRequire llvm for it.
+grep -q -- "windres = \['/usr/bin/llvm-windres', '--target=i686-w64-mingw32'\]" %{SOURCE34}
+grep -q -- "windres = \['/usr/bin/llvm-windres', '--target=x86_64-w64-mingw32'\]" %{SOURCE35}
 
 
 %install
@@ -463,6 +484,26 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/aarch64-w64-mingw32-pkg-
 
 
 %changelog
+* Mon Aug 24 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.9
+- Point the win32 and win64 clang columns at the packaged supplement
+  drivers (mingw32-clang, mingw64-clang): the drivers carry the sysroot
+  and select compiler-rt/libunwind themselves, so the -B/-L GCC directory
+  plumbing and the meson -Dc_link_args workaround disappear for these
+  targets.  ucrt64 keeps driving the distribution clang directly until
+  drivers are packaged for it
+- Promote -Qunused-arguments from the per-package workaround into the
+  wrapper-based clang columns and cross files (the glib2 meson trap:
+  the drivers' link-only runtime flags fail every probe under meson's
+  -Werror=unused-command-line-argument)
+- The win32/win64 clang columns carry empty ldflags: no column enables
+  stack-protector codegen in cflags, and a bare link-time
+  -fstack-protector only makes clang add -lssp, which these targets
+  lack without mingw-gcc's real libssp (ucrtarm64 absorbs the same
+  flag with its crt's empty stubs)
+- The clang meson cross files compile resources with llvm-windres:
+  GNU windres preprocesses .rc files by invoking <triplet>-gcc, which
+  a clang-column buildroot does not have
+
 * Thu Aug 20 2026 Erik Berg <fedora@slipsprogrammor.no> - 152-1.8
 - Name the libstdc++ triplet include directory on the clang C++ driver
   lines and clang meson cross files: clang derives the directory from

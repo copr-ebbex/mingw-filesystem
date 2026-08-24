@@ -45,6 +45,7 @@ TARGETS = [
         header='# RPM macros for Fedora MinGW.',
         pkg_name_sed="sed -E 's/^(mingw-|)/mingw32-/'",
         toolchains=('gcc', 'clang'),      # toolchain columns in the file
+        clang_drivers=True,               # clang column: packaged supplement drivers
         fortran=True,                     # fflags row, FFLAGS/FCFLAGS in env+meson
         tools=TOOLS_BINUTILS,
         personalitydir=True,              # %<t>_pkgconfig_personalitydir row
@@ -60,6 +61,7 @@ TARGETS = [
         header='# RPM macros for Fedora MinGW.',
         pkg_name_sed="sed -E 's/^(mingw-|)/mingw64-/'",
         toolchains=('gcc', 'clang'),
+        clang_drivers=True,
         fortran=True,
         tools=TOOLS_BINUTILS,
         personalitydir=True,
@@ -75,6 +77,7 @@ TARGETS = [
         header='# RPM macros for Fedora MinGW UCRT64.',
         pkg_name_sed="sed 's/^mingw-/ucrt64-/'",
         toolchains=('gcc', 'clang'),
+        clang_drivers=False,              # no ucrt64 wrapper drivers packaged yet
         fortran=False,
         tools=TOOLS_BINUTILS,
         personalitydir=True,
@@ -92,6 +95,7 @@ TARGETS = [
                '# support.  The drivers live in ucrtarm64-clang and ucrtarm64-llvm-tools.',
         pkg_name_sed="sed 's/^mingw-/ucrtarm64-/'",
         toolchains=('clang',),
+        clang_drivers=True,
         fortran=False,
         tools=TOOLS_LLVM,
         personalitydir=False,
@@ -176,6 +180,39 @@ TOOLCHAIN_GCC_CLANG = [
     ('__@n@_crossfile_clang', 'toolchain-@n@-clang.meson'),
 ]
 
+# The gcc column of TOOLCHAIN_GCC_CLANG, paired with a clang column naming
+# the packaged @t@-* supplement drivers (@n@-clang) instead of driving the
+# distribution clang directly.  The drivers carry the sysroot and select the
+# LLVM runtime stack (compiler-rt, libunwind) themselves, so the -B/-L GCC
+# directory plumbing disappears with them.
+TOOLCHAIN_GCC_CLANG_DRIVERS = [
+    '# Toolchain columns.  %mingw_toolchain_@k@ (macros.mingw) selects one; gcc',
+    '# is the default and matches the historical macros exactly.  The clang column',
+    '# names the packaged @t@-* supplement drivers (@n@-clang),',
+    '# which carry the sysroot and the LLVM runtime selection (compiler-rt,',
+    '# libunwind) themselves; a package opting in must BuildRequire @n@-clang.',
+    ('__@n@_cc_gcc',      '%{@n@_target}-gcc'),
+    ('__@n@_cxx_gcc',     '%{@n@_target}-g++'),
+    ('__@n@_cpp_gcc',     '%{@n@_target}-gcc -E'),
+    ('__@n@_cflags_gcc',  '%{@n@_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4'),
+    ('__@n@_ldflags_gcc', '-fstack-protector -lssp'),
+    ('__@n@_crossfile_gcc', 'toolchain-@n@.meson'),
+    ('__@n@_cc_clang',    '%{@n@_target}-clang'),
+    ('__@n@_cxx_clang',   '%{@n@_target}-clang++'),
+    ('__@n@_cpp_clang',   '%{@n@_target}-clang -E'),
+    '# No --param=ssp-buffer-size=4 (GCC only).  -Qunused-arguments: the drivers',
+    '# always emit the link-only runtime flags, which meson turns into hard probe',
+    '# failures under its -Werror=unused-command-line-argument.',
+    ('__@n@_cflags_clang',  '%{@n@_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Qunused-arguments'),
+    '# Empty: no column enables stack-protector codegen in cflags, and a bare',
+    '# link-time -fstack-protector only makes clang add -lssp -lssp_nonshared,',
+    '# which exist for these targets only as mingw-gcc\'s real libssp.  ucrtarm64',
+    '# absorbs the same flag with empty stubs in its crt; win32/win64 have no',
+    '# stubs, so the flag goes instead.',
+    ('__@n@_ldflags_clang', '%{nil}'),
+    ('__@n@_crossfile_clang', 'toolchain-@n@-clang.meson'),
+]
+
 TOOLCHAIN_CLANG_ONLY = [
     '# Toolchain columns.  This target is clang-only: the clang column names the',
     '# packaged @t@-* drivers (@n@-clang), which carry the',
@@ -184,7 +221,9 @@ TOOLCHAIN_CLANG_ONLY = [
     ('__@n@_cxx_clang', '%{@n@_target}-clang++'),
     ('__@n@_cpp_clang', '%{@n@_target}-clang -E'),
     '# No --param=ssp-buffer-size=4: a GCC option which clang does not implement.',
-    ('__@n@_cflags_clang', '%{@n@_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions'),
+    '# -Qunused-arguments: the drivers always emit the link-only runtime flags,',
+    '# which meson turns into hard probe failures (the glib2 trap).',
+    ('__@n@_cflags_clang', '%{@n@_cppflags} -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Qunused-arguments'),
     '# No -lssp: clang adds -lssp -lssp_nonshared itself under -fstack-protector.',
     '# An explicit -l in LDFLAGS makes libtool degrade shared builds to static.',
     ('__@n@_ldflags_clang', '-fstack-protector'),
@@ -382,7 +421,12 @@ def gen_target(t):
     o.append('\n# Build macros.\n')
     o.append(row(t, '@n@_host', '%{@n@_target}'))
     o.append('\n')
-    block = TOOLCHAIN_GCC_CLANG if 'gcc' in t['toolchains'] else TOOLCHAIN_CLANG_ONLY
+    if 'gcc' not in t['toolchains']:
+        block = TOOLCHAIN_CLANG_ONLY
+    elif t['clang_drivers']:
+        block = TOOLCHAIN_GCC_CLANG_DRIVERS
+    else:
+        block = TOOLCHAIN_GCC_CLANG
     for item in block:
         o.append(sub(item, t) + '\n' if isinstance(item, str) else row(t, *item))
     o.append('\n')

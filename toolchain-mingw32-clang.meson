@@ -1,12 +1,12 @@
 [binaries]
-c = ['clang', '--target=i686-w64-mingw32', '--sysroot=/usr/i686-w64-mingw32/sys-root/mingw', '-fuse-ld=lld', '-Qunused-arguments']
-cpp = ['clang++', '--target=i686-w64-mingw32', '--sysroot=/usr/i686-w64-mingw32/sys-root/mingw', '-fuse-ld=lld', '-Qunused-arguments', '-isystem', '/usr/i686-w64-mingw32/sys-root/mingw/include/c++/i686-w64-mingw32']
+c = ['i686-w64-mingw32-clang', '-Qunused-arguments']
+cpp = ['i686-w64-mingw32-clang++', '-Qunused-arguments']
 rust = ['rustc', '--target', 'i686-pc-windows-gnu']
 ar = '/usr/bin/i686-w64-mingw32-ar'
 pkg-config = '/usr/bin/i686-w64-mingw32-pkg-config'
 ranlib = '/usr/bin/i686-w64-mingw32-ranlib'
 strip = '/usr/bin/i686-w64-mingw32-strip'
-windres = '/usr/bin/i686-w64-mingw32-windres'
+windres = ['/usr/bin/llvm-windres', '--target=i686-w64-mingw32']
 dlltool = '/usr/bin/i686-w64-mingw32-dlltool'
 libgcrypt-config = '/usr/i686-w64-mingw32/sys-root/mingw/bin/libgcrypt-config'
 glib-mkenums = '/usr/i686-w64-mingw32/sys-root/mingw/bin/glib-mkenums'

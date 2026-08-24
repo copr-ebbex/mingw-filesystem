@@ -1,6 +1,6 @@
 [binaries]
-c = 'aarch64-w64-mingw32-clang'
-cpp = 'aarch64-w64-mingw32-clang++'
+c = ['aarch64-w64-mingw32-clang', '-Qunused-arguments']
+cpp = ['aarch64-w64-mingw32-clang++', '-Qunused-arguments']
 rust = ['rustc', '--target', 'aarch64-pc-windows-gnullvm']
 ar = '/usr/bin/aarch64-w64-mingw32-ar'
 pkg-config = '/usr/bin/aarch64-w64-mingw32-pkg-config'
